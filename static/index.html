@@ -882,31 +882,42 @@
         <!-- Bộ 2 Đề 40 Câu Trắc Nghiệm Python NNLT 1 (80 Câu Chuẩn Giáo Trình NotebookLM) -->
         <!-- Bộ 2 Đề 40 Câu Trắc Nghiệm Python NNLT 1 (80 Câu Chuẩn Giáo Trình NotebookLM C2-C7) -->
         <!-- Bộ 4 Đề 40 Câu Trắc Nghiệm Python NNLT 1 (160 Câu Chuẩn Giáo Trình NotebookLM C2-C7) -->
-        <div id="python-2de-suite-bar" class="p-3 rounded-2xl border space-y-2 mt-2" style="background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(59,130,246,0.08) 100%); border-color: rgba(16,185,129,0.3);">
+        <div id="python-2de-suite-bar" class="p-3.5 rounded-2xl border space-y-2.5 mt-2" style="background: linear-gradient(135deg, rgba(16,185,129,0.09) 0%, rgba(59,130,246,0.09) 100%); border-color: rgba(16,185,129,0.35);">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-base">🐍</span>
-              <div class="text-xs sm:text-sm font-extrabold txt-main">4 Đề Ngôn Ngữ Lập Trình Python (160 Câu Chuẩn NotebookLM C2-C7)</div>
+              <span class="text-lg">🐍</span>
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold txt-main">4 Đề Ngôn Ngữ Lập Trình Python (160 Câu Chuẩn NotebookLM C2-C7)</div>
+                <div class="text-[10px] txt-muted">Bám sát 6 chương C2-C7 • Đầy đủ code thực hành • Không lộ đáp án • Cân bằng 10A-10B-10C-10D</div>
+              </div>
             </div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: rgba(16,185,129,0.15); color: #10b981;">
-              🎯 Bám Sát NotebookLM C2-C7
-            </span>
+            <div class="flex items-center gap-1.5 bg-black/10 dark:bg-white/10 p-1 rounded-xl">
+              <button type="button" id="py-mode-btn-practice" onclick="setPyExamModeUI('practice')" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all bg-emerald-500 text-white shadow-sm">
+                ⚡ Luyện Tập
+              </button>
+              <button type="button" id="py-mode-btn-exam" onclick="setPyExamModeUI('real')" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-emerald-500">
+                ⏱️ Thi Thử (40p)
+              </button>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="startPython2DePracticeExam('de1')" class="btn-soft px-3 py-1 text-xs font-bold rounded-xl border border-emerald-500/40">
+            <button type="button" onclick="startPySelectedExam('de1')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-500/40 hover:scale-[1.02] transition-transform">
               🔥 Đề 1 (40 câu)
             </button>
-            <button type="button" onclick="startPython2DePracticeExam('de2')" class="btn-soft px-3 py-1 text-xs font-bold rounded-xl border border-blue-500/40">
+            <button type="button" onclick="startPySelectedExam('de2')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-blue-500/40 hover:scale-[1.02] transition-transform">
               ⚡ Đề 2 (40 câu)
             </button>
-            <button type="button" onclick="startPython2DePracticeExam('de3')" class="btn-soft px-3 py-1 text-xs font-bold rounded-xl border border-purple-500/40">
+            <button type="button" onclick="startPySelectedExam('de3')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-purple-500/40 hover:scale-[1.02] transition-transform">
               🌟 Đề 3 (40 câu)
             </button>
-            <button type="button" onclick="startPython2DePracticeExam('de4')" class="btn-soft px-3 py-1 text-xs font-bold rounded-xl border border-amber-500/40">
+            <button type="button" onclick="startPySelectedExam('de4')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-amber-500/40 hover:scale-[1.02] transition-transform">
               💎 Đề 4 (40 câu)
             </button>
-            <button type="button" onclick="startPython2DePracticeExam('all')" class="btn-soft px-3 py-1 text-xs font-bold rounded-xl border border-teal-500/40">
+            <button type="button" onclick="startPySelectedExam('all')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-teal-500/40 hover:scale-[1.02] transition-transform">
               📚 Trọn Bộ 4 Đề (160 câu)
+            </button>
+            <button type="button" onclick="startPythonMistakesExam()" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-rose-500/40 text-rose-500 hover:scale-[1.02] transition-transform sm:ml-auto">
+              🔄 Luyện Câu Sai
             </button>
           </div>
         </div>
