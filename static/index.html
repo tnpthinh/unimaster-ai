@@ -886,7 +886,7 @@
               <span class="text-lg">🐍</span>
               <div>
                 <div class="text-xs sm:text-sm font-extrabold txt-main">Đề Thi Ngôn Ngữ Lập Trình Python (Chuẩn NotebookLM C2-C7)</div>
-                <div class="text-[10px] txt-muted">Bám sát 6 chương C2-C7 • Code thực hành &gt;70% • Không lộ đáp án • Cân bằng 10A-10B-10C-10D</div>
+                <div class="text-[10px] txt-muted">Ngân hàng 760 câu chuẩn NotebookLM C2-C7 • 100 câu/chương • >70% Code thực hành • Cân bằng A/B/C/D</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 bg-black/10 dark:bg-white/10 p-1 rounded-xl">
@@ -898,28 +898,64 @@
               </button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="startPySelectedExam('de1')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-500/40 hover:scale-[1.02] transition-transform">
-              🔥 Đề 1 (40 câu)
-            </button>
-            <button type="button" onclick="startPySelectedExam('de2')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-blue-500/40 hover:scale-[1.02] transition-transform">
-              ⚡ Đề 2 (40 câu)
-            </button>
-            <button type="button" onclick="startPySelectedExam('de3')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-purple-500/40 hover:scale-[1.02] transition-transform">
-              🌟 Đề 3 (40 câu)
-            </button>
-            <button type="button" onclick="startPySelectedExam('3de')" class="btn-primary !bg-gradient-to-r !from-emerald-600 !to-teal-600 px-3.5 py-1.5 text-xs font-extrabold rounded-xl shadow-sm hover:scale-[1.02] transition-transform text-white">
-              📚 Trọn Bộ 3 Đề (120 câu)
-            </button>
-            <button type="button" onclick="startPySelectedExam('de4')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-amber-500/40 hover:scale-[1.02] transition-transform">
-              💎 Đề 4 (40 câu)
-            </button>
-            <button type="button" onclick="startPySelectedExam('all')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-teal-500/40 hover:scale-[1.02] transition-transform">
-              ✨ Cả 4 Đề (160 câu)
-            </button>
-            <button type="button" onclick="startPythonMistakesExam()" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-rose-500/40 text-rose-500 hover:scale-[1.02] transition-transform sm:ml-auto">
-              🔄 Luyện Câu Sai
-            </button>
+          <!-- Hàng 1: 6 Chương Chuyên Sâu C2-C7 (Mỗi chương 100 câu) -->
+          <div class="space-y-1.5 pt-1 border-t border-emerald-500/20">
+            <div class="text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
+              <span>📖</span> <span>6 Chương Chuyên Sâu (100 câu/chương • >70% Bài Tập Code & Phân Tích):</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="startPySelectedExam('c2')" class="btn-soft px-2.5 py-1 text-xs font-bold rounded-xl border border-sky-500/40 hover:scale-[1.02] transition-transform">
+                📘 C2: Biến &amp; Biểu Thức (100c)
+              </button>
+              <button type="button" onclick="startPySelectedExam('c3')" class="btn-soft px-2.5 py-1 text-xs font-bold rounded-xl border border-emerald-500/40 hover:scale-[1.02] transition-transform">
+                📗 C3: Rẽ Nhánh &amp; Vòng Lặp (100c)
+              </button>
+              <button type="button" onclick="startPySelectedExam('c4')" class="btn-soft px-2.5 py-1 text-xs font-bold rounded-xl border border-amber-500/40 hover:scale-[1.02] transition-transform">
+                📙 C4: Cấu Trúc Dữ Liệu (100c)
+              </button>
+              <button type="button" onclick="startPySelectedExam('c5')" class="btn-soft px-2.5 py-1 text-xs font-bold rounded-xl border border-rose-500/40 hover:scale-[1.02] transition-transform">
+                📕 C5: Hàm &amp; Mô-đun (100c)
+              </button>
+              <button type="button" onclick="startPySelectedExam('c6')" class="btn-soft px-2.5 py-1 text-xs font-bold rounded-xl border border-indigo-500/40 hover:scale-[1.02] transition-transform">
+                📓 C6: Tệp &amp; Ngoại Lệ (100c)
+              </button>
+              <button type="button" onclick="startPySelectedExam('c7')" class="btn-soft px-2.5 py-1 text-xs font-bold rounded-xl border border-fuchsia-500/40 hover:scale-[1.02] transition-transform">
+                🎓 C7: Hướng Đối Tượng OOP (100c)
+              </button>
+              <button type="button" onclick="startPySelectedExam('c_all')" class="btn-primary !bg-gradient-to-r !from-emerald-600 !to-teal-600 px-3 py-1 text-xs font-extrabold rounded-xl shadow-sm hover:scale-[1.02] transition-transform text-white">
+                🚀 Trọn Bộ 6 Chương (600 câu)
+              </button>
+            </div>
+          </div>
+
+          <!-- Hàng 2: Bộ Đề Thi Tổng Hợp & Luyện Câu Sai -->
+          <div class="space-y-1.5 pt-1 border-t border-emerald-500/20">
+            <div class="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
+              <span>🎯</span> <span>Đề Thi Trắc Nghiệm 40 Câu Tổng Hợp (Bấm Giờ 40 Phút):</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="startPySelectedExam('de1')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-500/40 hover:scale-[1.02] transition-transform">
+                🔥 Đề 1 (40 câu)
+              </button>
+              <button type="button" onclick="startPySelectedExam('de2')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-blue-500/40 hover:scale-[1.02] transition-transform">
+                ⚡ Đề 2 (40 câu)
+              </button>
+              <button type="button" onclick="startPySelectedExam('de3')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-purple-500/40 hover:scale-[1.02] transition-transform">
+                🌟 Đề 3 (40 câu)
+              </button>
+              <button type="button" onclick="startPySelectedExam('3de')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-teal-500/40 hover:scale-[1.02] transition-transform">
+                📚 3 Đề (120 câu)
+              </button>
+              <button type="button" onclick="startPySelectedExam('de4')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-amber-500/40 hover:scale-[1.02] transition-transform">
+                💎 Đề 4 (40 câu)
+              </button>
+              <button type="button" onclick="startPySelectedExam('all')" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-500/40 hover:scale-[1.02] transition-transform">
+                ✨ Toàn Bộ Ngân Hàng (760c)
+              </button>
+              <button type="button" onclick="startPythonMistakesExam()" class="btn-soft px-3 py-1.5 text-xs font-bold rounded-xl border border-rose-500/40 text-rose-500 hover:scale-[1.02] transition-transform sm:ml-auto">
+                🔄 Luyện Câu Sai
+              </button>
+            </div>
           </div>
         </div>
 
