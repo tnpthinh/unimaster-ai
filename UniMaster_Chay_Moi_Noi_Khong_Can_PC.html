@@ -17348,6 +17348,7 @@ async function sendTutorChatUnified(userMsg, opts = {}) {
     if (ctx.correct_option) payload.correct_answer = ctx.correct_option;
     if (ctx.user_answer) payload.selected_answer = ctx.user_answer;
     if (ctx.code_snippet) payload.code_snippet = ctx.code_snippet;
+    if (ctx.explanation) payload.explanation = ctx.explanation;
     if (ctx.selected_term) payload.selected_term = ctx.selected_term;
   }
 
@@ -18085,11 +18086,28 @@ async function askAiAboutCurrentExamQuestion(autoExplain = false, forceRefresh =
   }
 
   // Gửi qua sendTutorChatUnified: TỰ ĐỘNG LƯU TOÀN BỘ VÀO LỊCH SỬ CHAT GIA SƯ AI
+  const cleanQText = String(q.question_text || '').replace(/<[^>]+>/g, '').trim();
   const res = await sendTutorChatUnified(prompt, {
     mode: 'explain',
     source: 'exam_feedback',
     responseLength: currentTutorResponseLength || 'detailed',
-    persona: curPersona
+    persona: curPersona,
+    context: {
+      id: q.id,
+      kind: 'question',
+      source: 'exam',
+      shortTitle: `Câu ${idx}`,
+      fullTitle: cleanQText,
+      code_snippet: q.code_snippet || '',
+      option_a: q.option_a || '',
+      option_b: q.option_b || '',
+      option_c: q.option_c || '',
+      option_d: q.option_d || '',
+      correct_option: hideAnswer ? '' : (q._effectiveCorrect || q.correct_option || ''),
+      explanation: hideAnswer ? '' : (q.explanation || ''),
+      user_answer: userAns,
+      is_correct: isCorrect
+    }
   });
 
   if (res && res.ok && res.reply) {
@@ -19685,25 +19703,34 @@ async function handleStandaloneOfflineApi(url, options = {}) {
   }
 
   // Fallback offline AI responses when device has no internet at all or no key added yet
+  const offlineExplanation = (body.explanation || body.question_text)
+    ? `### 🧒 Gia Sư Feynman Giải Thích Bản Chất (Chế Độ Sư Phạm Trực Quan)
+${body.question_text ? `**📌 Đề bài:** ${body.question_text}\n\n` : ''}${body.code_snippet ? `\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n\n` : ''}${body.correct_answer ? `**🎯 Đáp án đúng:** **${body.correct_answer}**\n\n` : ''}${body.selected_answer && body.selected_answer !== body.correct_answer ? `**⚠️ Phân tích nhầm lẫn:** Bạn đã chọn **${body.selected_answer}**. Hãy chú ý cạm bẫy tư duy thường gặp giữa hai phương án này!\n\n` : ''}**💡 Bản chất cốt lõi & Cơ chế hoạt động:**
+${body.explanation || 'Hãy đối chiếu kỹ định nghĩa, cơ chế và cú pháp ngôn ngữ trong tài liệu môn học để nắm vững bài toán này.'}
+
+---
+*(Mẹo: Bạn có thể vào ⚙️ Cài đặt → 🤖 AI & Key để dán Gemini API Key miễn phí nếu muốn trò chuyện đa chiều và hỏi sâu hơn)*`
+    : '💡 **Bạn chưa gắn Gemini API Key cho trình duyệt:**\n\nĐể AI trực tuyến tương tác mở rộng và hỏi đáp chuyên sâu theo thời gian thực:\n1. Bấm biểu tượng **⚙️ Cài đặt** (góc trên bên phải).\n2. Chọn tab **🤖 AI & Key**.\n3. Dán 1 mã **Gemini API Key miễn phí** (lấy trong 15s tại [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)) rồi bấm **Lưu Key**!';
+
   return {
     success: true,
-    hint: '💡 Hãy vào ⚙️ Cài đặt → 🤖 AI & Key và dán 1 Gemini API Key miễn phí (lấy tại aistudio.google.com) để AI tự động gợi ý cho bạn.',
-    concept: '### 🧠 Công thức nền tảng\nĐối chiếu định luật gốc, điều kiện biên và đơn vị chuẩn SI trước khi thay số.',
-    diagnosis: '### 🩺 Chẩn đoán lỗi nhầm lẫn\nHãy đối chiếu lại dấu, hệ số tỉ lệ hoặc điều kiện xảy ra của định luật ở lời giải chuẩn.',
-    mnemonic: '⚡ **Mẹo nhớ 5 giây:** Gắn từ khóa hỏi chính của đề bài trực tiếp với đáp án chuẩn để khoanh ngay không phân vân!',
+    hint: body.explanation ? `💡 Gợi ý tư duy: ${body.explanation.slice(0, 150)}...` : '💡 Hãy vào ⚙️ Cài đặt → 🤖 AI & Key và dán 1 Gemini API Key miễn phí để AI tự động gợi ý.',
+    concept: body.explanation ? `### 🧠 Bản chất nền tảng\n${body.explanation}` : '### 🧠 Công thức nền tảng\nĐối chiếu lý thuyết gốc và cú pháp chuẩn.',
+    diagnosis: body.selected_answer && body.correct_answer ? `### 🩺 Chẩn đoán nhầm lẫn\nBạn chọn **${body.selected_answer}** trong khi đáp án đúng là **${body.correct_answer}**. Hãy xem kỹ lời giải bên dưới.` : '### 🩺 Chẩn đoán lỗi nhầm lẫn\nHãy đối chiếu lại cơ chế hoặc điều kiện câu hỏi.',
+    mnemonic: body.correct_answer ? `⚡ **Mẹo nhớ 5 giây:** Nhớ từ khóa chính của câu hỏi liên kết trực tiếp với đáp án **${body.correct_answer}**!` : '⚡ **Mẹo nhớ 5 giây:** Gắn từ khóa hỏi chính của đề bài trực tiếp với đáp án chuẩn.',
     flashcard: { front: body.question_text || 'Khái niệm cốt lõi', back: body.correct_answer || 'Đáp án chuẩn', hint: 'Ôn tập' },
-    analysis: '💡 **Chưa có Gemini API Key:** Toàn bộ đề thi và bài tập chạy 100% offline không cần server. Để AI phân tích chi tiết câu hỏi này, bạn chỉ cần vào **⚙️ Cài đặt** (góc trên) → tab **🤖 AI & Key** → dán 1 mã Gemini API Key miễn phí (tại [aistudio.google.com](https://aistudio.google.com/app/apikey)) là AI sẽ kích hoạt ngay!',
-    reply: '💡 **Bạn chưa gắn Gemini API Key cho trình duyệt:**\n\nToàn bộ 160 câu hỏi Python, ngân hàng đề thi và phòng thí nghiệm ảo đang hoạt động 100% offline trên thiết bị của bạn.\n\nĐể kích hoạt **Gia Sư AI** giải bài và phân tích chi tiết:\n1. Bấm vào biểu tượng **⚙️ Cài đặt** (góc trên bên phải).\n2. Chọn tab **🤖 AI & Key**.\n3. Dán 1 mã **Gemini API Key miễn phí** (lấy nhanh trong 15s tại [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)) rồi bấm **Lưu Key**.\n\nSau khi lưu, AI sẽ lập tức hoạt động 24/7 trực tiếp trên điện thoại/máy tính của bạn!',
+    analysis: offlineExplanation,
+    reply: offlineExplanation,
     evaluation: 'Hãy bấm **Làm lại câu sai** để nắm chắc 100% các câu vừa nhầm lẫn nhé!',
     roadmap: '### 🧠 Lộ Trình 5 Ngày\n- **Ngày 1–2:** Ôn tập Flashcards 3D và lý thuyết nền.\n- **Ngày 3–4:** Luyện lại toàn bộ Sổ tay câu sai.\n- **Ngày 5:** Thi thử bấm giờ chế độ Thi thật.',
     grading: {
       score: 8.0,
       verdict: 'Đã chấm sơ bộ ở chế độ Offline — Hãy đối chiếu bài làm với đáp án mẫu bên dưới.',
       strengths: ['Đã trình bày các bước tính toán và lập luận'],
-      missing: ['Cần kiểm tra kỹ đơn vị đo và khoảng tham chiếu sinh lý'],
-      sample_answer: body.expected_barem || 'Áp dụng công thức Beer–Lambert và đối chiếu giới hạn bình thường.'
+      missing: ['Cần kiểm tra kỹ quy tắc ngôn ngữ và điều kiện biên'],
+      sample_answer: body.expected_barem || 'Áp dụng cú pháp chuẩn và đối chiếu quy tắc ngôn ngữ.'
     },
-    explanation: 'Hãy đối chiếu kỹ bản chất lý thuyết, công thức gốc và các ví dụ thực tế của chuyên đề này.'
+    explanation: body.explanation || 'Hãy đối chiếu kỹ bản chất lý thuyết, công thức gốc và các ví dụ thực tế của chuyên đề này.'
   };
 }
 
@@ -27096,7 +27123,43 @@ async function callGeminiDirectFromBrowser(url, body = {}) {
     else lenPrompt = 'Độ dài: Chi tiết, đầy đủ các bước giải thích và dẫn dắt sư phạm mạch lạc.';
 
     const customPrompt = curCustom ? `\n[Yêu cầu phong cách đặc biệt do sinh viên chỉ định]: ${curCustom}` : '';
-    const fullPrompt = `${personaPrompt}\n${lenPrompt}${customPrompt}\n${stemRule}\n\nNội dung câu hỏi môn "${body.subject_name || 'Đại học'}":\n${body.message || ''}`;
+
+    const ctxLines = [];
+    if (body.subject_name) {
+      ctxLines.push(`**Môn học:** ${body.subject_name}`);
+    }
+    if (body.question_text) {
+      ctxLines.push(`**Câu hỏi / Đề bài:**\n${body.question_text}`);
+    }
+    if (body.code_snippet) {
+      ctxLines.push(`**Mã nguồn liên quan:**\n\`\`\`csharp\n${body.code_snippet}\n\`\`\``);
+    }
+    if (body.options) {
+      let optStr = '';
+      if (typeof body.options === 'object') {
+        optStr = Object.entries(body.options)
+          .map(([k, v]) => `  ${k}. ${v}`)
+          .join('\n');
+      } else {
+        optStr = String(body.options);
+      }
+      if (optStr) ctxLines.push(`**Các phương án lựa chọn:**\n${optStr}`);
+    }
+    if (body.selected_answer) {
+      ctxLines.push(`**Người học đang chọn phương án:** ${body.selected_answer}`);
+    }
+    if (body.correct_answer) {
+      ctxLines.push(`**Đáp án chuẩn chính xác:** ${body.correct_answer}`);
+    }
+    if (body.explanation) {
+      ctxLines.push(`**Cơ sở lý thuyết / Lời giải gốc chuẩn mực:**\n${body.explanation}`);
+    }
+    if (body.message) {
+      ctxLines.push(`**Yêu cầu của sinh viên:**\n${body.message}`);
+    }
+
+    const questionContext = ctxLines.join('\n\n');
+    const fullPrompt = `${personaPrompt}\n${lenPrompt}${customPrompt}\n${stemRule}\n\n${questionContext || body.message || ''}`;
 
     const reply = await callGeminiRawFromBrowser(fullPrompt);
     if (reply) {
@@ -27107,31 +27170,34 @@ async function callGeminiDirectFromBrowser(url, body = {}) {
     return null;
   }
   if (url === '/api/ai/hint') {
+    const codeBlock = body.code_snippet ? `\nCode đính kèm:\n\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n` : '';
     const hint = await callGeminiRawFromBrowser(
-      `Gợi ý 2 dòng ngắn gọn định hướng tư duy cho câu hỏi: "${body.question_text || ''}" (KHÔNG tiết lộ đáp án đúng).\n${stemRule}`
+      `Gợi ý 2 dòng ngắn gọn định hướng tư duy cho câu hỏi: "${body.question_text || ''}".${codeBlock}(KHÔNG tiết lộ đáp án đúng).\n${stemRule}`
     );
     return hint ? { success: true, hint } : null;
   }
   if (url === '/api/ai/concept-recall') {
+    const codeBlock = body.code_snippet ? `\nCode đính kèm:\n\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n` : '';
     const concept = await callGeminiRawFromBrowser(
-      `Nhắc lại công thức gốc, định luật và điều kiện áp dụng cho câu hỏi môn "${body.subject_name || ''}": "${body.question_text || ''}".\n${stemRule}`
+      `Nhắc lại công thức gốc, cú pháp và điều kiện áp dụng cho câu hỏi môn "${body.subject_name || ''}": "${body.question_text || ''}".${codeBlock}\n${stemRule}`
     );
     return concept ? { success: true, concept } : null;
   }
   if (url === '/api/ai/deep-analysis') {
     const mode = String(body.mode || body.analysis_mode || 'feynman').toLowerCase();
+    const codeBlock = body.code_snippet ? `\n\n**Mã nguồn đính kèm:**\n\`\`\`csharp\n${body.code_snippet}\n\`\`\`` : '';
     let modePrompt = '';
     if (mode === 'feynman') {
-      modePrompt = `Áp dụng Phương pháp Feynman (Feynman Technique) để giải thích câu hỏi: "${body.question_text || ''}". Đáp án đúng: "${body.correct_answer || ''}".
+      modePrompt = `Áp dụng Phương pháp Feynman (Feynman Technique) để giải thích câu hỏi: "${body.question_text || ''}".${codeBlock}\nĐáp án đúng: "${body.correct_answer || ''}".
 Yêu cầu:
 1. 💡 Bản chất cốt lõi bằng ẩn dụ đời thường dễ nhớ.
 2. 🎯 Phân tích chi tiết vì sao đáp án đúng được chọn.
 3. ⚠️ Mổ xẻ từng phương án sai và bẫy trắc nghiệm.
 4. ⚡ Mẹo ghi nhớ 5 giây.`;
     } else if (mode === 'exam_trap') {
-      modePrompt = `Mổ xẻ toàn bộ bẫy đề thi và cạm bẫy tâm lý trong câu hỏi: "${body.question_text || ''}". Đáp án đúng: "${body.correct_answer || ''}". Chỉ rõ dấu hiệu scan 2 giây nhận diện bẫy.`;
+      modePrompt = `Mổ xẻ toàn bộ bẫy đề thi và cạm bẫy tâm lý trong câu hỏi: "${body.question_text || ''}".${codeBlock}\nĐáp án đúng: "${body.correct_answer || ''}". Chỉ rõ dấu hiệu scan 2 giây nhận diện bẫy.`;
     } else {
-      modePrompt = `Phân tích chuyên sâu câu hỏi: "${body.question_text || ''}". Đáp án đúng: "${body.correct_answer || ''}". Giải thích vì sao đúng, cơ chế khoa học và cách suy luận logic.`;
+      modePrompt = `Phân tích chuyên sâu câu hỏi: "${body.question_text || ''}".${codeBlock}\nĐáp án đúng: "${body.correct_answer || ''}". Giải thích vì sao đúng, cơ chế khoa học và cách suy luận logic.`;
     }
     const analysis = await callGeminiRawFromBrowser(`${modePrompt}\n${stemRule}`);
     if (analysis) {
@@ -27142,14 +27208,16 @@ Yêu cầu:
     return null;
   }
   if (url === '/api/ai/explain-mistake') {
+    const codeBlock = body.code_snippet ? `\nCode đính kèm:\n\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n` : '';
     const diagnosis = await callGeminiRawFromBrowser(
-      `Sinh viên làm câu: "${body.question_text || ''}", chọn nhầm "${body.user_wrong_answer || ''}" trong khi đáp án đúng là "${body.correct_answer || ''}". Hãy chẩn đoán nguyên nhân nhầm lẫn và cách sửa.\n${stemRule}`
+      `Sinh viên làm câu: "${body.question_text || ''}", chọn nhầm "${body.user_wrong_answer || ''}" trong khi đáp án đúng là "${body.correct_answer || ''}".${codeBlock}\nHãy chẩn đoán nguyên nhân nhầm lẫn và cách sửa.\n${stemRule}`
     );
     return diagnosis ? { success: true, diagnosis } : null;
   }
   if (url === '/api/ai/mnemonic') {
+    const codeBlock = body.code_snippet ? `\nCode đính kèm:\n\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n` : '';
     const mnemonic = await callGeminiRawFromBrowser(
-      `Tạo mẹo nhớ siêu tốc 5 giây cho câu hỏi: "${body.question_text || ''}" → Đáp án đúng: "${body.correct_answer || ''}".\n${stemRule}`
+      `Tạo mẹo nhớ siêu tốc 5 giây cho câu hỏi: "${body.question_text || ''}" → Đáp án đúng: "${body.correct_answer || ''}".${codeBlock}\n${stemRule}`
     );
     return mnemonic ? { success: true, mnemonic } : null;
   }
