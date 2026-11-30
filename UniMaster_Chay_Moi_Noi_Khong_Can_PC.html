@@ -8092,11 +8092,14 @@ html:not(.dark):not(.sepia) .mobile-bottom-nav {
                 <div class="text-[10px] txt-muted">
                   AI sẽ áp dụng phong cách này trong mọi giải thích chi tiết & hỏi đáp ngữ cảnh.
                 </div>
-                <button type="button" onclick="askAiAboutCurrentExamQuestion(true)" class="btn-primary px-3.5 py-1.5 text-xs font-black rounded-xl flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-95 transition-all">
+                <button type="button" onclick="if(typeof toggleExamTutorStylePanel==='function')toggleExamTutorStylePanel(false); askAiAboutCurrentExamQuestion(true, true)" class="btn-primary px-3.5 py-1.5 text-xs font-black rounded-xl flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-95 transition-all">
                   <span>🚀</span> <span>Áp Dụng & Giải Thích Ngay</span>
                 </button>
               </div>
             </div>
+
+            <!-- Khay Gia Sư Feynman Giải Chi Tiết Xồ Xuống Dưới Phòng Thi (Inline Cascade) -->
+            <div id="q-ai-feynman-box" class="hidden ai-callout ai-callout-indigo space-y-3 animate-fade-in"></div>
 
             <div id="q-feedback-more-ai-wrap" class="hidden p-3 rounded-xl border space-y-2.5 animate-fade-in" style="background-color: var(--bg-subtle); border-color: var(--border);">
               <div class="flex flex-wrap items-center gap-2">
@@ -17215,10 +17218,10 @@ window.sendFloatingTutorMessage = sendFloatingTutorMessage;
 async function sendTutorChatUnified(userMsg, opts = {}) {
   const attachedImg = opts.image || pendingTutorImage;
   const cleanText = String(userMsg || (attachedImg ? 'Hãy đọc kỹ ảnh đính kèm và giải thích chi tiết từng bước!' : '')).trim();
-  if (!cleanText) return;
+  if (!cleanText) return { ok: false, error: 'Empty message' };
   if (tutorSendingLock) {
     if (typeof showToast === 'function') showToast('⏳ Gia Sư AI đang trả lời câu trước...', 'info');
-    return;
+    return { ok: false, error: 'Locked' };
   }
 
   tutorSendingLock = true;
@@ -17381,6 +17384,11 @@ async function sendTutorChatUnified(userMsg, opts = {}) {
         })
       }).catch(() => {});
     }
+
+    if (typeof opts.onReply === 'function') {
+      try { opts.onReply(reply, data, modelRecord); } catch (e) { console.error(e); }
+    }
+    return { ok: true, reply, data, modelRecord };
   } catch (err) {
     document.querySelectorAll('.tutor-thinking-spinner').forEach((el) => el.remove());
     const errRecord = normalizeTutorMsgRecord({
@@ -17393,6 +17401,10 @@ async function sendTutorChatUnified(userMsg, opts = {}) {
     });
     floatingTutorChatHistory.push(errRecord);
     renderActiveTutorMessages();
+    if (typeof opts.onError === 'function') {
+      try { opts.onError(err); } catch (e) { console.error(e); }
+    }
+    return { ok: false, error: err };
   } finally {
     tutorSendingLock = false;
   }
@@ -17698,7 +17710,223 @@ function stopFloatingVoiceInput() {
 // -------------------------------------------------------------------------
 // 1-TOUCH TRIGGERS FOR EXAM QUESTIONS & REVIEW
 // -------------------------------------------------------------------------
-function askAiAboutCurrentExamQuestion(autoExplain = false) {
+function getPersonaIcon(persona) {
+  const p = String(persona || 'feynman').toLowerCase();
+  const icons = {
+    feynman: '🧒',
+    feynman_pure: '🧒',
+    gen_z: '🌈',
+    root_cause: '🔍',
+    trap_buster: '🎯',
+    socratic: '💡',
+    clinical_sim: '🩺',
+    professor: '🎓',
+    speed: '⚡',
+    examiner: '🎤'
+  };
+  return icons[p] || '🧒';
+}
+window.getPersonaIcon = getPersonaIcon;
+
+function getPersonaDisplayName(persona) {
+  const p = String(persona || 'feynman').toLowerCase();
+  const names = {
+    feynman: 'Feynman Bản Chất',
+    feynman_pure: 'Feynman Dễ Hiểu',
+    gen_z: 'Gen Z Bắt Trend',
+    root_cause: 'Gốc Từ & Bản Chất',
+    trap_buster: 'Chốt Bẫy 5s',
+    socratic: 'Socratic Gợi Mở',
+    clinical_sim: 'Thực Chiến / Lâm Sàng',
+    professor: 'Giáo Sư Chuẩn Mực',
+    speed: 'Giải Nhanh 10s',
+    examiner: 'Vấn Đáp Phản Biện'
+  };
+  return names[p] || 'Feynman';
+}
+window.getPersonaDisplayName = getPersonaDisplayName;
+
+function getPersonaFullTitle(persona) {
+  const p = String(persona || 'feynman').toLowerCase();
+  if (p === 'feynman' || p === 'feynman_pure') {
+    return 'kỹ thuật Feynman (bản chất, trực quan đời thường, dễ hiểu tuyệt đối)';
+  } else if (p === 'gen_z') {
+    return 'phong cách Gen Z dí dỏm, bắt trend, gần gũi và bóc bẫy đề thi hài hước';
+  } else if (p === 'root_cause') {
+    return 'phương pháp đào sâu Gốc Từ (Etymology) và bản chất định lý nền tảng';
+  } else if (p === 'trap_buster') {
+    return 'phong cách Chốt Bẫy 5 giây (mổ xẻ qualifiers, trick words và cách scan đáp án)';
+  } else if (p === 'socratic') {
+    return 'phương pháp Socrates (đặt câu hỏi phản biện gợi mở để tự nhận ra chân lý)';
+  } else if (p === 'clinical_sim') {
+    return 'tình huống thực chiến / mô phỏng lâm sàng thực tế';
+  } else if (p === 'professor') {
+    return 'phong cách Giáo Sư chuẩn mực học thuật uyên bác';
+  } else if (p === 'speed') {
+    return 'phong cách Giải Nhanh 10s chốt bẫy trắc nghiệm';
+  } else if (p === 'examiner') {
+    return 'phong cách Giảng Viên Vấn Đáp phản biện';
+  }
+  return 'kỹ thuật Feynman (bản chất, trực quan, dễ hiểu)';
+}
+window.getPersonaFullTitle = getPersonaFullTitle;
+
+function toggleInlineFeynmanBox(show) {
+  const box = document.getElementById('q-ai-feynman-box');
+  if (!box) return;
+  if (typeof show === 'boolean') {
+    box.classList.toggle('hidden', !show);
+  } else {
+    box.classList.toggle('hidden');
+  }
+}
+window.toggleInlineFeynmanBox = toggleInlineFeynmanBox;
+
+function copyInlineFeynmanExpl(qid) {
+  const explData = STATE.exam.feynmanExpl?.[qid];
+  if (!explData || !explData.text) return;
+  let fullText = explData.text;
+  const followups = STATE.exam.feynmanFollowups?.[qid] || [];
+  if (followups.length) {
+    fullText += '\n\n--- CÂU HỎI TIẾP THEO ---\n' + followups.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullText).then(() => {
+      if (typeof showToast === 'function') showToast('Đã sao chép giải thích Feynman!', 'success');
+    }).catch(() => {
+      if (typeof showToast === 'function') showToast('Đã sao chép!', 'info');
+    });
+  } else {
+    if (typeof showToast === 'function') showToast('Đã sao chép giải thích!', 'info');
+  }
+}
+window.copyInlineFeynmanExpl = copyInlineFeynmanExpl;
+
+function renderInlineFeynmanBox(q, feynmanBox) {
+  if (!feynmanBox) feynmanBox = document.getElementById('q-ai-feynman-box');
+  if (!feynmanBox || !q) return;
+
+  const explData = STATE.exam.feynmanExpl?.[q.id];
+  if (!explData || !explData.text) {
+    feynmanBox.classList.add('hidden');
+    feynmanBox.innerHTML = '';
+    return;
+  }
+
+  const curPersona = explData.persona || currentTutorPersona || 'feynman';
+  const icon = getPersonaIcon(curPersona);
+  const label = getPersonaDisplayName(curPersona);
+
+  const followups = STATE.exam.feynmanFollowups?.[q.id] || [];
+  const followupsHtml = followups.map((f) => `
+    <div class="mt-3 pt-3 border-t border-white/10 space-y-2 animate-fade-in">
+      <div class="flex items-center gap-1.5 text-xs font-bold text-amber-300">
+        <span>💬 Bạn hỏi thêm:</span> <span>${escapeHtml(f.question)}</span>
+      </div>
+      <div class="markdown-body text-xs sm:text-sm leading-relaxed txt-main pl-3 border-l-2 border-indigo-400/50">
+        ${renderMarkdown(f.answer)}
+      </div>
+    </div>
+  `).join('');
+
+  feynmanBox.innerHTML = `
+    <div class="p-4 rounded-2xl border space-y-3" style="background: linear-gradient(180deg, rgba(30,27,75,0.45), rgba(15,23,42,0.65)); border-color: rgba(99,102,241,0.45);">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/10 text-xs flex-wrap gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-base">${icon}</span>
+          <span class="font-black text-indigo-300 text-xs sm:text-sm">Gia Sư AI Giải Chi Tiết</span>
+          <span class="badge-brand px-2 py-0.5 rounded-full text-[10.5px] font-black">${escapeHtml(label)}</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" title="Đoạn giải thích này đã được tự động lưu vào Lịch sử Gia Sư AI">
+            💾 Đã lưu lịch sử chat ✓
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="copyInlineFeynmanExpl(${q.id})" class="px-2.5 py-1 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-[11px] text-slate-300 hover:text-white transition-colors" title="Sao chép lời giải">
+            📋 Sao chép
+          </button>
+          <button type="button" onclick="askAiAboutCurrentExamQuestion(true, true)" class="px-2.5 py-1 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-[11px] text-slate-300 hover:text-white transition-colors" title="Yêu cầu AI giải thích lại">
+            🔄 Giải lại
+          </button>
+          <button type="button" onclick="openFloatingTutor()" class="px-2.5 py-1 rounded-lg border border-indigo-500/40 bg-indigo-500/20 hover:bg-indigo-500/30 text-[11px] text-indigo-200 hover:text-white font-bold transition-colors" title="Mở trong cửa sổ Gia Sư AI để trò chuyện toàn màn hình">
+            💬 Mở trong Gia Sư AI ↗
+          </button>
+          <button type="button" onclick="toggleInlineFeynmanBox(false)" class="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white text-xs" title="Thu gọn giải thích">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="markdown-body text-xs sm:text-sm leading-relaxed txt-main selection:bg-indigo-500/30">
+        ${renderMarkdown(explData.text)}
+      </div>
+
+      ${followupsHtml}
+
+      <div class="pt-3 border-t border-white/10 space-y-2">
+        <div class="flex items-center gap-1.5">
+          <input id="inline-feynman-followup-input" type="text"
+            placeholder="Chưa hiểu chỗ nào? Hỏi tiếp Gia Sư AI ngay tại đây..."
+            onkeydown="if(event.key==='Enter') sendInlineFeynmanFollowup(${q.id})"
+            class="uni-input flex-1 px-3 py-1.5 text-xs rounded-xl"
+            style="background: var(--bg-surface);" />
+          <button type="button" onclick="sendInlineFeynmanFollowup(${q.id})"
+            class="btn-primary px-3.5 py-1.5 text-xs font-bold shrink-0 rounded-xl flex items-center gap-1">
+            <span>Hỏi tiếp</span> <span>➤</span>
+          </button>
+        </div>
+        <div id="inline-feynman-followup-spinner" class="hidden">
+          <div class="gemini-thinking-bar my-1">
+            <div class="gemini-sparkle-icon gemini-sparkle-sm"></div>
+            <span class="text-xs font-bold gemini-gradient-text">Gia Sư AI đang trả lời câu hỏi thêm...</span>
+            <div class="gemini-thinking-shimmer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  feynmanBox.classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+window.renderInlineFeynmanBox = renderInlineFeynmanBox;
+
+async function sendInlineFeynmanFollowup(qid) {
+  const q = (STATE?.exam?.questions || []).find((x) => x.id === qid) || STATE?.exam?.questions?.[STATE?.exam?.currentIndex];
+  if (!q) return;
+  const inp = document.getElementById('inline-feynman-followup-input');
+  const txt = (inp?.value || '').trim();
+  if (!txt) return;
+  inp.value = '';
+
+  const spinner = document.getElementById('inline-feynman-followup-spinner');
+  if (spinner) spinner.classList.remove('hidden');
+
+  if (!STATE.exam.feynmanFollowups) STATE.exam.feynmanFollowups = {};
+  if (!STATE.exam.feynmanFollowups[q.id]) STATE.exam.feynmanFollowups[q.id] = [];
+
+  const res = await sendTutorChatUnified(txt, {
+    mode: 'explain',
+    source: 'exam_feynman_followup'
+  });
+
+  if (spinner) spinner.classList.add('hidden');
+
+  if (res && res.ok && res.reply) {
+    STATE.exam.feynmanFollowups[q.id].push({
+      question: txt,
+      answer: res.reply,
+      timestamp: Date.now()
+    });
+    renderInlineFeynmanBox(q);
+    if (typeof playSound === 'function') playSound('pop');
+  } else {
+    if (typeof showToast === 'function') {
+      showToast('Không thể gửi câu hỏi tiếp theo, vui lòng thử lại!', 'warning');
+    }
+  }
+}
+window.sendInlineFeynmanFollowup = sendInlineFeynmanFollowup;
+
+async function askAiAboutCurrentExamQuestion(autoExplain = false, forceRefresh = false) {
   const q = STATE.exam.questions[STATE.exam.currentIndex];
   if (!q) {
     openFloatingTutor();
@@ -17715,57 +17943,140 @@ function askAiAboutCurrentExamQuestion(autoExplain = false) {
     setFloatingPersona('feynman');
   }
 
-  // 2. Mở cửa sổ Floating Tutor ngay lập tức để học viên thấy Gia Sư AI sẵn sàng
-  openFloatingTutor();
+  // Nếu người dùng KHÔNG yêu cầu autoExplain (ví dụ phím tắt KeyT muốn mở chat tự do):
+  if (!autoExplain) {
+    openFloatingTutor();
+    pinQuestionToTutor(q, {
+      label: `Câu ${idx}`,
+      user_answer: userAns,
+      is_correct: isCorrect,
+      hideAnswer,
+      source: 'exam',
+      open: true
+    });
+    return;
+  }
 
-  // 3. Ghim câu hỏi vào ngữ cảnh tương tác Gia Sư AI
+  // 2. Khi autoExplain = true (Bấm nút '🧒 Gia Sư AI Giải Chi Tiết (Feynman)' hoặc 'Áp Dụng'):
+  // -> KHÔNG mở cửa sổ nổi Floating Tutor gây che khuất phòng thi.
+  // -> Ghim ngữ cảnh vào Gia Sư AI ngầm (open: false) để Lịch sử Chat vẫn được lưu 100%.
   pinQuestionToTutor(q, {
     label: `Câu ${idx}`,
     user_answer: userAns,
     is_correct: isCorrect,
     hideAnswer,
-    source: 'exam'
+    source: 'exam',
+    open: false
   });
 
-  // 4. Nếu autoExplain (bấm nút 'Gia Sư AI Giải Chi Tiết (Feynman)' hoặc Áp dụng cấu hình):
-  if (autoExplain) {
-    if (tutorSendingLock) {
-      if (typeof showToast === 'function') {
-        showToast('Gia Sư AI đang tạo câu trả lời, vui lòng chờ trong giây lát...', 'info');
-      }
-      return;
+  // Đảm bảo bảng phản hồi câu hỏi hiển thị
+  const panel = document.getElementById('q-feedback-panel');
+  if (panel) panel.classList.remove('hidden');
+
+  const feynmanBox = document.getElementById('q-ai-feynman-box');
+  if (!feynmanBox) {
+    openFloatingTutor();
+    return;
+  }
+
+  // Đảm bảo độ dài chi tiết nếu chưa cài đặt
+  if (!currentTutorResponseLength) {
+    setTutorResponseLength('detailed');
+  }
+
+  // Nếu đã có lời giải trong cache của câu này và không yêu cầu refresh:
+  if (!forceRefresh && STATE.exam.feynmanExpl?.[q.id]?.text) {
+    renderInlineFeynmanBox(q, feynmanBox);
+    feynmanBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+
+  if (tutorSendingLock) {
+    if (typeof showToast === 'function') {
+      showToast('Gia Sư AI đang tạo câu trả lời, vui lòng chờ trong giây lát...', 'info');
     }
+    return;
+  }
 
-    // Đảm bảo độ dài chi tiết nếu chưa cài đặt
-    if (!currentTutorResponseLength) {
-      setTutorResponseLength('detailed');
-    }
+  const curPersona = currentTutorPersona || 'feynman';
+  const personaIcon = getPersonaIcon(curPersona);
+  const personaLabel = getPersonaDisplayName(curPersona);
+  const personaTitle = getPersonaFullTitle(curPersona);
 
-    const corr = String(q._effectiveCorrect || '').trim();
-    const curPersona = currentTutorPersona || 'feynman';
-    const personaTitle = curPersona === 'feynman'
-      ? 'kỹ thuật Feynman (bản chất, trực quan, dễ hiểu)'
-      : (curPersona === 'professor' ? 'phong cách Giáo Sư chuẩn mực học thuật' : (curPersona === 'speed' ? 'phong cách Giải Nhanh 10s chốt bẫy' : 'phong cách Giảng Viên Vấn Đáp phản biện'));
+  // Hiển thị khung chờ "Đang phân tích" xồ xuống ngay dưới phòng thi
+  feynmanBox.classList.remove('hidden');
+  feynmanBox.innerHTML = `
+    <div class="p-4 rounded-2xl border space-y-3" style="background: linear-gradient(180deg, rgba(30,27,75,0.45), rgba(15,23,42,0.65)); border-color: rgba(99,102,241,0.45);">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-base">${personaIcon}</span>
+          <span class="font-black text-indigo-300 text-xs sm:text-sm">Gia Sư AI Giải Chi Tiết</span>
+          <span class="badge-brand px-2 py-0.5 rounded-full text-[10px] font-black">${escapeHtml(personaLabel)}</span>
+        </div>
+        <div class="text-[10px] txt-muted flex items-center gap-1 font-semibold">
+          <span>⏳ Đang phân tích bản chất...</span>
+        </div>
+      </div>
+      <div class="gemini-thinking-bar my-2.5">
+        <div class="gemini-sparkle-icon gemini-sparkle-sm"></div>
+        <div class="flex items-center gap-2 min-w-[200px]">
+          <span class="text-xs font-bold gemini-gradient-text">Gia Sư Feynman đang phân tích bản chất câu hỏi...</span>
+          <div class="flex gap-1">
+            <span class="gemini-thinking-dot"></span>
+            <span class="gemini-thinking-dot"></span>
+            <span class="gemini-thinking-dot"></span>
+          </div>
+        </div>
+        <div class="gemini-thinking-shimmer"></div>
+      </div>
+    </div>
+  `;
+  feynmanBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-    let prompt = '';
-    if (isGraded) {
-      if (userAns && !isCorrect) {
-        prompt = `Ở Câu ${idx}, mình đã chọn đáp án ${userAns} nhưng đáp án đúng là ${corr}. Hãy giải thích chi tiết theo ${personaTitle}: làm rõ bản chất vì sao ${corr} đúng, mổ xẻ vì sao phương án ${userAns} là bẫy sai khiến mình nhầm lẫn, và phân tích vì sao các phương án khác chưa chính xác.`;
-      } else {
-        prompt = `Ở Câu ${idx} (đáp án đúng: ${corr}), hãy giải thích chi tiết bản chất theo ${personaTitle}: làm rõ cơ chế / nguyên lý vì sao ${corr} đúng và phân tích cặn kẽ vì sao các phương án khác sai hoặc cạm bẫy của câu này là gì.`;
-      }
+  const corr = String(q._effectiveCorrect || '').trim();
+  let prompt = '';
+  if (isGraded) {
+    if (userAns && !isCorrect) {
+      prompt = `Ở Câu ${idx}, mình đã chọn đáp án ${userAns} nhưng đáp án đúng là ${corr}. Hãy giải thích chi tiết theo ${personaTitle}: làm rõ bản chất vì sao ${corr} đúng, mổ xẻ vì sao phương án ${userAns} là bẫy sai khiến mình nhầm lẫn, và phân tích vì sao các phương án khác chưa chính xác.`;
     } else {
-      prompt = `Ở Câu ${idx}, hãy giải thích bản chất lý thuyết và phương pháp tư duy theo ${personaTitle} để tìm ra hướng đi đúng nhất cho bài toán này, lưu ý các bẫy thường gặp.`;
+      prompt = `Ở Câu ${idx} (đáp án đúng: ${corr}), hãy giải thích chi tiết bản chất theo ${personaTitle}: làm rõ cơ chế / nguyên lý vì sao ${corr} đúng và phân tích cặn kẽ vì sao các phương án khác sai hoặc cạm bẫy của câu này là gì.`;
     }
+  } else {
+    prompt = `Ở Câu ${idx}, hãy giải thích bản chất lý thuyết và phương pháp tư duy theo ${personaTitle} để tìm ra hướng đi đúng nhất cho bài toán này, lưu ý các bẫy thường gặp.`;
+  }
 
-    sendTutorChatUnified(prompt, {
-      mode: 'explain',
-      source: 'exam_feedback',
-      responseLength: currentTutorResponseLength || 'detailed',
-      persona: curPersona
-    });
+  // Gửi qua sendTutorChatUnified: TỰ ĐỘNG LƯU TOÀN BỘ VÀO LỊCH SỬ CHAT GIA SƯ AI
+  const res = await sendTutorChatUnified(prompt, {
+    mode: 'explain',
+    source: 'exam_feedback',
+    responseLength: currentTutorResponseLength || 'detailed',
+    persona: curPersona
+  });
+
+  if (res && res.ok && res.reply) {
+    if (!STATE.exam.feynmanExpl) STATE.exam.feynmanExpl = {};
+    STATE.exam.feynmanExpl[q.id] = {
+      text: res.reply,
+      persona: curPersona,
+      timestamp: Date.now()
+    };
+    renderInlineFeynmanBox(q, feynmanBox);
+    if (typeof playSound === 'function') playSound('pop');
+  } else {
+    feynmanBox.innerHTML = `
+      <div class="p-4 rounded-2xl border space-y-3 bg-rose-500/10 border-rose-500/30 text-xs">
+        <div class="flex items-center justify-between text-rose-300 font-bold">
+          <span>⚠️ Không thể nhận phản hồi từ AI</span>
+          <button type="button" onclick="askAiAboutCurrentExamQuestion(true, true)" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-500 transition-colors">
+            🔄 Thử lại
+          </button>
+        </div>
+        <p class="text-slate-300">${escapeHtml(res?.error?.message || 'Vui lòng kiểm tra kết nối mạng hoặc gọi lại sau giây lát.')}</p>
+      </div>
+    `;
   }
 }
+window.askAiAboutCurrentExamQuestion = askAiAboutCurrentExamQuestion;
 
 function askAiAboutCurrentTimedQuestion() {
   if (!window.TIMED_EXAM || !window.TIMED_EXAM.questions) return;
@@ -18166,6 +18477,8 @@ const STATE = {
     mnemonics: {},
     similarQuiz: {},
     customQa: {},
+    feynmanExpl: {},
+    feynmanFollowups: {},
     essayGrades: {},
     durationSeconds: 0,
     remainingSeconds: 0,
@@ -21451,6 +21764,8 @@ function launchExamWithQuestions(rawQuestions, title, forceNoShuffle = false) {
     mnemonics: {},
     similarQuiz: {},
     customQa: {},
+    feynmanExpl: {},
+    feynmanFollowups: {},
     essayGrades: {},
     durationSeconds: durationMin * 60,
     remainingSeconds: durationMin * 60,
@@ -22271,6 +22586,8 @@ function renderQuestionFeedbackArea(q) {
   const u = String(STATE.exam.answers[q.id] || '').trim();
   if (!STATE.exam.graded[q.id] && !u) {
     panel.classList.add('hidden');
+    const feynmanBox = document.getElementById('q-ai-feynman-box');
+    if (feynmanBox) renderInlineFeynmanBox(q, feynmanBox);
     return;
   }
 
@@ -22409,6 +22726,11 @@ function renderQuestionFeedbackArea(q) {
       deepBox.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     } else deepBox.classList.add('hidden');
+  }
+
+  const feynmanBox = document.getElementById('q-ai-feynman-box');
+  if (feynmanBox) {
+    renderInlineFeynmanBox(q, feynmanBox);
   }
 
   renderSimilarQuestionWidget(q.id);
@@ -26707,8 +27029,18 @@ async function callGeminiDirectFromBrowser(url, body = {}) {
     const curLen = String(body.response_length || body.responseLength || currentTutorResponseLength || 'detailed').toLowerCase();
 
     let personaPrompt = '';
-    if (curPersona === 'feynman') {
+    if (curPersona === 'feynman' || curPersona === 'feynman_pure') {
       personaPrompt = 'Đóng vai Gia Sư AI áp dụng Phương pháp Feynman (Feynman Technique) trực quan và dễ hiểu tuyệt đối như giảng cho học sinh 10 tuổi. Dùng 1 ẩn dụ đời sống sinh động, làm rõ cơ chế gốc rễ vì sao đáp án đúng được chọn và mổ xẻ vì sao từng phương án khác sai hoặc cạm bẫy trắc nghiệm ở đâu.';
+    } else if (curPersona === 'gen_z') {
+      personaPrompt = 'Đóng vai Gia Sư AI Gen Z cực kỳ dí dỏm, bắt trend, nói chuyện gần gũi nhưng chuẩn xác 100% kiến thức học thuật. Dùng ví dụ vui nhộn và bóc phốt các bẫy lừa của đề thi.';
+    } else if (curPersona === 'root_cause') {
+      personaPrompt = 'Đóng vai Gia Sư AI chuyên sâu Gốc Từ (Etymology) và bản chất định lý nền tảng. Giải thích logic suy luận nguyên bản và nguồn gốc hình thành khái niệm.';
+    } else if (curPersona === 'trap_buster') {
+      personaPrompt = 'Đóng vai Chuyên gia Chốt Bẫy trắc nghiệm: chỉ rõ từ khóa độc hại, dấu hiệu bẫy 5 giây, vì sao dễ chọn nhầm và công thức chốt nhanh.';
+    } else if (curPersona === 'socratic') {
+      personaPrompt = 'Đóng vai Gia Sư Socrates: đặt 2-3 câu hỏi phản biện gợi mở tư duy logic trước khi kết luận, dẫn dắt tự nhận ra bản chất.';
+    } else if (curPersona === 'clinical_sim') {
+      personaPrompt = 'Đóng vai Bác sĩ / Kỹ sư mô phỏng tình huống thực chiến: đưa kiến thức vào ngữ cảnh giải quyết vấn đề thực tế, phân tích hậu quả từng lựa chọn.';
     } else if (curPersona === 'professor') {
       personaPrompt = 'Đóng vai Giáo sư Đại học chuẩn mực, học thuật uyên bác: đi thẳng vào nguyên lý khoa học, cơ chế bản chất, thuật toán/công thức và điều kiện áp dụng.';
     } else if (curPersona === 'speed') {

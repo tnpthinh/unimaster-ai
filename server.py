@@ -1198,12 +1198,9 @@ async def get_questions(request):
                 return cached
 
         def _fetch():
-            qs = db.get_questions_by_subject(
-                sid, q_type=q_type, limit=limit, random_order=random_order, topic_tag=topic_tag
+            return db.get_questions_by_subject(
+                sid, q_type=q_type, limit=limit, random_order=random_order, topic_tag=topic_tag, difficulty=difficulty
             )
-            if difficulty and difficulty != "all":
-                qs = [q for q in qs if q.get("difficulty") == difficulty]
-            return qs
 
         questions = await asyncio.to_thread(_fetch)
         payload = {"success": True, "questions": questions}
@@ -1490,9 +1487,12 @@ async def submit_exam(request):
         uid = (request.get("user") or {"id": 1}).get("id", 1)
 
         def _score_and_persist():
-            all_q = db.get_questions_by_subject(subject_id)
-            q_map = {str(q["id"]): q for q in all_q}
             target_ids = [str(qid) for qid in question_ids] if question_ids else list(user_answers.keys())
+            if target_ids:
+                matching_qs = db.get_questions_by_ids(target_ids)
+            else:
+                matching_qs = db.get_questions_by_subject(subject_id)
+            q_map = {str(q["id"]): q for q in matching_qs}
 
             correct_count = 0.0
             total_questions = len(target_ids)
@@ -3408,11 +3408,12 @@ async def ai_roadmap_handler(request):
 
         mistake_questions = data.get("mistake_questions", [])
         if not mistake_questions and data.get("mistake_ids"):
-            m_ids = {int(x) for x in data.get("mistake_ids", []) if str(x).isdigit()}
-            all_qs = db.get_questions_by_subject(subject_id)
-            mistake_questions = [q["question_text"] for q in all_qs if q["id"] in m_ids]
+            m_ids = [int(x) for x in data.get("mistake_ids", []) if str(x).isdigit()]
+            if m_ids:
+                mistake_qs = await asyncio.to_thread(db.get_questions_by_ids, m_ids)
+                mistake_questions = [q["question_text"] for q in mistake_qs]
 
-        stats_summary = db.get_stats()
+        stats_summary = await asyncio.to_thread(db.get_stats)
         roadmap = await ai.ai_personalized_roadmap(subject_name, stats_summary, mistake_questions)
         return json_resp({"success": True, "roadmap": roadmap})
     except Exception as e:

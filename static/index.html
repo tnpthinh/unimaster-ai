@@ -1502,11 +1502,14 @@
                 <div class="text-[10px] txt-muted">
                   AI sẽ áp dụng phong cách này trong mọi giải thích chi tiết & hỏi đáp ngữ cảnh.
                 </div>
-                <button type="button" onclick="askAiAboutCurrentExamQuestion(true)" class="btn-primary px-3.5 py-1.5 text-xs font-black rounded-xl flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-95 transition-all">
+                <button type="button" onclick="if(typeof toggleExamTutorStylePanel==='function')toggleExamTutorStylePanel(false); askAiAboutCurrentExamQuestion(true, true)" class="btn-primary px-3.5 py-1.5 text-xs font-black rounded-xl flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-95 transition-all">
                   <span>🚀</span> <span>Áp Dụng & Giải Thích Ngay</span>
                 </button>
               </div>
             </div>
+
+            <!-- Khay Gia Sư Feynman Giải Chi Tiết Xồ Xuống Dưới Phòng Thi (Inline Cascade) -->
+            <div id="q-ai-feynman-box" class="hidden ai-callout ai-callout-indigo space-y-3 animate-fade-in"></div>
 
             <div id="q-feedback-more-ai-wrap" class="hidden p-3 rounded-xl border space-y-2.5 animate-fade-in" style="background-color: var(--bg-subtle); border-color: var(--border);">
               <div class="flex flex-wrap items-center gap-2">
