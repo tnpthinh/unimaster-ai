@@ -11139,10 +11139,20 @@ async function callGeminiRawFromBrowser(promptText, imageBase64 = null, mimeType
   const keys = getBrowserGeminiKeyPool();
   if (!keys.length) return null;
 
-  // Model cascade tối ưu tốc độ: Ưu tiên gemini-2.0-flash (siêu tốc ~400ms) rồi đến gemini-1.5-flash và 1.5-pro
-  const models = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'];
+  // Model cascade tối ưu tốc độ & khả dụng: Ưu tiên gemini-3.5-flash-lite, 3.5-flash và 3-flash-preview
+  const models = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3-flash-preview',
+    'gemini-flash-lite-latest',
+    'gemini-flash-latest',
+    'gemini-3.8-flash'
+  ];
+  let lastApiErrorMsg = '';
   for (let kTry = 0; kTry < keys.length; kTry++) {
-    const key = keys[(_browserKeyCursor + kTry) % keys.length];
+    const rawKey = keys[(_browserKeyCursor + kTry) % keys.length];
+    const key = String(rawKey || '').trim().replace(/^["']|["']$/g, '');
+    if (!key) continue;
     for (const model of models) {
       try {
         const parts = [{ text: promptText }];
@@ -11162,16 +11172,27 @@ async function callGeminiRawFromBrowser(promptText, imageBase64 = null, mimeType
             body: JSON.stringify(payload)
           }
         );
-        if (!r.ok) continue;
+        if (!r.ok) {
+          try {
+            const errJson = await r.json();
+            const msg = errJson?.error?.message || '';
+            if (msg) lastApiErrorMsg = msg;
+          } catch (_) {}
+          continue;
+        }
         const j = await r.json();
         const text = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
         if (text) {
           _browserKeyCursor = (_browserKeyCursor + kTry + 1) % keys.length;
+          window._LAST_BROWSER_GEMINI_ERROR = '';
           return text;
         }
-      } catch (_) {}
+      } catch (networkErr) {
+        lastApiErrorMsg = networkErr?.message || 'Lỗi mạng khi gọi Gemini API';
+      }
     }
   }
+  if (lastApiErrorMsg) window._LAST_BROWSER_GEMINI_ERROR = lastApiErrorMsg;
   return null;
 }
 
@@ -20583,7 +20604,7 @@ document.addEventListener('keydown', (e) => {
 
       if (path === '/api/ai/keys/add' && method === 'POST') {
         const raw = String(body.keys || body.api_keys || body.key || '');
-        const parsed = raw.split(/[\r\n,;]+/).map((s) => s.trim()).filter((k) => k.startsWith('AIza') || k.startsWith('AQ.'));
+        const parsed = raw.split(/[\r\n,;]+/).map((s) => s.trim().replace(/^["']|["']$/g, '')).filter((k) => k.length >= 20);
         const existing = getBrowserGeminiKeyPool();
         const existingSet = new Set(existing);
         const added = parsed.filter((k) => !existingSet.has(k));
@@ -20597,7 +20618,7 @@ document.addEventListener('keydown', (e) => {
           rejected_count: 0,
           total_count: merged.length,
           ready_count: merged.length,
-          message: `Đã lưu ${added.length} key vào Offline Sandbox.`
+          message: `Đã lưu ${added.length} key vào trình duyệt thành công.`
         };
       }
 
@@ -21257,7 +21278,6 @@ document.addEventListener('keydown', (e) => {
   }
 
   getBrowserGeminiKeyPool = function getBrowserGeminiKeyPool() {
-    if (!isOfflineSandboxAllowed()) return [];
     const keys = [];
     try {
       const arr = JSON.parse(localStorage.getItem('unimaster_offline_gemini_keys') || '[]');
@@ -21265,7 +21285,12 @@ document.addEventListener('keydown', (e) => {
     } catch (_) {}
     const single = localStorage.getItem('unimaster_offline_gemini_key');
     if (single) keys.push(single);
-    return [...new Set(keys.map((k) => String(k || '').trim()).filter(Boolean))];
+    const db = window.__UNIMASTER_OFFLINE_DB__;
+    if (db) {
+      if (Array.isArray(db.gemini_api_keys)) keys.push(...db.gemini_api_keys);
+      if (db.gemini_api_key) keys.push(db.gemini_api_key);
+    }
+    return [...new Set(keys.map((k) => String(k || '').trim().replace(/^["']|["']$/g, '')).filter(Boolean))];
   };
   window.getBrowserGeminiKeyPool = getBrowserGeminiKeyPool;
 
