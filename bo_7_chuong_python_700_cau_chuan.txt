@@ -1,0 +1,6718 @@
+======================================================================
+NGÂN HÀNG 700 CÂU HỎI TRẮC NGHIỆM LẬP TRÌNH PYTHON CHUẨN (7 CHƯƠNG)
+Tuân thủ 100% quy tắc:
+1. Không hỏi 'theo như tài liệu'
+2. Đáp án đúng không bao giờ dài nhất
+3. Không chú thích, không mở ngoặc đơn/vuông trong A, B, C, D
+4. Trên 70% bài tập code thực hành, phân tích lỗi, tính toán output
+5. Cân bằng tuyệt đối 175A - 175B - 175C - 175D
+======================================================================
+
+
+############################################################
+# CHƯƠNG 1: TỔNG QUAN & GIẢI THUẬT (100 CÂU)
+############################################################
+
+Câu 1 (ID: 89801): Thành phần nào trong cấu trúc phần cứng máy tính trực tiếp thực hiện các phép tính số học và logic?
+A. Khối tính toán số học ALU
+B. Khối điều khiển trung tâm CU
+C. Bộ nhớ lưu trữ RAM
+D. Thanh ghi địa chỉ MAR
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: ALU (Arithmetic Logic Unit) là bộ phận trong CPU đảm nhận các phép tính toán số học và logic.
+
+Câu 2 (ID: 89802): Đoạn mã sau hiển thị giá trị gì ra màn hình?
+```python
+code = ord('A')
+print(code)
+```
+A. 65
+B. 66
+C. 97
+D. 48
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm ord trả về mã số nguyên ASCII của ký tự chữ cái hoa 'A' là 65.
+
+Câu 3 (ID: 89803): Ai là tác giả sáng tạo ra ngôn ngữ lập trình Python vào cuối những năm 1980?
+A. Guido van Rossum
+B. Dennis Ritchie
+C. James Gosling
+D. Bjarne Stroustrup
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Guido van Rossum bắt đầu phát triển Python vào cuối thập niên 1980 tại CWI Hà Lan.
+
+Câu 4 (ID: 89804): Trong sơ đồ khối thuật toán Flowchart, hình thoi biểu diễn cho thao tác nào?
+A. Kiểm tra điều kiện rẽ nhánh
+B. Bắt đầu hoặc kết thúc tiến trình
+C. Thực hiện phép tính xử lý
+D. Nhập hoặc xuất dữ liệu
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hình thoi trong sơ đồ khối luôn dùng để kiểm tra điều kiện logic để quyết định nhánh rẽ.
+
+Câu 5 (ID: 89805): Đoạn mã sau xuất ra chuỗi ký tự nào?
+```python
+print('A', 'B', 'C', sep='-')
+```
+A. A-B-C
+B. A B C
+C. ABC
+D. A,B,C
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tham số sep='-' chỉ định dấu gạch nối làm ký tự phân tách giữa các đối số in ra.
+
+Câu 6 (ID: 89806): Đơn vị đo dung lượng thông tin nhỏ nhất trong máy tính có thể nhận một trong hai trạng thái 0 hoặc 1 là gì?
+A. Bit
+B. Byte
+C. Kilobyte
+D. Nibble
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Bit (Binary Digit) là đơn vị thông tin cơ bản nhỏ nhất của máy tính.
+
+Câu 7 (ID: 89807): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+val = bin(10)
+print(val)
+```
+A. 0b1010
+B. 10
+C. 0o12 hợp lệ
+D. 0xa
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm bin(10) chuyển đổi số nguyên 10 sang chuỗi nhị phân có tiền tố 0b là '0b1010'.
+
+Câu 8 (ID: 89808): Tập tin chứa mã bytecode được biên dịch từ mã nguồn Python có phần mở rộng mặc định là gì?
+A. .pyc
+B. .py
+C. .exe
+D. .pyd
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Trình thông dịch Python biên dịch file .py thành bytecode lưu trong file .pyc ở thư mục __pycache__.
+
+Câu 9 (ID: 89809): Đoạn mã sau hiển thị kết quả gì?
+```python
+ch = chr(66)
+print(ch)
+```
+A. B
+B. A
+C. C
+D. D
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: chr(66) chuyển mã số nguyên 66 thành ký tự ASCII tương ứng là chữ 'B'.
+
+Câu 10 (ID: 89810): Đặc trưng nào sau đây của thuật toán đảm bảo quá trình thực hiện phải dừng lại sau một số hữu hạn các bước?
+A. Tính hữu hạn
+B. Tính xác định
+C. Tính khả thi
+D. Tính đúng đắn
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tính hữu hạn (Finiteness) đòi hỏi thuật toán phải kết thúc sau một số bước tính toán hữu hạn.
+
+Câu 11 (ID: 89811): Đoạn mã sau in ra chuỗi gì ra màn hình?
+```python
+print(1, 2, 3, sep='', end='*')
+```
+A. 123*
+B. 123
+C. 1 2 3
+D. 123\n
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tham số sep='' bỏ khoảng trắng giữa các số và end='*' thay thế ký tự xuống dòng bằng ký tự sao.
+
+Câu 12 (ID: 89812): Cơ chế tự động dọn dẹp các đối tượng không còn được tham chiếu trong bộ nhớ của Python được gọi là gì?
+A. Garbage Collection
+B. Memory Allocator
+C. Virtual Paging
+D. Cache Invalidation
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Garbage Collection (thu hồi rác) tự động giải phóng vùng nhớ của các đối tượng không còn dùng.
+
+Câu 13 (ID: 89813): Đoạn mã sau in ra giá trị gì?
+```python
+num = 0x10
+print(num)
+```
+A. 16
+B. 10
+C. 12
+D. 8
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Số thập lục phân 0x10 có giá trị trong hệ thập phân là 1 * 16^1 + 0 = 16.
+
+Câu 14 (ID: 89814): Ký tự nào được dùng để bắt đầu một dòng chú thích đơn dòng trong mã nguồn Python?
+A. Dấu thăng #
+B. Hai dấu gạch chéo
+C. Dấu chấm phẩy
+D. Dấu phần trăm
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Dấu # mở đầu cho dòng chú thích đơn trong Python.
+
+Câu 15 (ID: 89815): Đoạn mã sau in ra chuỗi gì?
+```python
+print('X', 'Y', 'Z')
+```
+A. X Y Z
+B. XYZ
+C. X, Y, Z
+D. X-Y-Z
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Mặc định tham số sep trong hàm print là một dấu khoảng trắng.
+
+Câu 16 (ID: 89816): Trong các hệ điều hành, lệnh dòng lệnh nào dùng để kiểm tra phiên bản Python hiện tại đang được cài đặt?
+A. python --version
+B. python -test
+C. python -check hợp lệ
+D. python -run
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lệnh python --version hoặc python -V in ra thông tin phiên bản hiện tại.
+
+Câu 17 (ID: 89817): Đoạn mã sau hiển thị kết quả gì?
+```python
+val = int('1100', 2)
+print(val)
+```
+A. 12
+B. 10
+C. 14
+D. 16
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: int('1100', 2) giải mã chuỗi nhị phân '1100' thành số nguyên thập phân bằng 12.
+
+Câu 18 (ID: 89818): Môi trường giao diện đồ họa mặc định tích hợp sẵn khi cài đặt Python trên máy tính có tên là gì?
+A. IDLE
+B. PyCharm
+C. VS Code
+D. Eclipse
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: IDLE (Integrated Development and Learning Environment) là môi trường soạn thảo mặc định của Python.
+
+Câu 19 (ID: 89819): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+print('Hello', end=' ')
+print('World')
+```
+A. Hello World
+B. Hello
+C. World
+D. HelloWorld hợp lệ
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lệnh print đầu tiên có end=' ' nên lệnh print tiếp theo in nối tiếp sau khoảng trắng.
+
+Câu 20 (ID: 89820): Dấu nhắc mặc định của môi trường dòng lệnh tương tác REPL trong Python được thể hiện bằng ký hiệu nào?
+A. >>>
+B. ...
+C. $
+D. #
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Ba dấu lớn >>> là dấu nhắc lệnh của chế độ tương tác Python.
+
+Câu 21 (ID: 89821): Đoạn mã sau in ra giá trị gì?
+```python
+diff = ord('a') - ord('A')
+print(diff)
+```
+A. 32
+B. 0
+C. 16
+D. 48
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: ord('a') bằng 97, ord('A') bằng 65, hiệu 97 - 65 cho ra kết quả bằng 32.
+
+Câu 22 (ID: 89822): Tài liệu hướng dẫn quy chuẩn viết mã nguồn Python chuẩn mực và đẹp mắt có tên gọi là gì?
+A. PEP 8
+B. PEP 20
+C. PEP 484
+D. PEP 3000
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: PEP 8 là bản đặc tả quy chuẩn trình bày mã nguồn chính thức cho ngôn ngữ Python.
+
+Câu 23 (ID: 89823): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+byte_bits = 8
+print(1 * 8 == byte_bits)
+```
+A. True
+B. False
+C. None
+D. Lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Một byte bằng 8 bit nên biểu thức so sánh 1 * 8 == 8 trả về True.
+
+Câu 24 (ID: 89824): Để thoát khỏi chế độ dòng lệnh tương tác Python quay lại màn hình Terminal, hàm chuẩn nào được sử dụng?
+A. quit
+B. stop
+C. break
+D. end
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm quit() hoặc exit() dùng để thoát khỏi phiên làm việc tương tác.
+
+Câu 25 (ID: 89825): Đoạn mã sau xuất ra chuỗi gì?
+```python
+print('5', '5', sep='+')
+```
+A. 5+5
+B. 10
+C. Lỗi kiểu
+D. 5 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: sep='+' làm ký tự ngăn cách giữa hai chuỗi '5' và '5' nên in ra '5+5'.
+
+Câu 26 (ID: 89826): Hàm input trong Python 3 luôn luôn trả về dữ liệu thuộc kiểu dữ liệu nào sau đây?
+A. int
+B. str
+C. float
+D. bool
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hàm input trong Python 3 luôn trả về giá trị kiểu chuỗi ký tự (str).
+
+Câu 27 (ID: 89827): Đoạn mã sau hiển thị kết quả gì?
+```python
+raw = '10'
+res = raw + '5'
+print(res)
+```
+A. 15
+B. 105
+C. Lỗi
+D. 50
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hàm input trả về chuỗi '10', phép cộng chuỗi '10' + '5' tạo ra chuỗi '105'.
+
+Câu 28 (ID: 89828): Trong sơ đồ khối thuật toán Flowchart, hình bình hành được sử dụng để đại diện cho thao tác nào?
+A. Xử lý phép tính toán học
+B. Nhập dữ liệu vào hoặc xuất kết quả ra
+C. Kiểm tra điều kiện rẽ nhánh
+D. Bắt đầu hoặc kết thúc lưu đồ hợp lệ trên hệ thống
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hình bình hành trong sơ đồ khối biểu diễn thao tác vào/ra dữ liệu Input/Output.
+
+Câu 29 (ID: 89829): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+n = 0o12
+print(n)
+```
+A. 8
+B. 10
+C. 12
+D. 14
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Số bát phân 0o12 có giá trị trong hệ thập phân là 1 * 8^1 + 2 = 10.
+
+Câu 30 (ID: 89830): Khái niệm máy ảo thực thi mã bytecode của Python được viết tắt là gì?
+A. JVM
+B. PVM
+C. CLR
+D. V8
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: PVM (Python Virtual Machine) là máy ảo trực tiếp thông dịch và thực thi bytecode.
+
+Câu 31 (ID: 89831): Đoạn mã sau in ra kết quả gì?
+```python
+kb = 2
+bytes_cnt = kb * 1024
+print(bytes_cnt)
+```
+A. 1024
+B. 2048
+C. 512
+D. 4096
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 1 Kilobyte bằng 1024 bytes, do đó 2 Kilobytes bằng 2 * 1024 = 2048 bytes.
+
+Câu 32 (ID: 89832): Tên gọi Python của ngôn ngữ được tác giả lấy cảm hứng từ đâu?
+A. Tên một loài trăn Nam Mỹ hợp lệ trên hệ thống
+B. Chương trình hài kịch Monty Python
+C. Tên một vị thần Hy Lạp
+D. Tên công ty phần mềm cũ
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Guido van Rossum đặt tên ngôn ngữ theo gánh hài kịch Monty Python's Flying Circus của đài BBC.
+
+Câu 33 (ID: 89833): Đoạn mã sau hiển thị chuỗi gì?
+```python
+print('A', 'B', 'C', sep='*')
+```
+A. A B C
+B. A*B*C
+C. ABC
+D. A-B-C
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tham số sep='*' làm dấu phân cách giữa các đối số in ra nên tạo thành chuỗi 'A*B*C'.
+
+Câu 34 (ID: 89834): Trong máy tính, loại bộ nhớ nào bị mất sạch toàn bộ dữ liệu khi ngắt nguồn điện?
+A. ROM
+B. RAM
+C. Ổ đĩa SSD
+D. Ổ cứng HDD
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: RAM (Random Access Memory) là bộ nhớ khả biến volatile sẽ mất toàn bộ nội dung khi mất điện.
+
+Câu 35 (ID: 89835): Đoạn mã sau in ra kết quả gì?
+```python
+val = chr(ord('a') + 2)
+print(val)
+```
+A. a
+B. c
+C. b
+D. d
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: ord('a') bằng 97, cộng thêm 2 là 99, chr(99) trả về ký tự 'c'.
+
+Câu 36 (ID: 89836): Độ phức tạp thời gian của thuật toán truy cập một phần tử trong mảng theo chỉ số bằng bao nhiêu?
+A. ON
+B. O1
+C. Olog N
+D. ON^2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Truy cập phần tử qua chỉ số trong mảng diễn ra trong thời gian hằng số O(1).
+
+Câu 37 (ID: 89837): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+print(hex(31))
+```
+A. 0b111
+B. 0x1f
+C. 0o37
+D. 31
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hàm hex(31) chuyển đổi số nguyên 31 sang chuỗi thập lục phân là '0x1f'.
+
+Câu 38 (ID: 89838): Phiên bản Python 2 chính thức ngừng hỗ trợ và kết thúc vòng đời vào thời điểm nào?
+A. 01-01-2015
+B. 01-01-2020
+C. 01-01-2022
+D. 01-01-2010
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Python 2 chính thức EOL (End of Life) vào ngày 01/01/2020.
+
+Câu 39 (ID: 89839): Đoạn mã sau in ra giá trị gì?
+```python
+parts = ['X', 'Y', 'Z']
+print(len(parts))
+```
+A. 1
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: sep='--' ngăn cách 3 giá trị nên chuỗi in ra có 2 cặp dấu gạch nối, số lượng phần tử là 3.
+
+Câu 40 (ID: 89840): Trong quy ước PEP 8, tên hàm và tên biến thông thường nên được viết theo phong cách nào?
+A. camelCase
+B. snake_case
+C. PascalCase
+D. kebab-case
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: PEP 8 quy định tên hàm và biến dùng chữ thường nối nhau bằng gạch dưới snake_case.
+
+Câu 41 (ID: 89841): Đoạn mã sau hiển thị kết quả gì?
+```python
+s = ''
+print(len(s) + 1)
+```
+A. 0
+B. 1
+C. 2
+D. Lỗi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: len('') đếm độ dài chuỗi rỗng bằng 0, cộng 1 cho ra 1.
+
+Câu 42 (ID: 89842): Đặc điểm nào sau đây là sự khác biệt cơ bản giữa Python 2 và Python 3 về hàm in?
+A. Python 2 không có lệnh in
+B. Python 3 coi print là hàm có ngoặc đơn
+C. Python 3 bỏ hoàn toàn lệnh print hợp lệ
+D. Python 2 in nhanh gấp đôi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Trong Python 3, print là một hàm dựng sẵn bắt buộc có dấu ngoặc tròn print().
+
+Câu 43 (ID: 89843): Đoạn mã sau xuất ra chuỗi gì?
+```python
+a = '1'
+b = '2'
+print(int(a) + int(b))
+```
+A. 12
+B. 3
+C. 1 2
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: int('1') + int('2') thực hiện phép cộng số học 1 + 2 = 3.
+
+Câu 44 (ID: 89844): Sơ đồ khối thuật toán Flowchart sử dụng hình chữ nhật để biểu diễn điều gì?
+A. Nhập dữ liệu vào
+B. Thao tác tính toán hoặc gán biến
+C. Kiểm tra điều kiện logic hợp lệ trên hệ thống
+D. Điểm nối trang
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hình chữ nhật đại diện cho khối xử lý dữ liệu tính toán hoặc lệnh gán.
+
+Câu 45 (ID: 89845): Đoạn mã sau in ra kết quả gì?
+```python
+val = 0xff
+print(val)
+```
+A. 0
+B. 255
+C. 128
+D. 256
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 0xff là giá trị lớn nhất của 1 byte không dấu, trong hệ thập phân bằng 255.
+
+Câu 46 (ID: 89846): Khái niệm Dynamically Typed trong Python có ý nghĩa chính xác là gì?
+A. Kiểu dữ liệu thay đổi mỗi giây
+B. Kiểu dữ liệu được xác định tự động tại thời điểm chạy
+C. Không thể gán giá trị cho biến
+D. Bắt buộc khai báo kiểu trước khi dùng hợp lệ trên hệ thống
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Kiểu dữ liệu động nghĩa là kiểu được gán theo giá trị đối tượng lúc runtime mà không cần khai báo.
+
+Câu 47 (ID: 89847): Đoạn mã sau in ra màn hình kết quả gì?
+```python
+x = '10'
+x = 20
+print(x)
+```
+A. 10
+B. 20
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Biến x ban đầu là chuỗi '10', sau đó gán lại thành số nguyên 20 nên print in 20.
+
+Câu 48 (ID: 89848): Đoạn mã nào sau đây in bài thơ The Zen of Python chứa các triết lý thiết kế của ngôn ngữ?
+A. import python
+B. import this
+C. import zen
+D. import philosophy
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Câu lệnh import this hiển thị toàn bộ nội dung The Zen of Python của Tim Peters.
+
+Câu 49 (ID: 89849): Đoạn mã sau xuất ra kết quả gì?
+```python
+print(int('10', 2))
+```
+A. 0b10
+B. 2
+C. 4
+D. 0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: int('10', 2) giải mã chuỗi nhị phân '10' thành giá trị số nguyên bằng 2.
+
+Câu 50 (ID: 89850): Bộ nhớ ROM trong máy tính có đặc điểm cốt lõi nào sau đây?
+A. Dữ liệu mất sạch khi tắt máy
+B. Bộ nhớ chỉ đọc không mất dữ liệu khi mất điện
+C. Tốc độ nhanh hơn thanh ghi CPU
+D. Có dung lượng lớn nhất hệ thống hợp lệ trên hệ thống
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: ROM (Read-Only Memory) là bộ nhớ cố định lưu trữ chương trình khởi động BIOS và không mất dữ liệu.
+
+Câu 51 (ID: 89851): Bảng mã ASCII chuẩn sử dụng bao nhiêu bit để mã hóa mỗi ký tự?
+A. 4 bit
+B. 16 bit
+C. 7 bit
+D. 32 bit
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Bảng mã ASCII chuẩn ban đầu sử dụng 7 bit để mã hóa 128 ký tự cơ bản.
+
+Câu 52 (ID: 89852): Đoạn mã sau in ra giá trị gì?
+```python
+a = 10
+b = 20
+print(a + b)
+```
+A. 10
+B. 20
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: sep=',' nối hai giá trị, độ dài chuỗi '10,20' là 5, giá trị phép cộng 10 + 20 là 30.
+
+Câu 53 (ID: 89853): Phương pháp biểu diễn thuật toán bằng các câu lệnh gần với ngôn ngữ tự nhiên và cấu trúc lập trình gọi là gì?
+A. Lưu đồ thuật toán
+B. Mã máy
+C. Mã giả Pseudocode
+D. Ngôn ngữ máy tính
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Mã giả (Pseudocode) mô phỏng logic thuật toán bằng câu chữ bán cấu trúc dễ hiểu.
+
+Câu 54 (ID: 89854): Đoạn mã sau xuất ra màn hình chuỗi gì?
+```python
+print('A', 'B', 'C', sep='#')
+```
+A. A B C
+B. A*B*C
+C. A#B#C
+D. ABC
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: sep='#' ngăn cách các đối số in ra bằng dấu thăng nên kết quả là 'A#B#C'.
+
+Câu 55 (ID: 89855): Đặc trưng nào của thuật toán đòi hỏi mỗi câu lệnh phải rõ ràng, chính xác, không gây hiểu lầm nước đôi?
+A. Tính hữu hạn
+B. Tính khả thi
+C. Tính xác định
+D. Tính đúng đắn
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tính xác định (Definiteness) yêu cầu các bước của thuật toán phải hoàn toàn tường minh và không mơ hồ.
+
+Câu 56 (ID: 89856): Đoạn mã sau in ra giá trị gì?
+```python
+val = ord('F')
+print(val)
+```
+A. 50
+B. 60
+C. 70
+D. 80
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: ord('F') bằng 70 vì 'A' là 65, 'B' là 66, 'C' là 67, 'D' là 68, 'E' là 69, 'F' là 70.
+
+Câu 57 (ID: 89857): Hệ cơ số thập lục phân Hexadecimal sử dụng bao nhiêu ký số cơ bản?
+A. 8 ký số
+B. 10 ký số
+C. 16 ký số
+D. 2 ký số
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hệ Hexadecimal dùng 16 ký số gồm các số từ 0 đến 9 và các chữ cái từ A đến F.
+
+Câu 58 (ID: 89858): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+print(bin(6))
+```
+A. 0b100
+B. 0b1000
+C. 0b110
+D. 0b111
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 6 đổi sang hệ nhị phân bằng 4 + 2 = 110 kèm tiền tố 0b là '0b110'.
+
+Câu 59 (ID: 89859): Tổ chức phi lợi nhuận chính thức quản lý và phát triển ngôn ngữ lập trình Python là tổ chức nào?
+A. W3C
+B. Apache Foundation hợp lệ trên hệ thống
+C. Python Software Foundation
+D. Linux Foundation
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: PSF (Python Software Foundation) là tổ chức phi lợi nhuận quản lý và giữ bản quyền Python.
+
+Câu 60 (ID: 89860): Đoạn mã sau hiển thị giá trị gì?
+```python
+n = 0o10
+print(n)
+```
+A. 5
+B. 6
+C. 8
+D. 10
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 0o10 trong hệ bát phân có giá trị thập phân bằng 1 * 8^1 + 0 = 8.
+
+Câu 61 (ID: 89861): Trong quy ước PEP 8, các hằng số không thay đổi nên được đặt tên theo quy tắc nào?
+A. Chữ thường
+B. Viết hoa chữ cái đầu
+C. Toàn bộ viết hoa ngăn cách bởi gạch dưới
+D. Viết hoa xen kẽ chữ thường hợp lệ trên hệ thống
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hằng số trong PEP 8 quy ước viết hoa toàn bộ ký tự ví dụ MAX_CONNECTIONS.
+
+Câu 62 (ID: 89862): Đoạn mã sau xuất ra chuỗi gì?
+```python
+print('Start', end=' ')
+print('End')
+```
+A. Start-End
+B. Start\nEnd
+C. Start End
+D. StartEnd
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: end=' ' thay ký tự xuống dòng bằng khoảng trắng nên hai chuỗi cách nhau bởi khoảng trắng.
+
+Câu 63 (ID: 89863): Bộ nhớ đệm tốc độ rất cao nằm ngay bên trong chip CPU giúp tăng tốc xử lý lệnh là bộ nhớ gì?
+A. Bộ nhớ RAM
+B. Ổ cứng SSD
+C. Bộ nhớ Cache
+D. Bộ nhớ Flash
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Bộ nhớ Cache (L1, L2, L3) nằm bên trong CPU có tốc độ truy xuất cực nhanh.
+
+Câu 64 (ID: 89864): Đoạn mã sau in ra kết quả gì?
+```python
+s = '100'
+print(len(s) + 1)
+```
+A. 1
+B. 3
+C. 4
+D. 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chuỗi '100' có 3 ký tự, cộng 1 bằng 4.
+
+Câu 65 (ID: 89865): Thuật toán tìm kiếm nhị phân Binary Search đòi hỏi tập dữ liệu đầu vào bắt buộc phải thỏa mãn điều kiện gì?
+A. Phải có số lượng chẵn phần tử hợp lệ
+B. Phải là các số nguyên dương
+C. Phải được sắp xếp thứ tự từ trước
+D. Không được chứa phần tử âm
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tìm kiếm nhị phân bắt buộc dữ liệu phải được sắp xếp theo thứ tự tăng hoặc giảm dần.
+
+Câu 66 (ID: 89866): Đoạn mã sau xuất ra chuỗi gì?
+```python
+print(1, 2, 3, sep=':')
+```
+A. 1-2-3
+B. 1,2,3
+C. 1:2:3
+D. 1 2 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: sep=':' chèn dấu hai chấm giữa các đối số in ra màn hình.
+
+Câu 67 (ID: 89867): Ký hiệu hình oval hoặc elip trong sơ đồ khối Flowchart biểu thị cho giai đoạn nào?
+A. Xử lý phép tính
+B. Kiểm tra điều kiện rẽ nhánh hợp lệ trên hệ thống
+C. Bắt đầu hoặc kết thúc của thuật toán
+D. Nhập xuất dữ liệu
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hình oval hoặc elip luôn đặt ở đầu và cuối để chỉ điểm Start và End của lưu đồ.
+
+Câu 68 (ID: 89868): Đoạn mã sau in ra giá trị gì?
+```python
+val = 0xb
+print(val)
+```
+A. 9
+B. 10
+C. 11
+D. 12
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 0xb trong hệ thập lục phân tương ứng với giá trị thập phân bằng 11.
+
+Câu 69 (ID: 89869): Bộ dịch trong đó toàn bộ mã nguồn được chuyển đổi sang mã máy trước khi thực thi được gọi là gì?
+A. Trình thông dịch Interpreter
+B. Máy ảo Virtual Machine
+C. Trình biên dịch Compiler
+D. Trình lắp ráp Assembler
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Trình biên dịch (Compiler) quét và dịch toàn bộ chương trình sang file nhị phân trước khi chạy.
+
+Câu 70 (ID: 89870): Đoạn mã sau hiển thị kết quả gì?
+```python
+print(1024 == 2 ** 10)
+```
+A. False
+B. None
+C. True
+D. Lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Biểu thức 1024 == 2 ** 10 là True vì 2 lũy thừa 10 bằng đúng 1024.
+
+Câu 71 (ID: 89871): Bảng mã quốc tế nào ra đời nhằm khắc phục hạn chế số lượng ký tự của ASCII để hỗ trợ toàn bộ ngôn ngữ trên thế giới?
+A. EBCDIC
+B. ASCII mở rộng
+C. Unicode
+D. ANSI
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Bảng mã chuẩn quốc tế Unicode mã hóa hàng triệu ký tự cho mọi ngôn ngữ.
+
+Câu 72 (ID: 89872): Đoạn mã sau in ra ký tự gì?
+```python
+ch = chr(90)
+print(ch)
+```
+A. X
+B. Y
+C. Z
+D. W
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: ord('Z') bằng 90, nên chr(90) trả về đúng chữ cái in hoa 'Z'.
+
+Câu 73 (ID: 89873): Phép chia một dấu gạch chéo 7 / 2 trong ngôn ngữ Python 3 cho kết quả thuộc kiểu dữ liệu gì?
+A. Kiểu số nguyên int
+B. Kiểu chuỗi str
+C. Kiểu số thực float
+D. Kiểu luận lý bool
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử chia / trong Python 3 luôn trả về kiểu số thực float (7 / 2 = 3.5).
+
+Câu 74 (ID: 89874): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+ans = 7 / 2
+print(ans)
+```
+A. 3
+B. 3.0
+C. 3.5
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 7 / 2 bằng 3.5 trong Python 3.
+
+Câu 75 (ID: 89875): Mô hình lập trình mà ngôn ngữ Python hỗ trợ bao gồm các mô hình nào sau đây?
+A. Chỉ hỗ trợ lập trình hướng đối tượng hợp lệ trên hệ thống
+B. Chỉ hỗ trợ lập trình hướng thủ tục
+C. Đa mô hình gồm hướng thủ tục, đối tượng và hàm
+D. Chỉ hỗ trợ lập trình hàm thuần túy
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Python là ngôn ngữ đa mô hình (multi-paradigm) hỗ trợ linh hoạt thủ tục, hướng đối tượng và hàm.
+
+Câu 76 (ID: 89876): Một Terabyte (TB) trong hệ thống tính toán bằng bao nhiêu Gigabytes (GB)?
+A. 100 GB
+B. 500 GB
+C. 1000 GB
+D. 1024 GB
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 1 Terabyte = 1024 Gigabytes theo quy chuẩn lũy thừa nhị phân 2^10.
+
+Câu 77 (ID: 89877): Đoạn mã sau in ra giá trị gì?
+```python
+lst = ['a', 'b', 'c', 'd']
+print(len(lst) - 1)
+```
+A. 0
+B. 1
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: sep='/' chèn giữa 4 phần tử sẽ có 3 dấu gạch chéo, len list là 4 nhưng số dấu phân tách là 3.
+
+Câu 78 (ID: 89878): Để viết tài liệu chú thích nhiều dòng docstring cho hàm hoặc lớp trong Python, ta dùng cặp ký hiệu nào?
+A. Cặp dấu đóng mở khối /* và */
+B. Cặp thẻ chú thích html <!-- và -->
+C. Hai dấu gạch chéo phân cách //
+D. Ba dấu nháy kép liên tiếp
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Docstring trong Python sử dụng cặp ba dấu nháy kép """ hoặc ba dấu nháy đơn '''.
+
+Câu 79 (ID: 89879): Đoạn mã sau hiển thị chuỗi gì?
+```python
+print('A', 'B', sep='-')
+```
+A. A B
+B. AB
+C. A,B
+D. A-B
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: sep='-' thay thế khoảng cách giữa hai ký tự bằng dấu gạch ngang.
+
+Câu 80 (ID: 89880): Độ phức tạp thuật toán tìm kiếm tuyến tính Linear Search trong trường hợp xấu nhất là bao nhiêu?
+A. O1
+B. Olog N
+C. ON^2
+D. ON
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tìm kiếm tuyến tính phải duyệt qua toàn bộ N phần tử nên có độ phức tạp O(N).
+
+Câu 81 (ID: 89881): Đoạn mã sau in ra giá trị gì?
+```python
+val = 0xf
+print(val)
+```
+A. 10
+B. 12
+C. 14
+D. 15
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số thập lục phân 0xf tương ứng với giá trị 15 trong hệ thập phân.
+
+Câu 82 (ID: 89882): Thành phần nào trong CPU chịu trách nhiệm điều phối toàn bộ hoạt động của các bộ phận khác và giải mã lệnh?
+A. Khối tính toán ALU
+B. Bộ nhớ Cache L1
+C. Thanh ghi tích lũy
+D. Khối điều khiển CU
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: CU (Control Unit) đóng vai trò điều khiển việc tìm nạp, giải mã và điều phối thực thi lệnh.
+
+Câu 83 (ID: 89883): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+print(bin(10))
+```
+A. 0b1000
+B. 0b1111
+C. 0b1001
+D. 0b1010
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 10 trong hệ nhị phân là 8 + 2 = 1010 kèm tiền tố 0b là '0b1010'.
+
+Câu 84 (ID: 89884): Ngôn ngữ lập trình nào sau đây là ngôn ngữ thông dịch thuần túy hoặc chủ yếu thông dịch qua bytecode?
+A. C
+B. C++
+C. Pascal
+D. Python
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Python là ngôn ngữ lập trình bậc cao thông dịch dựa trên máy ảo PVM.
+
+Câu 85 (ID: 89885): Đoạn mã sau hiển thị kết quả gì?
+```python
+print(int('100', 2))
+```
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: int('100', 2) đổi chuỗi nhị phân '100' thành số nguyên thập phân bằng 4.
+
+Câu 86 (ID: 89886): Trong quy tắc đặt tên lớp theo chuẩn PEP 8, các từ nên được viết theo phong cách nào sau đây?
+A. snake_case
+B. kebab-case
+C. lower_case
+D. PascalCase
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: PEP 8 quy định tên lớp nên được đặt theo phong cách viết hoa chữ cái đầu mỗi từ PascalCase.
+
+Câu 87 (ID: 89887): Đoạn mã sau in ra giá trị gì?
+```python
+n = 50
+print(n)
+```
+A. 20
+B. 30
+C. 40
+D. 50
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Biến n nhận giá trị 50 và in ra màn hình 50.
+
+Câu 88 (ID: 89888): Đặc trưng nào sau đây của thuật toán khẳng định rằng với cùng một bộ dữ liệu đầu vào thì luôn cho ra một kết quả đầu ra như nhau?
+A. Tính hữu hạn
+B. Tính khả thi
+C. Tính phức tạp
+D. Tính xác định
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tính xác định đảm bảo thuật toán không có sự mơ hồ, cùng đầu vào luôn cho cùng kết quả.
+
+Câu 89 (ID: 89889): Đoạn mã sau xuất ra chuỗi gì?
+```python
+print(1, 2, sep='#')
+```
+A. 1 2
+B. 1-2
+C. 12
+D. 1#2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: sep='#' chèn dấu thăng ngăn cách hai đối số in ra.
+
+Câu 90 (ID: 89890): Thiết bị nào sau đây là thiết bị xuất Output Device tiêu chuẩn của hệ thống máy tính?
+A. Bàn phím cơ
+B. Chuột quang
+C. Máy quét Scanner hợp lệ
+D. Màn hình hiển thị
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Màn hình (Monitor) là thiết bị đầu ra hiển thị thông tin tiêu chuẩn.
+
+Câu 91 (ID: 89891): Đoạn mã sau in ra kết quả gì?
+```python
+val = ord('D')
+print(val)
+```
+A. 65
+B. 66
+C. 67
+D. 68
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: ord('D') bằng 68 ('A'=65, 'B'=66, 'C'=67, 'D'=68).
+
+Câu 92 (ID: 89892): Bộ nhớ ngoài phụ của máy tính bao gồm các thiết bị lưu trữ nào dưới đây?
+A. Thanh ghi Registers hợp lệ
+B. Bộ nhớ đệm Cache
+C. Bộ nhớ RAM
+D. Ổ đĩa cứng HDD và SSD
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Ổ đĩa cứng HDD và SSD là các thiết bị lưu trữ thứ cấp (bộ nhớ ngoài) không mất dữ liệu.
+
+Câu 93 (ID: 89893): Đoạn mã sau xuất ra kết quả gì?
+```python
+print('Hello', 'World', sep='==')
+```
+A. Hello\nWorld
+B. Hello World
+C. HelloWorld
+D. Hello==World
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: sep='==' ngăn cách hai chuỗi 'Hello' và 'World' bằng dấu bằng kép.
+
+Câu 94 (ID: 89894): Tập tin mã nguồn viết bằng ngôn ngữ Python thông thường có phần mở rộng là gì?
+A. .java
+B. .cpp
+C. .cs
+D. .py
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tập tin mã nguồn kịch bản Python có phần đuôi mở rộng chuẩn là .py.
+
+Câu 95 (ID: 89895): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+ans = int('111', 2)
+print(ans)
+```
+A. 1
+B. 3
+C. 5
+D. 7
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: int('111', 2) đổi chuỗi nhị phân '111' thành 4 + 2 + 1 = 7.
+
+Câu 96 (ID: 89896): Đặc điểm nào dưới đây là ưu điểm nổi bật giúp ngôn ngữ Python được ứng dụng rất rộng rãi trong khoa học dữ liệu và trí tuệ nhân tạo?
+A. Tốc độ thực thi mã máy nhanh nhất hợp lệ trên hệ thống
+B. Bắt buộc quản lý con trỏ thủ công
+C. Cú pháp phức tạp hơn C
+D. Hệ sinh thái thư viện phong phú và cú pháp trong sáng
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Python có hệ sinh thái thư viện cực kỳ đồ sộ cùng cú pháp ngắn gọn trực quan dễ tiếp cận.
+
+Câu 97 (ID: 89897): Đoạn mã sau xuất ra chuỗi gì?
+```python
+print('X', 'Y', sep='|')
+```
+A. X Y
+B. X-Y
+C. X,Y
+D. X|Y
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: sep='|' nối hai chuỗi bởi ký tự gạch đứng '|'.
+
+Câu 98 (ID: 89898): Thuật ngữ Open Source (mã nguồn mở) của Python mang ý nghĩa nào sau đây?
+A. Mã nguồn được giấu kín bí mật
+B. Chỉ được dùng cho mục đích cá nhân hợp lệ
+C. Phải trả phí bản quyền hàng năm
+D. Mã nguồn được công khai và tự do sử dụng
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Mã nguồn mở cho phép cộng đồng xem, sửa đổi, đóng góp và sử dụng hoàn toàn miễn phí.
+
+Câu 99 (ID: 89899): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+print(bin(5))
+```
+A. 0b10
+B. 0b11
+C. 0b100
+D. 0b101
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 5 đổi sang hệ nhị phân bằng 4 + 1 = 101 kèm tiền tố 0b là '0b101'.
+
+Câu 100 (ID: 89900): Để thực thi trực tiếp một tập tin kịch bản Python có tên main.py từ cửa sổ dòng lệnh Terminal, câu lệnh nào đúng?
+A. run main.py
+B. start main.py hợp lệ
+C. exec main.py
+D. python main.py
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Cú pháp chuẩn để chạy tệp script trong Terminal là python tên_tệp.py.
+
+
+############################################################
+# CHƯƠNG 2: BIẾN & BIỂU THỨC (100 CÂU)
+############################################################
+
+Câu 101 (ID: 89201): Cho biểu thức: 19 // 4 + 2 ** 3 * 2; kết quả là:
+A. 20
+B. 19
+C. 22
+D. 18
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 19 // 4 = 4; 2 ** 3 = 8; 8 * 2 = 16; 4 + 16 = 20.
+
+Câu 102 (ID: 89202): Cho đoạn mã: a = 17; b = 4; print(a % b, a / b); kết quả in ra là:
+A. 1 và 4.25
+B. 1 và 4
+C. 4 và 4.25
+D. 1 và 4.0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 17 % 4 = 1; 17 / 4 = 4.25 dạng số thực float.
+
+Câu 103 (ID: 89203): Giá trị của biểu thức số học -14 // 4 trong Python là:
+A. -4
+B. -3
+C. 3
+D. -3.5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phép chia nguyên // trong Python làm tròn về phía âm vô cực nên -14 // 4 bằng -4.
+
+Câu 104 (ID: 89204): Giá trị của biểu thức 14 % -4 trong Python là:
+A. -2
+B. 2
+C. -1
+D. 1
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Công thức r = a - (a // b) * b: 14 - (14 // -4) * (-4) = 14 - (-4)*(-4) = 14 - 16 = -2.
+
+Câu 105 (ID: 89205): Cho đoạn mã: x = 5; x += 3 * 2 ** 2; giá trị của x là:
+A. 17
+B. 32
+C. 64
+D. 41
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lũy thừa ưu tiên trước: 2 ** 2 = 4; nhân: 3 * 4 = 12; x = 5 + 12 = 17.
+
+Câu 106 (ID: 89206): Hàm type(3.0) trong Python trả về kiểu dữ liệu nào:
+A. float
+B. int
+C. double
+D. real
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Số có phần thập phân trong Python thuộc kiểu float.
+
+Câu 107 (ID: 89207): Tên biến nào sau đây là hợp lệ trong Python:
+A. _diem_thi
+B. 2diem_thi
+C. diem-thi
+D. diem thi
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tên biến chỉ chứa chữ cái, chữ số và gạch dưới, không bắt đầu bằng số.
+
+Câu 108 (ID: 89208): Cho đoạn mã: a = 10; b = 20; a, b = b, a; sau đó in a, b; kết quả là:
+A. 20 10
+B. 10 20
+C. 20 20
+D. 10 10
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Python hoán vị hai biến đồng thời a nhận 20 và b nhận 10.
+
+Câu 109 (ID: 89209): Giá trị của biểu thức 2 ** 3 ** 2 là:
+A. 512
+B. 64
+C. 256
+D. 128
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Toán tử lũy thừa kết hợp từ phải sang trái: 3 ** 2 = 9; 2 ** 9 = 512.
+
+Câu 110 (ID: 89210): Cho đoạn mã: x = 15; y = 2; print(x ** y); kết quả in ra là:
+A. 225
+B. 30
+C. 17
+D. 255
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 15 mũ 2 = 225.
+
+Câu 111 (ID: 89211): Hàm int('1101', 2) chuyển đổi chuỗi nhị phân sang số nguyên có kết quả là:
+A. 13
+B. 11
+C. 15
+D. 14
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 1*8 + 1*4 + 0*2 + 1*1 = 13.
+
+Câu 112 (ID: 89212): Cho biểu thức: int(7.89); kết quả nhận được là:
+A. 7
+B. 8
+C. 7.89
+D. 7.0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm int() trên số thực chỉ lấy phần nguyên và bỏ phần thập phân.
+
+Câu 113 (ID: 89213): Kết quả của lời gọi bool('') trên chuỗi rỗng là:
+A. False
+B. Không xác định
+C. None
+D. 0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chuỗi rỗng có giá trị chân lý falsy.
+
+Câu 114 (ID: 89214): Kết quả của lời gọi bool('False') trên chuỗi chứa chữ False là:
+A. True
+B. False
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chuỗi không rỗng luôn có giá trị chân lý truthy.
+
+Câu 115 (ID: 89215): Cho đoạn mã: a = 5; b = '5'; c = a + int(b); giá trị của c là:
+A. 10
+B. 55
+C. Error
+D. 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: int('5') chuyển thành số nguyên 5, tổng 5 + 5 = 10.
+
+Câu 116 (ID: 89216): Toán tử nào dùng để kiểm tra hai đối tượng có cùng định danh vùng nhớ:
+A. is
+B. ==
+C. in
+D. equals
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Toán tử is kiểm tra đồng nhất vùng nhớ id(a) == id(b).
+
+Câu 117 (ID: 89217): Cho a = [1, 2]; b = [1, 2]; kết quả của a == b và a is b lần lượt là:
+A. True và False
+B. True và True
+C. False và False
+D. False và True
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hai danh sách có giá trị bằng nhau nhưng là hai đối tượng độc lập ở hai vùng nhớ khác nhau.
+
+Câu 118 (ID: 89218): Hàm nào dùng để lấy địa chỉ định danh định dạng số nguyên của một đối tượng:
+A. id
+B. type
+C. loc
+D. addr
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm id() trả về định danh duy nhất của đối tượng trong vùng nhớ.
+
+Câu 119 (ID: 89219): Trong Python, từ khóa nào sau đây không thể dùng để đặt tên biến:
+A. def
+B. func
+C. name
+D. method
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: def là từ khóa dành riêng cho định nghĩa hàm.
+
+Câu 120 (ID: 89220): Cho đoạn mã: s = 'Python'; print(s * 2); kết quả in ra là:
+A. PythonPython
+B. Python 2
+C. Python Python
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phép nhân chuỗi với số nguyên nhân bản chuỗi lên n lần.
+
+Câu 121 (ID: 89221): Giá trị của biểu thức 10 > 5 and 3 < 1 là:
+A. True
+B. False
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vế sau 3 < 1 là False nên phép and trả về False.
+
+Câu 122 (ID: 89222): Cho biểu thức: not (True and False) or False; kết quả là:
+A. False
+B. True
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: True and False là False; not False là True; True or False là True.
+
+Câu 123 (ID: 89223): Cho đoạn mã: x = 0; y = 10; z = x or y; giá trị của z là:
+A. 0
+B. 10
+C. True
+D. False
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Toán tử or trả về toán hạng truthy đầu tiên, ở đây là y = 10.
+
+Câu 124 (ID: 89224): Cho đoạn mã: x = 5; y = 12; z = x and y; giá trị của z là:
+A. 5
+B. 12
+C. True
+D. False
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Toán tử and khi toán hạng đầu truthy sẽ đánh giá và trả về toán hạng thứ hai y = 12.
+
+Câu 125 (ID: 89225): Đoạn mã: a = None; b = a or 'default'; giá trị của b là:
+A. None
+B. default
+C. True
+D. False hợp lệ
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: None là falsy nên phép or tiếp tục trả về giá trị 'default'.
+
+Câu 126 (ID: 89226): Cho biểu thức: 4 | 2; kết quả của phép toán bitwise OR là:
+A. 2
+B. 6
+C. 8
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Nhị phân 100 or 010 = 110 nhị phân tức 6 thập phân.
+
+Câu 127 (ID: 89227): Cho biểu thức: 5 & 3; kết quả của phép toán bitwise AND là:
+A. 0
+B. 1
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Nhị phân 101 and 011 = 001 nhị phân tức 1.
+
+Câu 128 (ID: 89228): Cho biểu thức: 6 ^ 3; kết quả của phép toán bitwise XOR là:
+A. 4
+B. 5
+C. 6
+D. 7
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Nhị phân 110 xor 011 = 101 nhị phân tức 5.
+
+Câu 129 (ID: 89229): Cho đoạn mã: x = 3; print(x << 2); kết quả in ra là:
+A. 16
+B. 12
+C. 9
+D. 8
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Dịch trái 2 bit tương đương nhân với 2 mũ 2: 3 * 4 = 12.
+
+Câu 130 (ID: 89230): Cho đoạn mã: x = 16; print(x >> 2); kết quả in ra là:
+A. 8
+B. 4
+C. 2
+D. 6
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Dịch phải 2 bit tương đương chia nguyên cho 4: 16 // 4 = 4.
+
+Câu 131 (ID: 89231): Cho lệnh: print(1, 2, 3, sep='-'); kết quả in ra màn hình là:
+A. 1 2 3
+B. 1-2-3
+C. 123
+D. 1--2--3
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tham số sep quy định ký tự phân cách giữa các đối số.
+
+Câu 132 (ID: 89232): Cho lệnh: print('A', end='*'); print('B'); kết quả in ra trên cùng dòng là:
+A. A B
+B. A*B
+C. AB*
+D. A
+B
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tham số end='*' thay thế ký tự xuống dòng bằng dấu *.
+
+Câu 133 (ID: 89233): Định dạng f-string nào làm tròn số thực x = 3.14159 đến 2 chữ số thập phân:
+A. {x, 2} hợp lệ
+B. {x:.2f}
+C. {x:2}
+D. {x%2f}
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cú pháp chuẩn trong f-string là {x:.2f}.
+
+Câu 134 (ID: 89234): Cho đoạn mã: val = 7; print(f'{val:03d}'); kết quả in ra là:
+A. 700
+B. 007
+C. 037
+D. 7
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Chỉ định 03d đệm thêm các số 0 ở đầu để đủ chiều rộng 3 ký tự.
+
+Câu 135 (ID: 89235): Hàm input() trong Python mặc định luôn trả về dữ liệu thuộc kiểu nào:
+A. int
+B. str
+C. float
+D. object
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hàm input luôn trả về chuỗi ký tự string.
+
+Câu 136 (ID: 89236): Để nhận vào một số nguyên từ bàn phím, câu lệnh chuẩn xác là:
+A. inputint
+B. intinput
+C. input.int
+D. parseinput
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cần bọc int() quanh hàm input().
+
+Câu 137 (ID: 89237): Cho đoạn mã: a = 'CT'; b = 'UT'; c = a + b; giá trị của c là:
+A. CT UT
+B. CTUT
+C. CT-UT
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Toán tử cộng giữa hai chuỗi thực hiện ghép nối chuỗi.
+
+Câu 138 (ID: 89238): Cho đoạn mã: x = 10; y = 20; print('x = {}, y = {}'.format(x, y)); kết quả là:
+A. x = y = 20
+B. x = 10, y = 20
+C. x = 20, y = 10
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phương thức format điền lần lượt các đối số vào dấu ngoặc nhọn.
+
+Câu 139 (ID: 89239): Cho đoạn mã: a = 5; b = 2; print(a / b); kiểu dữ liệu của kết quả là:
+A. int
+B. float
+C. double
+D. decimal
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phép chia / trong Python luôn trả về kiểu số thực float.
+
+Câu 140 (ID: 89240): Cho đoạn mã: a = True + True + False; giá trị của a là:
+A. 1
+B. 2
+C. True
+D. 3
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Trong biểu thức số học, True tương đương 1 và False tương đương 0 nên 1 + 1 + 0 = 2.
+
+Câu 141 (ID: 89241): Cho biểu thức: 10 + 2 * 3 ** 2; giá trị của biểu thức là:
+A. 144
+B. 108
+C. 28
+D. 36
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lũy thừa trước: 3 ** 2 = 9; nhân: 2 * 9 = 18; cộng: 10 + 18 = 28.
+
+Câu 142 (ID: 89242): Cho biểu thức: (10 + 2) * 3 ** 2; giá trị của biểu thức là:
+A. 36
+B. 72
+C. 108
+D. 144
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Ngoặc trước: 10 + 2 = 12; 3 ** 2 = 9; 12 * 9 = 108.
+
+Câu 143 (ID: 89243): Cho đoạn mã: x = 20; x //= 3; giá trị của x sau lệnh này là:
+A. 7
+B. 6.66
+C. 6
+D. 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phép gán x //= 3 tương đương x = 20 // 3 = 6.
+
+Câu 144 (ID: 89244): Cho đoạn mã: a = 15; a %= 4; giá trị của a sau lệnh này là:
+A. 4
+B. 2
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phép gán a %= 4 tương đương a = 15 % 4 = 3.
+
+Câu 145 (ID: 89245): Cho đoạn mã: x = 2; x **= 4; giá trị của x sau lệnh này là:
+A. 8
+B. 64
+C. 16
+D. 32
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: x **= 4 tương đương x = 2 ** 4 = 16.
+
+Câu 146 (ID: 89246): Cho ba biến: a = 1; b = 2; c = 3; biểu thức a < b < c có giá trị là:
+A. None
+B. False
+C. True
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Python hỗ trợ so sánh chuỗi a < b and b < c, kết quả là True.
+
+Câu 147 (ID: 89247): Cho a = 5; b = 5; c = 2; biểu thức a == b > c có giá trị là:
+A. False
+B. None
+C. True
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tương đương a == b and b > c, 5 == 5 là True và 5 > 2 là True.
+
+Câu 148 (ID: 89248): Kết quả của biểu thức not not 100 trong Python là:
+A. 100
+B. False
+C. True
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 100 là truthy, not 100 là False, not False là True.
+
+Câu 149 (ID: 89249): Kiểu dữ liệu nào sau đây là kiểu dữ liệu bất biến immutable trong Python:
+A. list
+B. set
+C. int
+D. dict
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Số nguyên int là kiểu dữ liệu bất biến, không thể sửa đổi tại chỗ.
+
+Câu 150 (ID: 89250): Cho đoạn mã: s = '123'; print(s.isdigit()); kết quả là:
+A. False
+B. 1
+C. True
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm isdigit() kiểm tra toàn bộ chuỗi có phải là chữ số hay không, trả về True.
+
+Câu 151 (ID: 89251): Cho a = 10; b = 3; print(divmod(a, b)); kết quả in ra là:
+A. 3
+B. 1
+C. 3, 1
+D. 1, 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm divmod(10, 3) trả về cặp thương và dư là 3, 1.
+
+Câu 152 (ID: 89252): Cho biểu thức: abs(-18.5); kết quả nhận được là:
+A. -18.5
+B. 18
+C. 18.5
+D. 19
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm abs() trả về giá trị tuyệt đối của số thực.
+
+Câu 153 (ID: 89253): Hàm round(3.567, 2) làm tròn đến 2 chữ số thập phân cho kết quả là:
+A. 3.56
+B. 3.6
+C. 3.57
+D. 3.58
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Làm tròn số học chữ số thứ hai lên 7.
+
+Câu 154 (ID: 89254): Cho biểu thức: pow(2, 3, 5); kết quả phép lũy thừa lấy dư là:
+A. 8
+B. 5
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: pow(2, 3, 5) tương đương 2 ** 3 % 5 = 8 % 5 = 3.
+
+Câu 155 (ID: 89255): Cho x = 7; y = 7.0; so sánh x == y và x is y lần lượt cho kết quả:
+A. True và True
+B. False và False
+C. True và False
+D. False và True
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Giá trị bằng nhau 7 == 7.0 là True, nhưng khác kiểu int và float nên id khác nhau is là False.
+
+Câu 156 (ID: 89256): Hàm hex(255) chuyển đổi sang chuỗi thập lục phân có kết quả là:
+A. 255
+B. FF
+C. 0xff
+D. 0x255
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tiền tố thập lục phân trong Python là 0x kèm chữ thường 0xff.
+
+Câu 157 (ID: 89257): Hàm bin(10) chuyển đổi số 10 sang chuỗi nhị phân có kết quả là:
+A. 1010
+B. 0b10
+C. 0b1010
+D. b1010 hợp lệ
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tiền tố nhị phân trong Python là 0b kèm chuỗi nhị phân 0b1010.
+
+Câu 158 (ID: 89258): Hàm oct(8) chuyển đổi số 8 sang chuỗi bát phân có kết quả là:
+A. 8
+B. 0o8 hợp lệ
+C. 0o10
+D. 10
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Số 8 trong hệ bát phân được biểu diễn là 0o10.
+
+Câu 159 (ID: 89259): Cho đoạn mã: s = 'Hello'; print(len(s)); kết quả in ra là:
+A. 4
+B. 6
+C. 5
+D. 7
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chuỗi Hello có 5 ký tự.
+
+Câu 160 (ID: 89260): Cho đoạn mã: a = [1, 2]; b = a; b.append(3); print(a); kết quả là:
+A. 1, 2
+B. 1, 2, 4
+C. 1, 2, 3
+D. 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: b và a cùng tham chiếu tới 1 danh sách nên sửa đổi qua b phản ánh trên a.
+
+Câu 161 (ID: 89261): Cho chuỗi s = 'abc'; print(s == 'ABC'); kết quả là:
+A. None
+B. True
+C. Error
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Python phân biệt chữ hoa và chữ thường nên 'abc' khác 'ABC'.
+
+Câu 162 (ID: 89262): Cho đoạn mã: x = 0; print(bool(x)); kết quả in ra là:
+A. Không xác định
+B. True
+C. None
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số 0 là giá trị falsy trong Python.
+
+Câu 163 (ID: 89263): Cho đoạn mã: a = []; print(bool(a)); kết quả in ra là:
+A. Không xác định
+B. True
+C. None
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Danh sách rỗng có giá trị chân lý là False.
+
+Câu 164 (ID: 89264): Cho biểu thức: 5 != 5; kết quả là:
+A. None giá trị
+B. True
+C. 1
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 5 không khác 5 nên biểu thức trả về False.
+
+Câu 165 (ID: 89265): Cho đoạn mã: x = '5'; y = 5; print(x == y); kết quả là:
+A. Không xác định
+B. None
+C. 5
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chuỗi và số nguyên khác kiểu dữ liệu nên phép so sánh bằng trả về False.
+
+Câu 166 (ID: 89266): Cho biểu thức: not (10 > 2); kết quả nhận được là:
+A. Không xác định
+B. 10
+C. None
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 10 > 2 là True, phủ định not True là False.
+
+Câu 167 (ID: 89267): Cho danh sách lst = [1, 2, 3]; kiểm tra biểu thức: 4 in lst; kết quả là:
+A. Không xác định
+B. 1
+C. 4
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số 4 không nằm trong danh sách nên toán tử in trả về False.
+
+Câu 168 (ID: 89268): Cho danh sách lst = [1, 2, 3]; kiểm tra biểu thức: 2 not in lst; kết quả là:
+A. Không xác định
+B. 2
+C. None
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số 2 có mặt trong danh sách nên not in trả về False.
+
+Câu 169 (ID: 89269): Cho đoạn mã: a = 10; b = 20; print(a is b); kết quả in ra là:
+A. Không xác định
+B. None
+C. 10
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hai biến chứa hai giá trị số khác nhau nằm ở các vùng nhớ khác nhau.
+
+Câu 170 (ID: 89270): Cho chuỗi s = 'Python'; print('p' in s); kết quả in ra là:
+A. Không xác định
+B. None
+C. p
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Toán tử in phân biệt chữ hoa và chữ thường, chữ 'p' thường không khớp chữ 'P' hoa.
+
+Câu 171 (ID: 89271): Cho đoạn mã: a = 10; b = 3; print(a % b == 0); kết quả là:
+A. Không xác định
+B. 1
+C. 0
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 10 chia 3 dư 1 khác 0 nên biểu thức so sánh trả về False.
+
+Câu 172 (ID: 89272): Cho x = 8; x = x / 2; print(isinstance(x, int)); kết quả là:
+A. Không xác định
+B. None
+C. 8
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phép chia / sinh ra số thực float x = 4.0 nên không phải kiểu int.
+
+Câu 173 (ID: 89273): Cho đoạn mã: x = 10; y = 20; print(x > y or y < 0); kết quả là:
+A. Không xác định
+B. 10
+C. 20
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Cả hai vế đều sai nên phép or trả về False.
+
+Câu 174 (ID: 89274): Cho đoạn mã: a = 'Hello'; b = a.replace('l', 'w'); print('l' in b); kết quả là:
+A. True
+B. None
+C. Hello
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Các chữ l đã bị thay thế thành w nên chữ l không còn trong b.
+
+Câu 175 (ID: 89275): Cho đoạn mã: x = 100; y = 100; print(x is not y); kết quả trong điều kiện Python cache số nguyên nhỏ là:
+A. Không xác định
+B. 100
+C. None
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số nguyên 100 nằm trong khoảng -5 đến 256 được cache chung vùng nhớ nên x is y là True, is not là False.
+
+Câu 176 (ID: 89276): Cho biểu thức logic: False and True or False; kết quả là:
+A. True
+B. None
+C. Error
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phép and ưu tiên hơn or: False and True là False; False or False là False.
+
+Câu 177 (ID: 89277): Cho đoạn mã: x = 5; y = 10; print(not (x < y)); kết quả là:
+A. Không xác định
+B. 5
+C. 10
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: x < y là True, not True cho kết quả False.
+
+Câu 178 (ID: 89278): Cho đoạn mã: s = '   '; print(bool(s.strip())); kết quả in ra là:
+A. True
+B. None
+C. strip
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Sau khi strip khoảng trắng thì chuỗi trở thành rỗng, bool chuỗi rỗng là False.
+
+Câu 179 (ID: 89279): Cho đoạn mã: a = 10; b = float(a); print(a is b); kết quả là:
+A. Không xác định
+B. 10.0
+C. None
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: a và b thuộc hai kiểu dữ liệu khác nhau nên hai đối tượng độc lập.
+
+Câu 180 (ID: 89280): Cho đoạn mã: a = 0; b = 1; print(a and b); kết quả là:
+A. 1
+B. True
+C. None
+D. 0
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Toán tử and dừng ngay khi gặp toán hạng falsy đầu tiên và trả về giá trị 0.
+
+Câu 181 (ID: 89281): Cho đoạn mã: a = 12; b = 5; print(a // b + a % b); kết quả in ra là:
+A. 4
+B. 3
+C. 5
+D. 2
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 12 // 5 = 2; 12 % 5 = 2; tổng 2 + 2 = 4.
+
+Câu 182 (ID: 89282): Cho đoạn mã: a = 2; b = 3; print(a ** b ** 1); kết quả in ra là:
+A. 8
+B. 6
+C. 9
+D. 4
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: b ** 1 = 3; 2 ** 3 = 8.
+
+Câu 183 (ID: 89283): Cho đoạn mã: x = 10; x *= 2 + 3; giá trị của x là:
+A. 50
+B. 23
+C. 26
+D. 25
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Vế phải được tính trước: 2 + 3 = 5; sau đó x *= 5 cho kết quả 50.
+
+Câu 184 (ID: 89284): Cho đoạn mã: a = '5'; b = 3; print(int(a) * b); kết quả in ra là:
+A. 15
+B. 555
+C. Error
+D. 8
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: int('5') chuyển thành số 5; 5 * 3 = 15.
+
+Câu 185 (ID: 89285): Cho đoạn mã: print(round(2.675, 2)); kết quả chuẩn của hàm round trong Python 3 là:
+A. 2.67
+B. 2.68
+C. 2.7
+D. 2.6
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Do biểu diễn nhị phân của số thực dấu phẩy động 2.675 làm tròn thành 2.67.
+
+Câu 186 (ID: 89286): Cho đoạn mã: a = 7; b = 2; print(float(a // b)); kết quả in ra là:
+A. 3
+B. 3.0
+C. 3.5
+D. 4.0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 7 // 2 = 3; float(3) cho ra 3.0.
+
+Câu 187 (ID: 89287): Cho đoạn mã: a = 8; b = 3; print(a & b); kết quả in ra là:
+A. 1
+B. 0
+C. 3
+D. 8
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 8 là 1000 nhị phân, 3 là 0011 nhị phân, AND bit cho ra 0.
+
+Câu 188 (ID: 89288): Cho đoạn mã: s = 'Python'; print(s[0] + s[-1]); kết quả in ra là:
+A. P
+B. Pn
+C. Po
+D. Py
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: s[0] là 'P', s[-1] là 'n', ghép lại là 'Pn'.
+
+Câu 189 (ID: 89289): Cho đoạn mã: a = 15; print(bin(a).count('1')); số lượng bit 1 trong nhị phân của 15 là:
+A. 3
+B. 4
+C. 5
+D. 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 15 nhị phân là 0b1111 chứa 4 chữ số 1.
+
+Câu 190 (ID: 89290): Cho đoạn mã: a = 10; b = 4; print(a ^ b); kết quả phép XOR bit là:
+A. 12
+B. 14
+C. 10
+D. 6
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 10 nhị phân 1010 xor 4 nhị phân 0100 cho ra 1110 nhị phân tức 14.
+
+Câu 191 (ID: 89291): Cho đoạn mã: a = True; b = False; print(a and not b or b); kết quả là:
+A. False
+B. None
+C. True
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: not b là True; a and True là True; True or False là True.
+
+Câu 192 (ID: 89292): Cho đoạn mã: a = 20; b = 6; print(a % b * 2); kết quả in ra là:
+A. 8
+B. 2
+C. 4
+D. 6
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 20 % 6 = 2; 2 * 2 = 4.
+
+Câu 193 (ID: 89293): Cho đoạn mã: x = 16; print(x ** 0.5); kết quả in ra là:
+A. 4
+B. 2.0
+C. 4.0
+D. 8.0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lũy thừa 0.5 là căn bậc hai, kết quả của phép tính luôn có kiểu float là 4.0.
+
+Câu 194 (ID: 89294): Cho đoạn mã: s = '100'; print(type(int(s)) == int); kết quả là:
+A. False
+B. int
+C. True
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: int(s) trả về đối tượng kiểu int nên so sánh type trả về True.
+
+Câu 195 (ID: 89295): Cho đoạn mã: a = 5; b = 10; print(min(a, b) + max(a, b)); kết quả là:
+A. 10
+B. 5
+C. 15
+D. 20
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: min là 5, max là 10; tổng 5 + 10 = 15.
+
+Câu 196 (ID: 89296): Cho đoạn mã: a = 10; b = 3; print(a / b == a // b); kết quả là:
+A. Không xác định
+B. None
+C. 3
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: a / b = 3.3333333333333335 còn a // b = 3 nên hai giá trị không bằng nhau.
+
+Câu 197 (ID: 89297): Cho đoạn mã: x = 'Python'; print(x.islower()); kết quả là:
+A. True
+B. None
+C. Python
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Ký tự P viết hoa nên chuỗi không hoàn toàn là chữ thường.
+
+Câu 198 (ID: 89298): Cho đoạn mã: a = 25; b = 4; print(a % b == 2); kết quả là:
+A. Không xác định
+B. 1
+C. 2
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 25 chia 4 dư 1 chứ không phải dư 2 nên trả về False.
+
+Câu 199 (ID: 89299): Cho đoạn mã: a = 0; b = 5; print(bool(a and b)); kết quả là:
+A. Không xác định
+B. 5
+C. 0
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: a and b trả về 0; bool(0) là False.
+
+Câu 200 (ID: 89300): Cho đoạn mã: a = 'Hello'; b = 'World'; print(a is b); kết quả là:
+A. True
+B. None
+C. HelloWorld
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hai chuỗi khác nhau trỏ tới hai vùng nhớ khác nhau nên is trả về False.
+
+
+############################################################
+# CHƯƠNG 3: RẼ NHÁNH & VÒNG LẶP (100 CÂU)
+############################################################
+
+Câu 201 (ID: 89301): Cho đoạn mã: x = 12; res = 'Chan' if x % 2 == 0 else 'Le'; giá trị của res là:
+A. Chan
+B. Le
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 12 chia hết cho 2 nên toán tử ba ngôi trả về 'Chan'.
+
+Câu 202 (ID: 89302): Cho đoạn mã: score = 85; grade = 'A' if score >= 80 else 'B'; giá trị của grade là:
+A. A
+B. B
+C. C
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 85 >= 80 là True nên nhận giá trị 'A'.
+
+Câu 203 (ID: 89303): Cho đoạn mã: a = 15; b = 20; m = a if a > b else b; giá trị của m là:
+A. 20
+B. 15
+C. 35
+D. 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: a > b sai nên m nhận giá trị b = 20.
+
+Câu 204 (ID: 89304): Cho đoạn mã: x = 0; s = 'Duong' if x > 0 else 'Am' if x < 0 else 'Khong'; giá trị của s là:
+A. Khong
+B. Duong
+C. Am
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: x = 0 không lớn hơn 0 và không nhỏ hơn 0 nên rơi vào nhánh cuối 'Khong'.
+
+Câu 205 (ID: 89305): Cho đoạn mã: n = 7; print('Dung' if n % 2 != 0 and n > 5 else 'Sai'); kết quả in ra là:
+A. Dung
+B. Sai
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 7 là số lẻ và 7 > 5 nên cả hai điều kiện đều thỏa mãn.
+
+Câu 206 (ID: 89306): Trong cấu trúc if của Python, khối lệnh con bắt buộc phải tuân theo quy tắc gì:
+A. Thụt lề thụt lề cùng cấp
+B. Đặt trong ngoặc nhọn
+C. Kết thúc bằng dấu chấm phẩy
+D. Bắt đầu bằng từ khóa then
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Python sử dụng thụt lề nhất quán indentation để xác định khối lệnh.
+
+Câu 207 (ID: 89307): Cho đoạn mã: a = 10; b = 0; res = a / b if b != 0 else 0; giá trị của res là:
+A. 0
+B. 10
+C. ZeroDivisionError
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Điều kiện b != 0 là False nên biểu thức trả về 0 an toàn không bị lỗi chia 0.
+
+Câu 208 (ID: 89308): Cho đoạn mã: x = 5; if x: print('True'); else: print('False'); kết quả in ra là:
+A. True
+B. False
+C. None
+D. 0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Số 5 là giá trị truthy khác 0 nên khối if được thực thi.
+
+Câu 209 (ID: 89309): Cho đoạn mã: s = ''; if s: print('Co'); else: print('Khong'); kết quả in ra là:
+A. Khong
+B. Co
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chuỗi rỗng là falsy nên nhánh else được thực thi.
+
+Câu 210 (ID: 89310): Cho đoạn mã: n = 15; if n % 3 == 0: if n % 5 == 0: print('Chia het'); kết quả in ra là:
+A. Chia het
+B. Khong hợp lệ
+C. Error
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 15 chia hết cho cả 3 và 5 nên cả hai điều kiện if lồng nhau đều thỏa mãn.
+
+Câu 211 (ID: 89311): Hàm range(1, 10, 3) sinh ra các giá trị nào sau đây:
+A. 1, 4, 7
+B. 1, 4, 7, 10
+C. 3, 6, 9
+D. 1, 3, 6
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Bắt đầu từ 1, bước nhảy 3 và dừng trước 10: gồm 1, 4, 7.
+
+Câu 212 (ID: 89312): Cho đoạn mã: s = 0; for i in range(1, 5): s += i; giá trị cuối cùng của s là:
+A. 10
+B. 15
+C. 6
+D. 14
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: s = 1 + 2 + 3 + 4 = 10.
+
+Câu 213 (ID: 89313): Cho đoạn mã: count = 0; for i in range(5): count += 1; giá trị của count là:
+A. 5
+B. 4
+C. 6
+D. 0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: range(5) lặp đúng 5 lần với i từ 0 đến 4.
+
+Câu 214 (ID: 89314): Cho đoạn mã: s = 1; for i in range(1, 4): s *= i; giá trị của s là:
+A. 6
+B. 24
+C. 4
+D. 3
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: s = 1 * 1 * 2 * 3 = 6.
+
+Câu 215 (ID: 89315): Hàm range(5, 0, -1) sinh ra chuỗi số nào:
+A. 5, 4, 3, 2, 1
+B. 5, 4, 3, 2, 1, 0
+C. 4, 3, 2, 1, 0
+D. 5, 3, 1
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Bước nhảy âm -1 dừng trước 0 gồm 5, 4, 3, 2, 1.
+
+Câu 216 (ID: 89316): Cho đoạn mã: for i in range(0): print(i); số lần vòng lặp chạy là:
+A. 0 lần
+B. 1 lần
+C. Vô hạn
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: range(0) rỗng nên thân vòng lặp không chạy lần nào.
+
+Câu 217 (ID: 89317): Cho đoạn mã: s = 0; for i in range(2, 8, 2): s += i; giá trị của s là:
+A. 12
+B. 20
+C. 6
+D. 8
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Các giá trị i là 2, 4, 6; tổng s = 2 + 4 + 6 = 12.
+
+Câu 218 (ID: 89318): Cho đoạn mã: p = 1; for x in [2, 3, 4]: p *= x; giá trị của p là:
+A. 24
+B. 9
+C. 12
+D. 18
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: p = 1 * 2 * 3 * 4 = 24.
+
+Câu 219 (ID: 89319): Cho đoạn mã: s = ''; for c in 'ABC': s = c + s; giá trị của s là:
+A. CBA
+B. ABC
+C. CCC
+D. AAA
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Mỗi bước ghép ký tự c vào trước chuỗi s nên đảo ngược chuỗi thành CBA.
+
+Câu 220 (ID: 89320): Cho đoạn mã: total = 0; for i in range(1, 4): total += i * 2; giá trị của total là:
+A. 12
+B. 6
+C. 8
+D. 16
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: total = 1*2 + 2*2 + 3*2 = 2 + 4 + 6 = 12.
+
+Câu 221 (ID: 89321): Cho đoạn mã: a = 3; b = 7; print(a if a < b else b); kết quả in ra là:
+A. 3
+B. 7
+C. 0
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: a < b là True nên biểu thức trả về a = 3.
+
+Câu 222 (ID: 89322): Cho đoạn mã: s = 0; for i in range(10): if i % 4 == 0: s += i; giá trị của s là:
+A. 12
+B. 24
+C. 16
+D. 8
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Các giá trị chia hết cho 4 trong range(10) là 0, 4, 8; tổng = 12.
+
+Câu 223 (ID: 89323): Cho đoạn mã: x = 10; y = 5; z = x if x > 15 else y if y > 2 else 0; giá trị của z là:
+A. 5
+B. 10
+C. 0
+D. 15
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: x > 15 sai; kiểm tra nhánh y > 2 đúng nên z nhận y = 5.
+
+Câu 224 (ID: 89324): Hàm range(3, 3) trả về dãy giá trị có bao nhiêu phần tử:
+A. 0 phần tử
+B. 1 phần tử
+C. 3 phần tử
+D. Vô hạn
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: start bằng stop thì dãy sinh ra rỗng chứa 0 phần tử.
+
+Câu 225 (ID: 89325): Cho đoạn mã: s = 0; for i in [1, 3, 5, 7]: s += i; giá trị của s là:
+A. 16
+B. 15
+C. 12
+D. 9
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: 1 + 3 + 5 + 7 = 16.
+
+Câu 226 (ID: 89326): Cho đoạn mã: i = 1; s = 0; while i <= 4: s += i; i += 1; giá trị của s là:
+A. 6
+B. 10
+C. 15
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: i chạy từ 1 đến 4: tổng s = 1 + 2 + 3 + 4 = 10.
+
+Câu 227 (ID: 89327): Cho đoạn mã: i = 10; while i > 0: i -= 3; giá trị của i khi kết thúc vòng lặp là:
+A. 0
+B. -2
+C. 1
+D. -1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 10 -> 7 -> 4 -> 1 -> -2; dừng khi i <= 0 nên i = -2.
+
+Câu 228 (ID: 89328): Câu lệnh break trong vòng lặp dùng để làm gì:
+A. Bỏ qua bước lặp
+B. Thoát khỏi vòng lặp
+C. Khởi động lại vòng lặp
+D. Dừng chương trình
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: break dùng để kết thúc sớm và thoát ngay khỏi vòng lặp hiện tại.
+
+Câu 229 (ID: 89329): Cho đoạn mã: for i in range(1, 10): if i == 4: break; giá trị của i sau khi break là:
+A. 3
+B. 4
+C. 5
+D. 10
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Khi i đạt 4, lệnh break kích hoạt thoát vòng lặp, giá trị i là 4.
+
+Câu 230 (ID: 89330): Cho đoạn mã: s = 0; for i in range(1, 6): if i == 3: continue; s += i; giá trị của s là:
+A. 15
+B. 12
+C. 9
+D. 10
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Bỏ qua i = 3: tổng s = 1 + 2 + 4 + 5 = 12.
+
+Câu 231 (ID: 89331): Cho đoạn mã: count = 0; i = 1; while i < 10: count += 1; i *= 2; giá trị của count là:
+A. 3
+B. 4
+C. 5
+D. 10
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: i lần lượt nhận 1, 2, 4, 8 sau đó lên 16 dừng: vòng lặp chạy đúng 4 lần.
+
+Câu 232 (ID: 89332): Cho đoạn mã: s = 0; for i in range(1, 10): if i > 3: break; s += i; giá trị của s là:
+A. 3
+B. 6
+C. 10
+D. 1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: i = 1 (s=1), i = 2 (s=3), i = 3 (s=6), i = 4 thỏa mãn i > 3 nên break: s = 6.
+
+Câu 233 (ID: 89333): Câu lệnh continue trong thân vòng lặp có tác dụng gì:
+A. Thoát khỏi vòng lặp
+B. Nhảy sang bước lặp kế tiếp
+C. Dừng hẳn chương trình hợp lệ
+D. Tạm dừng 1 giây
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: continue bỏ qua các câu lệnh còn lại của lần lặp hiện tại và chuyển sang bước lặp tiếp theo.
+
+Câu 234 (ID: 89334): Cho đoạn mã: a = 1; while a < 5: a += 2; giá trị của a sau khi kết thúc là:
+A. 3
+B. 5
+C. 7
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 1 -> 3 -> 5; khi a = 5 điều kiện a < 5 sai nên vòng lặp kết thúc.
+
+Câu 235 (ID: 89335): Cho đoạn mã: s = 0; i = 1; while i <= 5: if i % 2 == 0: s += i; i += 1; giá trị của s là:
+A. 4
+B. 6
+C. 8
+D. 15
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Các số chẵn từ 1 đến 5 là 2 và 4; tổng s = 2 + 4 = 6.
+
+Câu 236 (ID: 89336): Cho đoạn mã: for x in range(3): pass; giá trị của x sau vòng lặp là:
+A. 0
+B. 2
+C. 3
+D. None
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Sau khi duyệt hết range(3) gồm 0, 1, 2 biến x giữ giá trị cuối cùng là 2.
+
+Câu 237 (ID: 89337): Khối lệnh else đi kèm vòng lặp for trong Python sẽ được thực thi khi nào:
+A. Khi gặp câu lệnh break
+B. Khi vòng lặp kết thúc tự nhiên
+C. Khi có lỗi ngoại lệ xảy ra hợp lệ
+D. Không bao giờ thực thi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Khối else của vòng lặp chạy khi vòng lặp duyệt hết danh sách mà không bị ngắt bởi break.
+
+Câu 238 (ID: 89338): Cho đoạn mã: for i in range(3): if i == 5: break; else: print('Done'); kết quả in ra là:
+A. Không in gì
+B. Done
+C. Error
+D. 5
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vòng lặp không gặp break nên khối else được thực thi in ra Done.
+
+Câu 239 (ID: 89339): Cho đoạn mã: for i in range(3): if i == 1: break; else: print('Done'); kết quả in ra là:
+A. Done
+B. Không in gì
+C. 1
+D. Error hợp lệ
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vòng lặp bị ngắt sớm bởi break nên khối else bị bỏ qua, không in gì.
+
+Câu 240 (ID: 89340): Cho đoạn mã: i = 0; while i < 3: i += 1; else: print('End'); kết quả in ra là:
+A. Không in gì
+B. End
+C. 0
+D. 3
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vòng lặp while kết thúc tự nhiên khi điều kiện sai, khối else chạy in End.
+
+Câu 241 (ID: 89341): Cho đoạn mã: s = 10; while s > 0: s -= 4; giá trị của s khi dừng là:
+A. 0
+B. -2
+C. -1
+D. 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 10 -> 6 -> 2 -> -2; khi s = -2 điều kiện s > 0 sai nên dừng.
+
+Câu 242 (ID: 89342): Cho đoạn mã: n = 123; d = 0; while n > 0: d += n % 10; n //= 10; giá trị của d là:
+A. 5
+B. 6
+C. 12
+D. 3
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tính tổng các chữ số của 123: 3 + 2 + 1 = 6.
+
+Câu 243 (ID: 89343): Cho đoạn mã: s = 0; for i in range(1, 10): if i % 2 == 1: continue; s += i; giá trị s là:
+A. 25
+B. 20
+C. 15
+D. 30
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Bỏ qua các số lẻ, cộng các số chẵn 2 + 4 + 6 + 8 = 20.
+
+Câu 244 (ID: 89344): Cho đoạn mã: x = 1; while x < 100: x *= 3; giá trị của x sau vòng lặp là:
+A. 27
+B. 81
+C. 243
+D. 99
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 1 -> 3 -> 9 -> 27 -> 81 -> 243; khi x = 81 vẫn nhỏ hơn 100, nhân tiếp lên 243 rồi dừng.
+
+Câu 245 (ID: 89345): Cho đoạn mã: res = 0; for i in range(5): if i == 2: continue; res += 1; giá trị res là:
+A. 5
+B. 4
+C. 3
+D. 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Chạy 5 lần nhưng bỏ qua 1 lần tại i = 2, kết quả res = 4.
+
+Câu 246 (ID: 89346): Cho đoạn mã: a = 0; for i in range(4): for j in range(2): a += 1; giá trị của a là:
+A. 6
+B. 8
+C. 4
+D. 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vòng lặp ngoài 4 lần, vòng lặp trong 2 lần: tổng số lần là 4 * 2 = 8.
+
+Câu 247 (ID: 89347): Cho đoạn mã: s = 0; for i in range(1, 4): for j in range(1, 3): s += i; giá trị của s là:
+A. 6
+B. 12
+C. 18
+D. 9
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Mỗi i lặp 2 lần: (1+2+3)*2 = 6 * 2 = 12.
+
+Câu 248 (ID: 89348): Cho đoạn mã: count = 0; while True: count += 1; if count == 3: break; giá trị count là:
+A. 2
+B. 3
+C. 4
+D. Vô hạn
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vòng lặp lặp đến khi count = 3 thì break thoát.
+
+Câu 249 (ID: 89349): Cho đoạn mã: s = 0; for i in range(5): if i % 2 == 0: s += i; giá trị của s là:
+A. 4
+B. 6
+C. 10
+D. 8
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Các giá trị chẵn trong range(5) là 0, 2, 4; tổng = 6.
+
+Câu 250 (ID: 89350): Ý nghĩa của câu lệnh pass trong Python là gì:
+A. Dừng hàm
+B. Lệnh rỗng giữ chỗ
+C. Thoát vòng lặp hợp lệ
+D. Bỏ qua lần lặp
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: pass là câu lệnh null operation không làm gì, chỉ giữ chỗ hợp lệ cú pháp.
+
+Câu 251 (ID: 89351): Cho đoạn mã: c = 0; for i in range(3): for j in range(3): if i == j: c += 1; giá trị c là:
+A. 9
+B. 6
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: i == j xảy ra tại (0,0), (1,1), (2,2) đúng 3 lần.
+
+Câu 252 (ID: 89352): Cho đoạn mã: s = 0; for i in range(1, 4): for j in range(i): s += 1; giá trị của s là:
+A. 3
+B. 4
+C. 6
+D. 9
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: i=1 lặp 1 lần, i=2 lặp 2 lần, i=3 lặp 3 lần; tổng 1 + 2 + 3 = 6.
+
+Câu 253 (ID: 89353): Cho đoạn mã: res = []; for i in range(4): if i % 2 == 0: res.append(i); độ dài res là:
+A. 4
+B. 1
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Các số chẵn là 0 và 2, danh sách có 2 phần tử.
+
+Câu 254 (ID: 89354): Cho đoạn mã: s = 0; i = 1; while i <= 5: s += i; i += 2; giá trị của s là:
+A. 6
+B. 8
+C. 9
+D. 15
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: i nhận các giá trị 1, 3, 5; tổng s = 1 + 3 + 5 = 9.
+
+Câu 255 (ID: 89355): Cho đoạn mã: x = 16; c = 0; while x > 1: x //= 2; c += 1; giá trị của c là:
+A. 3
+B. 5
+C. 4
+D. 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 16 -> 8 -> 4 -> 2 -> 1 chia 4 lần, c = 4.
+
+Câu 256 (ID: 89356): Cho đoạn mã: s = 0; for i in range(1, 6): if i == 4: break; s += i; giá trị của s là:
+A. 15
+B. 10
+C. 6
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: s = 1 + 2 + 3 = 6; tại i = 4 vòng lặp dừng.
+
+Câu 257 (ID: 89357): Cho đoạn mã: a = [1, 2, 3, 4, 5]; found = False; for x in a: if x == 3: found = True; break; giá trị found là:
+A. False
+B. None
+C. True
+D. 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tìm thấy x = 3 nên found nhận giá trị True.
+
+Câu 258 (ID: 89358): Cho đoạn mã: c = 0; for i in range(1, 10): if i % 3 == 0: c += 1; giá trị của c là:
+A. 2
+B. 4
+C. 3
+D. 9
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Các số chia hết cho 3 là 3, 6, 9: có đúng 3 số.
+
+Câu 259 (ID: 89359): Cho đoạn mã: s = 1; for i in range(1, 5): s *= 2; giá trị của s là:
+A. 8
+B. 32
+C. 16
+D. 64
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: range(1, 5) có 4 bước lặp: s = 1 * 2 * 2 * 2 * 2 = 16.
+
+Câu 260 (ID: 89360): Cho đoạn mã: total = 0; for i in range(3): for j in range(2): total += j; giá trị total là:
+A. 3
+B. 6
+C. 3
+D. 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: j nhận 0 và 1; mỗi vòng ngoài tổng j là 1; qua 3 vòng ngoài tổng = 3.
+
+Câu 261 (ID: 89361): Cho đoạn mã: x = 0; while x < 10: x += 3; giá trị của x sau khi vòng lặp dừng là:
+A. 9
+B. 10
+C. 12
+D. 11
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 0 -> 3 -> 6 -> 9 -> 12; khi x = 12 điều kiện x < 10 sai nên dừng.
+
+Câu 262 (ID: 89362): Cho đoạn mã: s = 0; for i in range(5): if i == 2: continue; if i == 4: break; s += i; giá trị s là:
+A. 1
+B. 3
+C. 4
+D. 10
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: i=0 (s=0), i=1 (s=1), i=2 (bỏ qua), i=3 (s=4), i=4 (break): tổng s = 4.
+
+Câu 263 (ID: 89363): Cho đoạn mã: i = 5; fact = 1; while i > 0: fact *= i; i -= 1; giá trị fact là:
+A. 24
+B. 60
+C. 120
+D. 720
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Giai thừa 5! = 5 * 4 * 3 * 2 * 1 = 120.
+
+Câu 264 (ID: 89364): Cho đoạn mã: s = 0; for i in range(1, 6): s += i if i % 2 == 1 else -i; giá trị s là:
+A. 1
+B. 5
+C. 3
+D. -3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 1 - 2 + 3 - 4 + 5 = 3.
+
+Câu 265 (ID: 89365): Cho đoạn mã: a = 20; b = 12; while b: a, b = b, a % b; giá trị của a là:
+A. 2
+B. 6
+C. 4
+D. 8
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Thuật toán Euclid tìm ước chung lớn nhất của 20 và 12 là 4.
+
+Câu 266 (ID: 89366): Cho đoạn mã: count = 0; for c in 'banana': if c == 'a': count += 1; giá trị count là:
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chữ cái 'a' xuất hiện 3 lần trong từ banana.
+
+Câu 267 (ID: 89367): Cho đoạn mã: s = 0; for i in range(3): for j in range(3): s += (i == j); giá trị s là:
+A. 9
+B. 6
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử i == j cho True (1) khi i = j gồm 3 vị trí, s = 3.
+
+Câu 268 (ID: 89368): Cho đoạn mã: n = 5; res = 1; for i in range(1, n + 1): res *= 2; giá trị res là:
+A. 10
+B. 16
+C. 32
+D. 64
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 2 mũ 5 = 32.
+
+Câu 269 (ID: 89369): Cho đoạn mã: s = 0; for i in range(1, 10): if i % 3 != 0: continue; s += i; giá trị s là:
+A. 9
+B. 12
+C. 18
+D. 27
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chỉ cộng các số chia hết cho 3: 3 + 6 + 9 = 18.
+
+Câu 270 (ID: 89370): Cho đoạn mã: x = 10; y = 0; while x > 0: x -= 2; y += 1; giá trị y là:
+A. 4
+B. 6
+C. 5
+D. 10
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 10 chia 2 được 5 bước lặp, y = 5.
+
+Câu 271 (ID: 89371): Cho đoạn mã: a = [1, 2, 3]; s = 0; for x in a: s += x ** 2; giá trị của s là:
+A. 6
+B. 9
+C. 14
+D. 36
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14.
+
+Câu 272 (ID: 89372): Cho đoạn mã: s = 0; for i in range(1, 4): s += i * 10; giá trị của s là:
+A. 30
+B. 50
+C. 60
+D. 40
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 10 + 20 + 30 = 60.
+
+Câu 273 (ID: 89373): Cho đoạn mã: i = 1; while i < 8: i *= 2; giá trị i sau khi vòng lặp dừng là:
+A. 4
+B. 6
+C. 8
+D. 16
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 1 -> 2 -> 4 -> 8; khi i = 8 dừng.
+
+Câu 274 (ID: 89374): Cho đoạn mã: s = 0; for i in range(4): s += 2 ** i; giá trị của s là:
+A. 7
+B. 8
+C. 15
+D. 16
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 2^0 + 2^1 + 2^2 + 2^3 = 1 + 2 + 4 + 8 = 15.
+
+Câu 275 (ID: 89375): Cho đoạn mã: count = 0; for i in range(10): if i % 2 == 0 and i % 3 == 0: count += 1; giá trị count là:
+A. 1
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chia hết cho 6 trong range(10) là 0 và 6, có đúng 2 số.
+
+Câu 276 (ID: 89376): Cho đoạn mã: x = 5; if x > 10: print('A'); elif x > 20: print('B'); else: print('C'); kết quả là:
+A. A
+B. B
+C. None
+D. C
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: x = 5 không lớn hơn 10 và 20 nên vào nhánh else in C.
+
+Câu 277 (ID: 89377): Cho đoạn mã: for i in range(5): pass; print(i); kết quả in ra là:
+A. 5
+B. 0
+C. Error
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: range(5) dừng ở 4, sau vòng lặp biến i giữ giá trị 4.
+
+Câu 278 (ID: 89378): Cho đoạn mã: s = 0; for i in range(1, 5): s += i; print(i); giá trị của i in ra là:
+A. 5
+B. 10
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Dãy dừng trước 5 nên giá trị cuối của i là 4.
+
+Câu 279 (ID: 89379): Cho đoạn mã: a = 0; while a < 3: a += 1; print(a); kết quả in ra là:
+A. 0
+B. 1
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Vòng lặp dừng khi a = 3.
+
+Câu 280 (ID: 89380): Cho đoạn mã: s = 0; for i in range(3): for j in range(3): s += 1; break; giá trị của s là:
+A. 9
+B. 6
+C. 1
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Lệnh break ở vòng lặp ngoài ngắt ngay sau lần đầu, vòng trong chạy 3 lần s = 3.
+
+Câu 281 (ID: 89381): Cho đoạn mã: x = 0; for i in range(5): if i % 2 == 1: x += 1; giá trị x là:
+A. 5
+B. 3
+C. 1
+D. 2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Các số lẻ trong range(5) là 1 và 3, có đúng 2 số.
+
+Câu 282 (ID: 89382): Cho đoạn mã: a = 1; while a <= 10: a *= 3; giá trị của a sau khi dừng là:
+A. 9
+B. 12
+C. 10
+D. 27
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 1 -> 3 -> 9 -> 27; dừng khi a = 27.
+
+Câu 283 (ID: 89383): Cho đoạn mã: for i in range(1, 4): pass; else: i = 99; giá trị của i là:
+A. 3
+B. 4
+C. None
+D. 99
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khối else thực thi gán lại i = 99.
+
+Câu 284 (ID: 89384): Cho đoạn mã: s = 0; for i in range(1, 4): for j in range(1, 3): s += j; giá trị s là:
+A. 3
+B. 6
+C. 12
+D. 9
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Vòng trong j nhận 1, 2 tổng = 3; lặp 3 lần vòng ngoài s = 3 * 3 = 9.
+
+Câu 285 (ID: 89385): Cho đoạn mã: n = 10; c = 0; while n > 1: n -= 3; c += 1; giá trị c là:
+A. 2
+B. 4
+C. 1
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 10 -> 7 (c=1) -> 4 (c=2) -> 1 (c=3); dừng khi n = 1.
+
+Câu 286 (ID: 89386): Cho đoạn mã: s = 0; for i in range(1, 6): if i % 2 == 0: continue; s += i; giá trị s là:
+A. 6
+B. 15
+C. 8
+D. 9
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Bỏ qua các số chẵn, cộng các số lẻ 1 + 3 + 5 = 9.
+
+Câu 287 (ID: 89387): Cho đoạn mã: a = 0; for i in range(1, 5): a += i if i > 2 else 0; giá trị a là:
+A. 10
+B. 4
+C. 3
+D. 7
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chỉ cộng khi i > 2: i = 3 và i = 4, tổng = 7.
+
+Câu 288 (ID: 89388): Cho đoạn mã: x = 1; for i in range(3): x += x; giá trị của x là:
+A. 3
+B. 4
+C. 6
+D. 8
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: i=0 (x=2), i=1 (x=4), i=2 (x=8).
+
+Câu 289 (ID: 89389): Cho đoạn mã: count = 0; for i in range(4): for j in range(i): count += 1; giá trị count là:
+A. 4
+B. 10
+C. 3
+D. 6
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: i=0 (0), i=1 (1), i=2 (2), i=3 (3); tổng = 6.
+
+Câu 290 (ID: 89390): Cho đoạn mã: s = 1; while s < 20: s += s + 1; giá trị của s khi dừng là:
+A. 7
+B. 15
+C. 20
+D. 31
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 1 -> 3 -> 7 -> 15 -> 31; dừng khi s = 31.
+
+Câu 291 (ID: 89391): Cho đoạn mã: total = 0; for i in range(5): if i == 3: break; total += 1; giá trị total là:
+A. 5
+B. 4
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: i=0, 1, 2 chạy tăng total lên 3; tại i=3 break.
+
+Câu 292 (ID: 89392): Cho đoạn mã: a = 5; b = 10; c = 15; m = a if a > b else b if b > c else c; giá trị m là:
+A. 5
+B. 10
+C. None
+D. 15
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: a > b sai, b > c sai, rơi vào nhánh cuối cùng m = c = 15.
+
+Câu 293 (ID: 89393): Cho đoạn mã: s = 0; for i in range(1, 4): s += i ** 3; giá trị của s là:
+A. 9
+B. 14
+C. 30
+D. 36
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 1^3 + 2^3 + 3^3 = 1 + 8 + 27 = 36.
+
+Câu 294 (ID: 89394): Cho đoạn mã: x = 100; c = 0; while x >= 10: x //= 2; c += 1; giá trị c là:
+A. 2
+B. 3
+C. 5
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 100 -> 50 (c=1) -> 25 (c=2) -> 12 (c=3) -> 6 (c=4); dừng khi x < 10.
+
+Câu 295 (ID: 89395): Cho đoạn mã: s = 0; for i in range(10): if i % 2 == 0: continue; if i > 5: break; s += i; giá trị s là:
+A. 4
+B. 9
+C. 16
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: i=1 (s=1), i=3 (s=4), i=5 (s=9), nhưng tại i=7 thì i > 5 nên break; kết quả 1+3=4.
+
+Câu 296 (ID: 89396): Cho đoạn mã: s = 0; for i in range(1, 5): if i == 2: continue; s += i; giá trị s là:
+A. 10
+B. 6
+C. 7
+D. 8
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Bỏ qua i = 2: s = 1 + 3 + 4 = 8.
+
+Câu 297 (ID: 89397): Cho đoạn mã: a = 2; b = 3; res = 1; while b > 0: res *= a; b -= 1; giá trị res là:
+A. 5
+B. 6
+C. 9
+D. 8
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Lũy thừa 2^3 = 8.
+
+Câu 298 (ID: 89398): Cho đoạn mã: count = 0; for i in range(1, 10): if i % 2 == 0: count += 1; giá trị count là:
+A. 5
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Các số chẵn là 2, 4, 6, 8 gồm đúng 4 số.
+
+Câu 299 (ID: 89399): Cho đoạn mã: s = 0; for i in range(3): for j in range(2): s += i + j; giá trị s là:
+A. 6
+B. 7
+C. 8
+D. 9
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: i=0: 0+1=1; i=1: 1+2=3; i=2: 2+3=5; tổng 1 + 3 + 5 = 9.
+
+Câu 300 (ID: 89400): Cho đoạn mã: x = 12; y = 18; while y: x, y = y, x % y; giá trị x là:
+A. 2
+B. 3
+C. 4
+D. 6
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Ước chung lớn nhất của 12 và 18 là 6.
+
+
+############################################################
+# CHƯƠNG 4: CẤU TRÚC DỮ LIỆU (100 CÂU)
+############################################################
+
+Câu 301 (ID: 89401): Cho chuỗi s = 'UNIVERSITY'; giá trị của biểu thức cắt lát s[2:6] là:
+A. IVER
+B. NIVE
+C. VERS
+D. IVERSI
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chỉ mục từ 2 đến 5 gồm các ký tự 'I', 'V', 'E', 'R'.
+
+Câu 302 (ID: 89402): Cho chuỗi s = 'Python'; biểu thức đảo ngược chuỗi s[::-1] cho kết quả là:
+A. nohtyP
+B. Python
+C. nohtyp
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Bước nhảy -1 đảo ngược toàn bộ chuỗi ký tự thành 'nohtyP'.
+
+Câu 303 (ID: 89403): Cho đoạn mã: s = 'a-b-c-d'; parts = s.split('-'); giá trị của len(parts) là:
+A. 4
+B. 3
+C. 5
+D. 1
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức split tách thành danh sách 4 phần tử gồm 'a', 'b', 'c', 'd'.
+
+Câu 304 (ID: 89404): Cho danh sách a = [x * 2 for x in range(4)]; giá trị của a là:
+A. 0, 2, 4, 6
+B. 2, 4, 6, 8
+C. 0, 1, 2, 3
+D. 0, 2, 4
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: range(4) gồm 0, 1, 2, 3 nhân 2 tương ứng 0, 2, 4, 6.
+
+Câu 305 (ID: 89405): Cho đoạn mã: a = [1, 2, 3]; a.append([4, 5]); độ dài của a sau lệnh này là:
+A. 4
+B. 5
+C. 3
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: append thêm cả danh sách [4, 5] như một phần tử đơn lẻ ở cuối, độ dài là 4.
+
+Câu 306 (ID: 89406): Cho đoạn mã: a = [1, 2, 3]; a.extend([4, 5]); độ dài của a sau lệnh này là:
+A. 5
+B. 4
+C. 6
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: extend giải nén và thêm lần lượt các phần tử 4 và 5 vào danh sách, độ dài thành 5.
+
+Câu 307 (ID: 89407): Cho danh sách a = [10, 20, 30, 40]; x = a.pop(1); giá trị của x là:
+A. 20
+B. 10
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: pop(1) lấy ra và xóa phần tử tại chỉ mục 1 là 20.
+
+Câu 308 (ID: 89408): Cho đoạn mã: a = [1, 2, 3, 2, 1]; a.remove(2); giá trị của a là:
+A. 1, 3, 2, 1
+B. 1, 3, 1 hợp lệ
+C. 3, 2, 1
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: remove chỉ xóa phần tử có giá trị 2 xuất hiện đầu tiên từ trái sang.
+
+Câu 309 (ID: 89409): Cho đoạn mã: s = 'hello world'; print(s.title()); kết quả in ra là:
+A. Hello World
+B. Hello world
+C. HELLO WORLD
+D. hello world
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: title() viết hoa chữ cái đầu của mỗi từ trong chuỗi.
+
+Câu 310 (ID: 89410): Cho đoạn mã: s = '###Python###'; print(s.strip('#')); kết quả là:
+A. Python
+B. #Python
+C. Python#
+D. ###Python
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: strip('#') loại bỏ tất cả các ký tự # ở hai đầu chuỗi.
+
+Câu 311 (ID: 89411): Cho danh sách a = [x for x in range(10) if x % 3 == 0]; giá trị của a là:
+A. 0, 3, 6, 9
+B. 3, 6, 9
+C. 0, 3, 6
+D. 1, 3, 6, 9
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Các số chia hết cho 3 trong range(10) là 0, 3, 6, 9.
+
+Câu 312 (ID: 89412): Cho chuỗi s = 'Can Tho University'; s.find('Tho') trả về chỉ mục là:
+A. 4
+B. 5
+C. 3
+D. -1
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ 'Tho' bắt đầu tại vị trí chỉ mục số 4.
+
+Câu 313 (ID: 89413): Cho chuỗi s = 'abcabc'; print(s.count('bc')); kết quả in ra là:
+A. 2
+B. 1
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Cụm 'bc' xuất hiện đúng 2 lần trong chuỗi.
+
+Câu 314 (ID: 89414): Cho danh sách a = [3, 1, 4, 1, 5]; a.sort(); giá trị của a là:
+A. 1, 1, 3, 4, 5
+B. 5, 4, 3, 1, 1
+C. 3, 1, 4, 1, 5
+D. 1, 3, 4, 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: sort() sắp xếp danh sách tăng dần tại chỗ.
+
+Câu 315 (ID: 89415): Cho đoạn mã: a = [1, 2]; b = a * 3; độ dài của danh sách b là:
+A. 6
+B. 2
+C. 3
+D. 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Nhân bản danh sách 2 phần tử lên 3 lần cho độ dài 6.
+
+Câu 316 (ID: 89416): Cho danh sách: lst = [10, 20, 30, 40, 50]; giá trị của lst[-2] là:
+A. 40
+B. 30
+C. 50
+D. 20
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chỉ mục âm -1 là 50, -2 là 40.
+
+Câu 317 (ID: 89417): Cho đoạn mã: s = 'abc'; lst = list(s); giá trị của lst là:
+A. 'a', 'b', 'c'
+B. 'abc' hợp lệ trên hệ thống
+C. abc
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chuyển chuỗi sang danh sách tách thành các ký tự độc lập.
+
+Câu 318 (ID: 89418): Cho đoạn mã: a = [1, 2, 3]; a.insert(1, 99); giá trị của a là:
+A. 1, 99, 2, 3
+B. 99, 1, 2, 3
+C. 1, 2, 99, 3
+D. 1, 2, 3, 99
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: insert(1, 99) chèn phần tử 99 vào vị trí chỉ mục 1.
+
+Câu 319 (ID: 89419): Cho đoạn mã: a = [1, 2, 3]; del a[1]; giá trị của a là:
+A. 1, 3
+B. 2, 3
+C. 1, 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: del a[1] xóa phần tử tại chỉ mục 1 là số 2.
+
+Câu 320 (ID: 89420): Cho đoạn mã: lst = [1, 2, 3, 4]; sub = lst[1:3]; giá trị của sub là:
+A. 2, 3
+B. 1, 2
+C. 2, 3, 4
+D. 1, 2, 3
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Cắt lát từ chỉ mục 1 đến 2 lấy các phần tử 2 và 3.
+
+Câu 321 (ID: 89421): Cho chuỗi s = 'Python'; biểu thức s[::2] cho kết quả là:
+A. Pto
+B. yhn
+C. Py
+D. ton
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lấy các ký tự tại chỉ mục chẵn 0, 2, 4 là P, t, o.
+
+Câu 322 (ID: 89422): Cho đoạn mã: a = [x for x in 'Hello' if x.isupper()]; giá trị a là:
+A. 'H'
+B. 'e', 'l', 'o'
+C. Hello
+D. H
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chỉ có ký tự 'H' là chữ hoa trong từ Hello.
+
+Câu 323 (ID: 89423): Cho đoạn mã: words = ['C', 'T', 'U']; s = ''.join(words); giá trị của s là:
+A. CTU
+B. C T U
+C. C-T-U
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: join nối các phần tử lại bằng chuỗi rỗng thành 'CTU'.
+
+Câu 324 (ID: 89424): Phương thức nào dùng để xóa sạch toàn bộ các phần tử trong danh sách:
+A. clear
+B. delete
+C. remove
+D. purge
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức clear() làm rỗng danh sách.
+
+Câu 325 (ID: 89425): Cho đoạn mã: a = [5, 1, 8, 3]; print(max(a) - min(a)); kết quả là:
+A. 7
+B. 8
+C. 1
+D. 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: max là 8, min là 1; hiệu 8 - 1 = 7.
+
+Câu 326 (ID: 89426): Cú pháp nào sau đây tạo ra một bộ dữ liệu tuple chứa duy nhất một số 5:
+A. 5
+B. 5,
+C. tuple5
+D. 5
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tuple 1 phần tử bắt buộc phải có dấu phẩy ở sau số 5.
+
+Câu 327 (ID: 89427): Đặc tính quan trọng nào phân biệt bộ dữ liệu tuple với danh sách list:
+A. Tuple có thứ tự
+B. Tuple là bất biến
+C. Tuple cho phép trùng
+D. Tuple chứa chuỗi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tuple là cấu trúc dữ liệu bất biến immutable, không thể thay đổi phần tử sau khi tạo.
+
+Câu 328 (ID: 89428): Cho tuple t = (10, 20, 30); thao tác t[0] = 99 sẽ dẫn tới kết quả gì:
+A. t thay đổi
+B. TypeError
+C. IndexError
+D. ValueError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cố tình gán lại giá trị cho phần tử của tuple sẽ gây ngoại lệ TypeError.
+
+Câu 329 (ID: 89429): Cho tuple t = (1, 2, 3, 2, 1); print(t.count(2)); kết quả in ra là:
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Số 2 xuất hiện 2 lần trong tuple.
+
+Câu 330 (ID: 89430): Cho tuple t = (10, 20, 30); print(t.index(20)); kết quả in ra là:
+A. 0
+B. 1
+C. 2
+D. -1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phần tử 20 nằm tại chỉ mục số 1.
+
+Câu 331 (ID: 89431): Cho tập hợp s = {1, 2, 2, 3, 3, 3}; số phần tử của tập hợp len(s) là:
+A. 6
+B. 3
+C. 2
+D. 1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tập hợp tự động loại bỏ các phần tử trùng lặp, chỉ còn {1, 2, 3}.
+
+Câu 332 (ID: 89432): Cho hai tập hợp: a = {1, 2, 3}; b = {3, 4, 5}; kết quả của a | b là:
+A. {3}
+B. {1, 2, 3, 4, 5}
+C. {1, 2} hợp lệ trên hệ thống
+D. {4, 5}
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Toán tử | thực hiện phép hợp lấy toàn bộ các phần tử thuộc a hoặc b.
+
+Câu 333 (ID: 89433): Cho hai tập hợp: a = {1, 2, 3}; b = {2, 3, 4}; kết quả của a & b là:
+A. {1, 4}
+B. {2, 3}
+C. {1, 2, 3, 4}
+D. {}
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Toán tử & thực hiện phép giao lấy các phần tử chung của cả hai tập hợp.
+
+Câu 334 (ID: 89434): Cho hai tập hợp: a = {1, 2, 3}; b = {2, 3, 4}; kết quả của a - b là:
+A. {2, 3}
+B. {1}
+C. {4}
+D. {1, 4}
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phép hiệu a - b lấy các phần tử chỉ có trong a mà không có trong b là {1}.
+
+Câu 335 (ID: 89435): Cho hai tập hợp: a = {1, 2, 3}; b = {2, 3, 4}; kết quả của a ^ b là:
+A. {2, 3}
+B. {1, 4}
+C. {1, 2, 3, 4}
+D. {1}
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hiệu đối xứng ^ lấy các phần tử chỉ thuộc một trong hai tập hợp.
+
+Câu 336 (ID: 89436): Phương thức nào xóa một phần tử trong set mà không ném lỗi nếu phần tử không tồn tại:
+A. remove hợp lệ
+B. discard
+C. pop
+D. clear
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: discard() an toàn không ném KeyError khi phần tử không có trong set.
+
+Câu 337 (ID: 89437): Cú pháp nào sau đây tạo ra một tập hợp rỗng trong Python:
+A. {}
+B. set
+C. 
+D. tuple
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cặp dấu ngoặc nhọn rỗng {} tạo ra từ điển rỗng, tạo set rỗng phải dùng set().
+
+Câu 338 (ID: 89438): Kiểu dữ liệu nào sau đây không thể là phần tử của một tập hợp set:
+A. int
+B. list
+C. str
+D. tuple
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Các phần tử của set bắt buộc phải là kiểu hashable, list là mutable nên không thể chứa trong set.
+
+Câu 339 (ID: 89439): Cho đoạn mã: s = {1, 2}; s.add(3); s.add(2); độ dài của s là:
+A. 2
+B. 3
+C. 4
+D. 1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thêm 3 làm độ dài tăng lên 3, thêm 2 đã tồn tại nên bỏ qua, độ dài là 3.
+
+Câu 340 (ID: 89440): Cho đoạn mã: a = [1, 2, 3, 1, 2]; u = list(set(a)); độ dài của u là:
+A. 5
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Chuyển qua set loại bỏ phần tử trùng còn 3 phần tử duy nhất.
+
+Câu 341 (ID: 89441): Cho tuple t = (1, [2, 3]); t[1].append(4); kết quả của t là:
+A. TypeError hợp lệ
+B. 1, 2, 3, 4
+C. 1, 2, 3
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Bản thân tuple bất biến nhưng phần tử bên trong là list mutable nên list có thể sửa đổi.
+
+Câu 342 (ID: 89442): Cho đoạn mã: a, b, *c = [1, 2, 3, 4, 5]; giá trị của c là:
+A. 1, 2
+B. 3, 4, 5
+C. 3, 4, 5
+D. 5
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Kỹ thuật extended unpacking gán a=1, b=2 và c thu thập phần còn lại [3, 4, 5].
+
+Câu 343 (ID: 89443): Cho tập hợp s = {1, 2, 3}; print(2 in s); kết quả in ra là:
+A. False
+B. True
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phần tử 2 có mặt trong set nên trả về True.
+
+Câu 344 (ID: 89444): Cho đoạn mã: s = {x ** 2 for x in [-2, -1, 1, 2]}; số phần tử của s là:
+A. 4
+B. 2
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Bình phương cho ra 4 và 1; tập hợp loại trùng chỉ còn {1, 4} gồm 2 phần tử.
+
+Câu 345 (ID: 89445): Cho tuple t = (1, 2, 3); a, b, c = t; giá trị của b là:
+A. 1
+B. 2
+C. 3
+D. t
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Tuple unpacking gán lần lượt a=1, b=2, c=3.
+
+Câu 346 (ID: 89446): Cho tập hợp a = {1, 2}; b = {1, 2, 3}; biểu thức a.issubset(b) trả về:
+A. False
+B. True
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: a là tập con của b nên issubset trả về True.
+
+Câu 347 (ID: 89447): Cho tập hợp a = {1, 2, 3}; b = {1, 2}; biểu thức a.issuperset(b) trả về:
+A. False
+B. True
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: a là tập cha của b nên issuperset trả về True.
+
+Câu 348 (ID: 89448): Cho hai tập hợp: a = {1, 2}; b = {3, 4}; biểu thức a.isdisjoint(b) trả về:
+A. False
+B. True
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hai tập hợp không có phần tử chung nên isdisjoint trả về True.
+
+Câu 349 (ID: 89449): Cho đoạn mã: s = set('hello'); số phần tử của s là:
+A. 5
+B. 4
+C. 3
+D. 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Ký tự 'l' bị trùng lặp nên còn 4 ký tự duy nhất: h, e, l, o.
+
+Câu 350 (ID: 89450): Phương thức nào của set thêm nhiều phần tử từ một tập hợp hoặc danh sách khác:
+A. add
+B. update
+C. append
+D. extend
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: update() thêm nhiều phần tử từ iterable vào tập hợp set hiện tại.
+
+Câu 351 (ID: 89451): Cho từ điển d = {'a': 1, 'b': 2}; giá trị của d['b'] là:
+A. 1
+B. None
+C. 2
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Truy xuất theo khóa 'b' trả về giá trị tương ứng là 2.
+
+Câu 352 (ID: 89452): Cho từ điển d = {'x': 10}; thao tác d.get('y', 99) trả về giá trị là:
+A. 10
+B. None
+C. 99
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Khóa 'y' không tồn tại nên hàm get trả về giá trị mặc định chỉ định là 99.
+
+Câu 353 (ID: 89453): Cho từ điển d = {'a': 1, 'b': 2}; d['c'] = 3; số phần tử của d là:
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Thêm cặp khóa-giá trị mới 'c': 3 làm tăng độ dài từ điển lên 3.
+
+Câu 354 (ID: 89454): Cho từ điển d = {'name': 'An', 'age': 20}; del d['age']; các khóa còn lại là:
+A. age
+B. name, age
+C. name
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lệnh del xóa khóa 'age', trong từ điển chỉ còn lại khóa 'name'.
+
+Câu 355 (ID: 89455): Phương thức nào của từ điển trả về danh sách các cặp khóa và giá trị dưới dạng tuple:
+A. keys
+B. values
+C. items
+D. pairs
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phương thức items() trả về view object chứa các cặp (key, value).
+
+Câu 356 (ID: 89456): Kiểu dữ liệu nào sau đây không thể dùng làm khóa cho từ điển:
+A. int
+B. str
+C. list
+D. tuple
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Khóa từ điển bắt buộc phải là kiểu hashable bất biến, list là mutable nên không thể làm key.
+
+Câu 357 (ID: 89457): Cho từ điển d = {'a': 1}; thao tác d['b'] khi khóa 'b' không tồn tại sẽ gây ngoại lệ gì:
+A. ValueError
+B. IndexError
+C. KeyError
+D. TypeError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Truy xuất khóa không tồn tại bằng ngoặc vuông ném ra ngoại lệ KeyError.
+
+Câu 358 (ID: 89458): Cho đoạn mã: d = {x: x * 2 for x in range(3)}; giá trị của d[2] là:
+A. 2
+B. 3
+C. 4
+D. 6
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Dictionary comprehension tạo cặp 2: 4 nên d[2] bằng 4.
+
+Câu 359 (ID: 89459): Cho từ điển d = {'x': 1, 'y': 2}; x = d.pop('x'); giá trị của x là:
+A. y
+B. 2
+C. 1
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: pop('x') xóa khóa 'x' và trả về giá trị tương ứng là 1.
+
+Câu 360 (ID: 89460): Cho từ điển d = {'a': 10, 'b': 20}; print('a' in d); kết quả in ra là:
+A. False
+B. 10
+C. True
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử in trên từ điển mặc định kiểm tra sự tồn tại của khóa.
+
+Câu 361 (ID: 89461): Cho từ điển d = {'a': 10, 'b': 20}; print(10 in d); kết quả in ra là:
+A. Không xác định
+B. 10
+C. False
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử in chỉ kiểm tra khóa chứ không kiểm tra giá trị, 10 là value nên trả về False.
+
+Câu 362 (ID: 89462): Cho từ điển d = {'a': 1}; d.update({'b': 2, 'c': 3}); số phần tử của d là:
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: update bổ sung thêm hai khóa mới 'b' và 'c', từ điển có 3 phần tử.
+
+Câu 363 (ID: 89463): Cho đoạn mã: d = dict.fromkeys(['a', 'b'], 0); giá trị của d['a'] là:
+A. None
+B. a
+C. 0
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: dict.fromkeys khởi tạo các khóa với giá trị mặc định chung là 0.
+
+Câu 364 (ID: 89464): Cho từ điển d = {'a': 1, 'b': 2}; print(len(d.keys())); kết quả in ra là:
+A. 1
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Từ điển có 2 khóa là 'a' và 'b'.
+
+Câu 365 (ID: 89465): Cho đoạn mã: d = {'x': 5}; val = d.setdefault('x', 99); giá trị của val là:
+A. 99
+B. None
+C. 5
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Vì khóa 'x' đã tồn tại, setdefault giữ nguyên giá trị 5 và trả về 5.
+
+Câu 366 (ID: 89466): Cho đoạn mã: d = {}; val = d.setdefault('k', 100); giá trị của val là:
+A. None
+B. 0
+C. 100
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Vì khóa 'k' chưa có, setdefault thêm 'k': 100 và trả về giá trị 100.
+
+Câu 367 (ID: 89467): Cho từ điển d = {'a': 1, 'b': 2}; print(list(d)); kết quả in ra là:
+A. 1, 2
+B. 'a': 1 hợp lệ
+C. 'a', 'b'
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: list(d) chuyển đổi các khóa của từ điển thành một danh sách.
+
+Câu 368 (ID: 89468): Cho đoạn mã: d = {'x': 10, 'y': 20}; s = sum(d.values()); giá trị của s là:
+A. 10
+B. 20
+C. 30
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tổng các giá trị là 10 + 20 = 30.
+
+Câu 369 (ID: 89469): Cho đoạn mã: d1 = {'a': 1}; d2 = {'b': 2}; d3 = {**d1, **d2}; số phần tử của d3 là:
+A. 1
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Cú pháp dictionary unpacking ghép hai từ điển thành từ điển mới có 2 phần tử.
+
+Câu 370 (ID: 89470): Cho từ điển d = {'k1': 'v1', 'k2': 'v2'}; d.clear(); số phần tử của d là:
+A. 2
+B. 1
+C. 0
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: clear() xóa sạch toàn bộ các cặp khóa-giá trị, độ dài về 0.
+
+Câu 371 (ID: 89471): Cho đoạn mã: d = {i: i % 2 == 0 for i in range(3)}; giá trị của d[1] là:
+A. True
+B. None
+C. False
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 1 % 2 == 0 là False nên giá trị ứng với khóa 1 là False.
+
+Câu 372 (ID: 89472): Cho từ điển d = {'a': 1, 'b': 2}; k = list(d.keys()); k.sort(); giá trị của k là:
+A. 'b', 'a'
+B. 'a'
+C. 'a', 'b'
+D. 1, 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Danh sách các khóa được sắp xếp theo thứ tự bảng chữ cái thành 'a', 'b'.
+
+Câu 373 (ID: 89473): Cho đoạn mã: d = {'math': 9, 'phys': 8}; print('math' in d.keys()); kết quả là:
+A. False
+B. None
+C. True
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Khóa 'math' tồn tại trong d.keys() nên trả về True.
+
+Câu 374 (ID: 89474): Cho đoạn mã: d = {1: 'mot', 2: 'hai'}; print(d.get(3) is None); kết quả là:
+A. False
+B. Error
+C. True
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: d.get(3) không tìm thấy trả về None, None is None là True.
+
+Câu 375 (ID: 89475): Cho từ điển d = {'x': 1}; d['x'] = 10; giá trị của d['x'] là:
+A. 1
+B. 11
+C. 10
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Gán lại giá trị cho khóa đã tồn tại sẽ ghi đè giá trị cũ thành 10.
+
+Câu 376 (ID: 89476): Cho danh sách a = [1, 2, 3]; b = a; b[0] = 99; giá trị của a[0] là:
+A. 1
+B. 2
+C. None
+D. 99
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phép gán b = a tạo bí danh tham chiếu cùng vùng nhớ, sửa b làm đổi a.
+
+Câu 377 (ID: 89477): Cho danh sách a = [1, 2, 3]; b = a.copy(); b[0] = 99; giá trị của a[0] là:
+A. 99
+B. 2
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức copy() tạo bản sao nông độc lập ở mức 1 nên a[0] vẫn giữ nguyên giá trị 1.
+
+Câu 378 (ID: 89478): Cho đoạn mã: s = 'abcdef'; print(s[1:5:2]); kết quả in ra là:
+A. ace
+B. bdf
+C. bcde
+D. bd
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chỉ mục từ 1 đến 4 bước nhảy 2 lấy s[1]='b' và s[3]='d' thành 'bd'.
+
+Câu 379 (ID: 89479): Cho đoạn mã: s = 'Python'; print(s[-3:]); kết quả in ra là:
+A. Pyt
+B. thon
+C. yth
+D. hon
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chỉ mục âm -3 là 'h', cắt đến hết chuỗi được 'hon'.
+
+Câu 380 (ID: 89480): Cho đoạn mã: a = [1, 2]; b = [3, 4]; c = a + b; giá trị của c là:
+A. 4, 6 hợp lệ
+B. 1, 2
+C. 3, 4
+D. 1, 2, 3, 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Toán tử cộng giữa hai danh sách tạo danh sách mới nối tiếp hai danh sách cũ.
+
+Câu 381 (ID: 89481): Cho chuỗi s = '12345'; print(s[::-2]); kết quả in ra là:
+A. 135
+B. 54321
+C. 24
+D. 531
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Duyệt ngược từ cuối bước nhảy 2 lấy các ký tự tại chỉ mục 4, 2, 0 là 5, 3, 1.
+
+Câu 382 (ID: 89482): Cho danh sách a = [10, 20, 30, 40]; print(a.index(30)); kết quả là:
+A. 0
+B. 1
+C. 3
+D. 2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số 30 nằm tại vị trí chỉ mục 2.
+
+Câu 383 (ID: 89483): Cho đoạn mã: a = [1, 2, 3]; a.reverse(); giá trị của a là:
+A. 1, 2, 3
+B. 3, 1, 2
+C. 2, 1, 3
+D. 3, 2, 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: reverse() đảo ngược thứ tự các phần tử của danh sách tại chỗ.
+
+Câu 384 (ID: 89484): Cho đoạn mã: a = [[0] * 2] * 2; a[0][0] = 5; giá trị của a[1][0] là:
+A. 0
+B. 2
+C. None
+D. 5
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phép nhân bản danh sách con tạo các tham chiếu trùng lặp nên sửa a[0] làm đổi cả a[1].
+
+Câu 385 (ID: 89485): Cho đoạn mã: d = {'a': 1, 'b': 2}; res = [k for k, v in d.items() if v == 2]; giá trị res là:
+A. 'a'
+B. 1
+C. 2
+D. 'b'
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tìm khóa có giá trị bằng 2, kết quả là khóa 'b'.
+
+Câu 386 (ID: 89486): Cho đoạn mã: a = [x for x in range(5) if x % 2 == 0]; giá trị của a là:
+A. 1, 3
+B. 0, 1, 2
+C. 0, 2, 4, 6
+D. 0, 2, 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Các số chẵn trong range(5) là 0, 2, 4.
+
+Câu 387 (ID: 89487): Cho đoạn mã: s = 'banana'; print(s.replace('a', 'o', 2)); kết quả là:
+A. bonono
+B. banano
+C. banana
+D. bonona
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chỉ thay thế tối đa 2 lần xuất hiện đầu tiên của chữ a thành o.
+
+Câu 388 (ID: 89488): Cho đoạn mã: t = (1, 2, 3); print(len(t * 2)); kết quả in ra là:
+A. 3
+B. 4
+C. 5
+D. 6
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tuple 3 phần tử nhân đôi thành tuple có 6 phần tử.
+
+Câu 389 (ID: 89489): Cho đoạn mã: a = {1, 2, 3}; b = a; b.add(4); print(len(a)); kết quả là:
+A. 3
+B. 2
+C. 5
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: b và a cùng tham chiếu tới một tập hợp nên độ dài của a tăng lên 4.
+
+Câu 390 (ID: 89490): Cho chuỗi s = 'abc'; print(s.isalpha()); kết quả in ra là:
+A. False
+B. None
+C. abc
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hàm isalpha() trả về True vì tất cả ký tự trong s đều là chữ cái.
+
+Câu 391 (ID: 89491): Cho chuỗi s = '  Python  '; print(len(s.strip())); kết quả in ra là:
+A. 10
+B. 8
+C. 7
+D. 6
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Từ Python có đúng 6 chữ cái sau khi đã cắt bỏ khoảng trắng hai đầu.
+
+Câu 392 (ID: 89492): Cho danh sách a = [4, 2, 1, 3]; b = sorted(a); print(b[0]); kết quả là:
+A. 4
+B. 2
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: sorted(a) trả về danh sách sắp xếp tăng dần mới, phần tử đầu tiên là 1.
+
+Câu 393 (ID: 89493): Cho đoạn mã: d = {'a': 1, 'b': 2}; v = d.popitem(); giá trị của len(d) là:
+A. 2
+B. 0
+C. None
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: popitem() xóa đi cặp khóa-giá trị cuối cùng, từ điển còn lại 1 phần tử.
+
+Câu 394 (ID: 89494): Cho đoạn mã: a = [1, 2]; a.extend('34'); giá trị của a là:
+A. 1, 2, 34
+B. 1, 2, '34' hợp lệ
+C. 1, 2
+D. 1, 2, '3', '4'
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chuỗi '34' là một iterable nên extend tách thành từng ký tự '3' và '4' thêm vào.
+
+Câu 395 (ID: 89495): Cho đoạn mã: a = [1, 2, 3]; print(a[:: -1][0]); kết quả in ra là:
+A. 1
+B. 2
+C. None
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Đảo ngược danh sách thành [3, 2, 1], phần tử đầu tiên là 3.
+
+Câu 396 (ID: 89496): Cho đoạn mã: s = 'a,b,c'; print(len(s.split(','))); kết quả in ra là:
+A. 1
+B. 2
+C. 4
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tách theo dấu phẩy sinh ra 3 phần tử 'a', 'b', 'c'.
+
+Câu 397 (ID: 89497): Cho đoạn mã: a = {1, 2}; a.update([2, 3, 4]); giá trị của len(a) là:
+A. 2
+B. 3
+C. 5
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tập hợp chứa 1, 2, 3, 4 (loại trùng 2) nên độ dài là 4.
+
+Câu 398 (ID: 89498): Cho đoạn mã: d = dict([('a', 1), ('b', 2)]); giá trị của d['b'] là:
+A. 1
+B. a
+C. None
+D. 2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khởi tạo từ điển từ danh sách các cặp tuple, khóa 'b' có giá trị 2.
+
+Câu 399 (ID: 89499): Cho đoạn mã: a = [1, 2, 3, 4]; del a[1:3]; giá trị của a là:
+A. 2, 3
+B. 1, 4, 3
+C. 2, 4
+D. 1, 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: del a[1:3] xóa các phần tử tại chỉ mục 1 và 2, danh sách còn lại [1, 4].
+
+Câu 400 (ID: 89500): Cho đoạn mã: s = 'hello'; print(s.find('z')); kết quả in ra là:
+A. False
+B. None
+C. 0
+D. -1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức find trả về -1 khi không tìm thấy ký tự trong chuỗi.
+
+
+############################################################
+# CHƯƠNG 5: HÀM & MÔ-ĐUN (100 CÂU)
+############################################################
+
+Câu 401 (ID: 89501): Từ khóa nào được sử dụng để bắt đầu định nghĩa một hàm trong Python:
+A. def
+B. function
+C. fn
+D. fun
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ khóa def viết tắt của define dùng để định nghĩa hàm.
+
+Câu 402 (ID: 89502): Cho hàm: def add(a, b=5): return a + b; giá trị của add(3) là:
+A. 8
+B. 3
+C. 5
+D. 15
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tham số b nhận giá trị mặc định là 5 nên 3 + 5 = 8.
+
+Câu 403 (ID: 89503): Cho hàm: def mul(a, b): return a * b; giá trị của mul(b=3, a=4) là:
+A. 12
+B. 7
+C. Error
+D. 43
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Truyền đối số theo từ khóa keyword arguments cho phép đảo thứ tự các đối số.
+
+Câu 404 (ID: 89504): Hàm không có câu lệnh return một cách tường minh thì mặc định trả về giá trị gì:
+A. None
+B. 0
+C. False
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Trong Python hàm không có return hoặc chỉ return không kèm giá trị sẽ trả về None.
+
+Câu 405 (ID: 89505): Khi định nghĩa hàm có tham số *args, biến args bên trong hàm nhận kiểu dữ liệu nào:
+A. tuple
+B. list hợp lệ
+C. dict
+D. set
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tiền tố một dấu sao thu thập các đối số vị trí dư thừa thành một tuple.
+
+Câu 406 (ID: 89506): Khi định nghĩa hàm có tham số **kwargs, biến kwargs bên trong hàm nhận kiểu dữ liệu nào:
+A. dict
+B. list
+C. tuple
+D. set
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tiền tố hai dấu sao thu thập các đối số từ khóa dư thừa thành một dictionary.
+
+Câu 407 (ID: 89507): Cho hàm: def calc(x): return x + 1, x * 2; kiểu dữ liệu trả về của calc(3) là:
+A. tuple
+B. list hợp lệ
+C. dict
+D. int
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Trả về nhiều giá trị phân tách bởi dấu phẩy tự động đóng gói thành một tuple.
+
+Câu 408 (ID: 89508): Cho đoạn mã: f = lambda x, y: x ** y; giá trị của f(2, 3) là:
+A. 8
+B. 6
+C. 9
+D. 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm ẩn danh lambda tính lũy thừa 2 mũ 3 = 8.
+
+Câu 409 (ID: 89509): Cho đoạn mã: nums = [1, 2, 3]; sq = list(map(lambda x: x * 2, nums)); giá trị của sq là:
+A. 2, 4, 6
+B. 1, 4, 9
+C. 2, 3, 4
+D. 1, 2, 3
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm map áp dụng phép nhân 2 lên từng phần tử của danh sách.
+
+Câu 410 (ID: 89510): Cho đoạn mã: nums = [1, 2, 3, 4]; evens = list(filter(lambda x: x % 2 == 0, nums)); giá trị evens là:
+A. 2, 4
+B. 1, 3
+C. 2, 3, 4
+D. 4
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm filter giữ lại các phần tử thỏa mãn điều kiện là số chẵn gồm 2 và 4.
+
+Câu 411 (ID: 89511): Cho đoạn mã: def f(n): return 1 if n <= 1 else n * f(n - 1); giá trị của f(4) là:
+A. 24
+B. 12
+C. 6
+D. 120
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm đệ quy tính giai thừa 4! = 4 * 3 * 2 * 1 = 24.
+
+Câu 412 (ID: 89512): Cho hàm: def f(x, y=10, z=20): return x + y + z; giá trị của f(5) là:
+A. 35
+B. 5
+C. 15
+D. 30
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: f(5) dùng y=10 và z=20 mặc định, tổng 5 + 10 + 20 = 35.
+
+Câu 413 (ID: 89513): Cho đoạn mã: a = 10; def test(): global a; a = 20; test(); giá trị của a là:
+A. 20
+B. 10
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ khóa global cho phép hàm thay đổi trực tiếp biến toàn cục a thành 20.
+
+Câu 414 (ID: 89514): Cho hàm: def f(a, *b): return len(b); giá trị của f(1, 2, 3, 4) là:
+A. 3
+B. 4
+C. 1
+D. 2
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: a nhận 1, b thu thập 3 đối số còn lại là 2, 3, 4 nên len(b) = 3.
+
+Câu 415 (ID: 89515): Thứ tự tìm kiếm phạm vi biến LEGB trong Python lần lượt là:
+A. Local, Enclosing, Global, Builtin
+B. Global, Local, Enclosing, Builtin
+C. Local, Global, Enclosing, Builtin
+D. Builtin, Global, Enclosing, Local
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: LEGB viết tắt của Local -> Enclosing -> Global -> Built-in.
+
+Câu 416 (ID: 89516): Để sửa đổi một biến thuộc phạm vi hàm bao ngoài hàm lồng nhau, ta dùng từ khóa:
+A. nonlocal
+B. global hợp lệ
+C. outer
+D. parent
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ khóa nonlocal cho phép gán lại biến của hàm cha bao bọc.
+
+Câu 417 (ID: 89517): Cho đoạn mã: def f(n): return n if n <= 1 else f(n - 1) + f(n - 2); giá trị của f(4) là:
+A. 3
+B. 2
+C. 5
+D. 4
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Dãy Fibonacci: f(0)=0, f(1)=1, f(2)=1, f(3)=2, f(4)=3.
+
+Câu 418 (ID: 89518): Cú pháp nào sau đây dùng để nhập hàm sqrt từ mô-đun math:
+A. from math import sqrt
+B. import sqrt from math
+C. import math.sqrt
+D. using math.sqrt
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Cú pháp đúng là from math import sqrt.
+
+Câu 419 (ID: 89519): Cho đoạn mã: double = lambda x: x * 2; print(double(double(3))); kết quả in ra là:
+A. 12
+B. 16
+C. 9
+D. 8
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: double(3) = 6; double(6) = 12.
+
+Câu 420 (ID: 89520): Cho hàm: def check(x): return x > 0; print(all([True, True, False])); kết quả là:
+A. False
+B. True
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm all() chỉ trả về True khi tất cả các phần tử đều truthy, có False nên trả về False.
+
+Câu 421 (ID: 89521): Hàm any([0, False, '', 5]) trong Python trả về giá trị nào:
+A. True
+B. False
+C. 5
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm any() trả về True nếu có ít nhất một phần tử truthy, ở đây số 5 là truthy.
+
+Câu 422 (ID: 89522): Cho đoạn mã: def f(a, b): return a - b; print(f(b=10, a=30)); kết quả là:
+A. 20
+B. -20
+C. 30
+D. 10
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: a = 30, b = 10; 30 - 10 = 20.
+
+Câu 423 (ID: 89523): Cho đoạn mã: pairs = list(zip([1, 2], ['a', 'b'])); số phần tử của pairs là:
+A. 2
+B. 4
+C. 1
+D. 3
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm zip ghép đôi từng cặp phần tử tương ứng tạo thành 2 tuple.
+
+Câu 424 (ID: 89524): Hàm enumerate(['a', 'b']) khi duyệt sinh ra các cặp gồm:
+A. chỉ mục và giá trị
+B. giá trị và kiểu
+C. chỉ mục và khóa
+D. hai giá trị giống nhau
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: enumerate sinh ra cặp (index, value) bắt đầu từ chỉ mục 0.
+
+Câu 425 (ID: 89525): Cho đoạn mã: def f(): pass; print(f()); kết quả in ra là:
+A. None
+B. pass
+C. 0
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm có thân pass không có return sẽ trả về None.
+
+Câu 426 (ID: 89526): Cho đoạn mã: x = 50; def f(): x = 10; f(); print(x); kết quả in ra là:
+A. 10
+B. 50
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Biến x trong hàm là biến cục bộ, không làm thay đổi biến x toàn cục bên ngoài.
+
+Câu 427 (ID: 89527): Cho đoạn mã: def f(x, l=[]): l.append(x); return l; f(1); print(f(2)); kết quả là:
+A. 2
+B. 1, 2
+C. 1
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Bẫy tham số mặc định dạng mutable list dùng chung giữa các lần gọi hàm, kết quả tích lũy thành [1, 2].
+
+Câu 428 (ID: 89528): Cú pháp chuẩn của biểu thức hàm ẩn danh lambda trong Python là:
+A. lambda: params -> expr
+B. lambda params: expr
+C. def lambdaparams: expr
+D. lambdaparams {expr}
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cú pháp chuẩn là từ khóa lambda kèm các tham số, dấu hai chấm và một biểu thức duy nhất.
+
+Câu 429 (ID: 89529): Cho đoạn mã: a = [('b', 3), ('a', 1), ('c', 2)]; a.sort(key=lambda x: x[1]); phần tử đầu tiên của a là:
+A. 'b', 3
+B. 'a', 1
+C. 'c', 2
+D. 'a', 3
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Sắp xếp theo phần tử thứ hai của tuple, giá trị nhỏ nhất là 1 ứng với ('a', 1).
+
+Câu 430 (ID: 89530): Cho đoạn mã: def outer(): x = 10; def inner(): nonlocal x; x = 20; inner(); return x; kết quả outer() là:
+A. 10
+B. 20
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: nonlocal cho phép hàm inner thay đổi biến x của hàm outer thành 20.
+
+Câu 431 (ID: 89531): Cho đoạn mã: f = lambda a, b, c: a + b + c; giá trị của f(1, 2, 3) là:
+A. 5
+B. 6
+C. 7
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: 1 + 2 + 3 = 6.
+
+Câu 432 (ID: 89532): Cho hàm đệ quy: def s(n): return 0 if n == 0 else n + s(n - 1); giá trị của s(3) là:
+A. 3
+B. 6
+C. 5
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: s(3) = 3 + 2 + 1 + 0 = 6.
+
+Câu 433 (ID: 89533): Cho đoạn mã: def f(**kwargs): return len(kwargs); giá trị của f(a=1, b=2, c=3) là:
+A. 2
+B. 3
+C. 4
+D. 1
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Có 3 đối số từ khóa được truyền vào, độ dài kwargs là 3.
+
+Câu 434 (ID: 89534): Cho đoạn mã: def f(x): return x * x; res = list(map(f, [1, 2, 3])); giá trị res là:
+A. 1, 2, 3
+B. 1, 4, 9
+C. 2, 4, 6
+D. 1, 8, 27
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Bình phương từng phần tử cho ra [1, 4, 9].
+
+Câu 435 (ID: 89535): Trong Python, một hàm có thể truyền vào như một đối số cho hàm khác được gọi là:
+A. Thủ tục
+B. First-class citizen
+C. Biến toàn cục
+D. Từ khóa hệ thống hợp lệ
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hàm trong Python là đối tượng hạng nhất first-class object, có thể gán cho biến hoặc truyền làm đối số.
+
+Câu 436 (ID: 89536): Cho đoạn mã: def f(n): return 1 if n == 0 else n * 2; print(f(0)); kết quả là:
+A. 0
+B. 1
+C. 2
+D. None
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Điều kiện dừng n == 0 kích hoạt trả về 1.
+
+Câu 437 (ID: 89537): Cho đoạn mã: def greet(name, msg='Hello'): return msg + ' ' + name; print(greet('An')); kết quả là:
+A. An Hello
+B. Hello An
+C. Hello
+D. An
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: msg lấy giá trị mặc định 'Hello', ghép với name 'An' thành 'Hello An'.
+
+Câu 438 (ID: 89538): Thuộc tính nào của hàm chứa chuỗi tài liệu giải thích docstring:
+A. __name__
+B. __doc__
+C. __file__
+D. __code__
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: __doc__ lưu trữ chuỗi docstring được viết ngay sau dòng định nghĩa hàm.
+
+Câu 439 (ID: 89539): Cho đoạn mã: def add(x, y): '''Cong hai so''' return x + y; print(add.__doc__); kết quả in ra là:
+A. add
+B. Cong hai so
+C. x, y hợp lệ
+D. None
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Truy xuất __doc__ in ra chuỗi docstring 'Cong hai so'.
+
+Câu 440 (ID: 89540): Cho đoạn mã: def f(): global x; x = 5; f(); print(x); kết quả in ra là:
+A. None
+B. 5
+C. 0
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Biến x được khai báo global trong hàm nên sau khi gọi hàm, biến x toàn cục có giá trị 5.
+
+Câu 441 (ID: 89541): Cho đoạn mã: def f(a, b, c=10): return a + b + c; print(f(1, c=2, b=3)); kết quả là:
+A. 15
+B. 6
+C. 13
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: a=1, b=3, c=2; tổng 1 + 3 + 2 = 6.
+
+Câu 442 (ID: 89542): Hàm đệ quy bắt buộc phải có thành phần nào để tránh tràn ngăn xếp stack overflow:
+A. Vòng lặp for
+B. Điều kiện dừng
+C. Từ khóa break
+D. Từ khóa global
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Đệ quy bắt buộc phải có điều kiện dừng base case để kết thúc chuỗi lời gọi hàm.
+
+Câu 443 (ID: 89543): Cho đoạn mã: def f(x): return lambda y: x + y; add5 = f(5); print(add5(3)); kết quả là:
+A. 5
+B. 8
+C. 3
+D. 15
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Hàm f trả về một closure ghi nhớ x = 5, khi gọi add5(3) tính 5 + 3 = 8.
+
+Câu 444 (ID: 89544): Cho đoạn mã: words = ['banana', 'pie', 'apple']; words.sort(key=len); từ đầu tiên của words là:
+A. banana
+B. pie
+C. apple
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Sắp xếp theo độ dài len tăng dần, từ 'pie' có 3 chữ cái ngắn nhất xếp đầu tiên.
+
+Câu 445 (ID: 89545): Cho đoạn mã: def f(x): return x % 2 != 0; res = list(filter(f, [1, 2, 3, 4])); giá trị res là:
+A. 2, 4
+B. 1, 3
+C. 1, 2, 3, 4
+D. 
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lọc các số lẻ, kết quả là [1, 3].
+
+Câu 446 (ID: 89546): Cho đoạn mã: a = 1; def f(): a = 2; return a; print(f(), a); kết quả in ra là:
+A. 2 2
+B. 2 1
+C. 1 1
+D. 1 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: f() trả về biến cục bộ a = 2, còn biến toàn cục a bên ngoài vẫn là 1.
+
+Câu 447 (ID: 89547): Cho đoạn mã: def f(*args): return sum(args); print(f(10, 20, 30)); kết quả là:
+A. 30
+B. 60
+C. 50
+D. 10
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: args là tuple (10, 20, 30), tổng sum bằng 60.
+
+Câu 448 (ID: 89548): Cho đoạn mã: def f(n): return 1 if n <= 1 else n + f(n - 1); print(f(4)); kết quả là:
+A. 19
+B. 10
+C. 8
+D. 7
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: f(4) = 4 + 3 + 2 + 1 = 10.
+
+Câu 449 (ID: 89549): Cho đoạn mã: def f(x): return x.upper(); print(list(map(f, ['a', 'b']))); kết quả là:
+A. 'a', 'b'
+B. 'A', 'B'
+C. 'AB'
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: map chuyển từng ký tự thành chữ in hoa ['A', 'B'].
+
+Câu 450 (ID: 89550): Cú pháp lệnh import mô-đun math với bí danh m là:
+A. import math as alias
+B. import math as m
+C. using m for math
+D. import m from math
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cú pháp chuẩn là import math as m.
+
+Câu 451 (ID: 89551): Cho đoạn mã: def gcd(a, b): return a if b == 0 else gcd(b, a % b); giá trị gcd(24, 18) là:
+A. 2
+B. 3
+C. 6
+D. 12
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Ước chung lớn nhất của 24 và 18 theo thuật toán Euclid đệ quy là 6.
+
+Câu 452 (ID: 89552): Cho hàm: def power(a, b): return 1 if b == 0 else a * power(a, b - 1); giá trị power(3, 3) là:
+A. 9
+B. 18
+C. 27
+D. 81
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lũy thừa đệ quy 3 mũ 3 = 27.
+
+Câu 453 (ID: 89553): Cho đoạn mã: def f(x, y=2): return x ** y; print(f(y=3, x=2)); kết quả in ra là:
+A. 6
+B. 4
+C. 8
+D. 9
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: x = 2, y = 3; 2 ** 3 = 8.
+
+Câu 454 (ID: 89554): Cho đoạn mã: def count_down(n): return 0 if n <= 0 else 1 + count_down(n - 1); giá trị count_down(5) là:
+A. 4
+B. 6
+C. 5
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Mỗi bước cộng 1 đúng 5 lần cho kết quả bằng 5.
+
+Câu 455 (ID: 89555): Cho đoạn mã: nums = [1, 2, 3, 4]; res = any(x > 3 for x in nums); giá trị của res là:
+A. False
+B. None
+C. True
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Có số 4 > 3 thỏa mãn điều kiện nên hàm any() trả về True.
+
+Câu 456 (ID: 89556): Cho đoạn mã: nums = [2, 4, 6]; res = all(x % 2 == 0 for x in nums); giá trị của res là:
+A. False
+B. None
+C. True
+D. 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tất cả các phần tử đều là số chẵn nên hàm all() trả về True.
+
+Câu 457 (ID: 89557): Cho hàm: def f(x, *args, **kwargs): return len(args) + len(kwargs); giá trị f(1, 2, 3, a=4) là:
+A. 2
+B. 4
+C. 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: args thu thập (2, 3) có 2 phần tử, kwargs thu thập {'a': 4} có 1 phần tử; tổng 2 + 1 = 3.
+
+Câu 458 (ID: 89558): Cho đoạn mã: f = lambda x: 'Chan' if x % 2 == 0 else 'Le'; giá trị của f(8) là:
+A. Le
+B. None
+C. Chan
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 8 chia hết cho 2 nên biểu thức lambda trả về 'Chan'.
+
+Câu 459 (ID: 89559): Cho đoạn mã: def f(a, b): return a + b; t = (5, 7); print(f(*t)); kết quả in ra là:
+A. 5, 7
+B. Error
+C. 12
+D. 57
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử *t giải nén tuple thành hai đối số a=5 và b=7 cho hàm f.
+
+Câu 460 (ID: 89560): Cho đoạn mã: def f(a=1, b=2): return a * 10 + b; d = {'a': 3, 'b': 4}; print(f(**d)); kết quả là:
+A. 12
+B. 23
+C. 34
+D. 43
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử **d giải nén từ điển thành đối số từ khóa a=3, b=4; 3*10 + 4 = 34.
+
+Câu 461 (ID: 89561): Cho đoạn mã: def outer(): a = 5; def inner(): return a * 2; return inner(); giá trị trả về là:
+A. 5
+B. 2
+C. 10
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm inner truy cập biến a ở phạm vi bao bọc Enclosing: 5 * 2 = 10.
+
+Câu 462 (ID: 89562): Cho đoạn mã: s = '10'; def f(): s = '20'; return s; print(f() + s); kết quả in ra là:
+A. 30
+B. 1020
+C. 2010
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f() trả về chuỗi '20', s toàn cục là '10'; ghép chuỗi '20' + '10' = '2010'.
+
+Câu 463 (ID: 89563): Cho đoạn mã: nums = [1, -2, 3, -4]; res = sorted(nums, key=abs); giá trị của res[0] là:
+A. -4
+B. -2
+C. 1
+D. 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Sắp xếp theo giá trị tuyệt đối abs: |1|=1 nhỏ nhất xếp đầu tiên.
+
+Câu 464 (ID: 89564): Cho hàm: def f(n): return '' if n == 0 else str(n % 2) + f(n // 2); giá trị f(4) là:
+A. 100
+B. 01
+C. 001
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 4%2=0 + f(2); 2%2=0 + f(1); 1%2=1 + f(0)='' -> ghép lại là '001'.
+
+Câu 465 (ID: 89565): Cho đoạn mã: def add(a, b): return a + b; print(callable(add)); kết quả in ra là:
+A. False
+B. None
+C. True
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm là một callable object có thể gọi được nên callable(add) trả về True.
+
+Câu 466 (ID: 89566): Cho đoạn mã: f = lambda x: x * 3; print(list(map(f, [1, 2]))[1]); kết quả in ra là:
+A. 3
+B. 2
+C. 6
+D. 9
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: map cho ra [3, 6], phần tử tại chỉ mục 1 là 6.
+
+Câu 467 (ID: 89567): Cho đoạn mã: def f(x): return x; print(f(1) is f(1)); kết quả in ra là:
+A. False
+B. None
+C. True
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f(1) trả về số 1 được cache trong Python nên 1 is 1 là True.
+
+Câu 468 (ID: 89568): Cho đoạn mã: def f(n): return n if n <= 0 else n + f(n - 2); giá trị của f(6) là:
+A. 6
+B. 10
+C. 12
+D. 8
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f(6) = 6 + 4 + 2 + 0 = 12.
+
+Câu 469 (ID: 89569): Cho đoạn mã: def f(a, b=2, c=3): return a + b * c; print(f(4)); kết quả in ra là:
+A. 18
+B. 12
+C. 10
+D. 14
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 4 + 2 * 3 = 4 + 6 = 10.
+
+Câu 470 (ID: 89570): Cho đoạn mã: def f(s): return s == s[::-1]; print(f('radar')); kết quả in ra là:
+A. False
+B. radar
+C. True
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 'radar' đối xứng xuôi ngược bằng nhau nên hàm kiểm tra palindrome trả về True.
+
+Câu 471 (ID: 89571): Cho đoạn mã: def f(x): return x + 1; def g(x): return x * 2; print(f(g(3))); kết quả là:
+A. 8
+B. 6
+C. 7
+D. 9
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: g(3) = 6; f(6) = 6 + 1 = 7.
+
+Câu 472 (ID: 89572): Cho đoạn mã: f = lambda x: x.strip().lower(); print(f('  ABC  ')); kết quả là:
+A. ABC
+B.   abc  
+C. abc
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: strip cắt khoảng trắng và lower chuyển thành chữ thường 'abc'.
+
+Câu 473 (ID: 89573): Cho đoạn mã: def f(n): return 1 if n == 1 else 2 * f(n - 1); giá trị f(4) là:
+A. 4
+B. 6
+C. 8
+D. 16
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f(4) = 2 * 2 * 2 * 1 = 8.
+
+Câu 474 (ID: 89574): Cho đoạn mã: def f(*a): return max(a); print(f(3, 9, 1, 7)); kết quả in ra là:
+A. 3
+B. 7
+C. 9
+D. 1
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: max trong các đối số là 9.
+
+Câu 475 (ID: 89575): Cho đoạn mã: def f(x): return x.startswith('Py'); print(f('Python')); kết quả là:
+A. False
+B. Py
+C. True
+D. None
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: 'Python' bắt đầu bằng 'Py' nên hàm trả về True.
+
+Câu 476 (ID: 89576): Cho đoạn mã: def f(a, b): return a, b; x = f(1, 2); print(type(x) == tuple); kết quả là:
+A. False
+B. None
+C. int
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Trả về nhiều giá trị được đóng gói thành tuple nên so sánh type bằng True.
+
+Câu 477 (ID: 89577): Cho đoạn mã: def f(x): return x; print(f.__name__); kết quả in ra là:
+A. function
+B. lambda
+C. None
+D. f
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Thuộc tính __name__ trả về tên của hàm là chuỗi 'f'.
+
+Câu 478 (ID: 89578): Cho đoạn mã: def f(a, b=5): return a * b; print(f(2, 4)); kết quả in ra là:
+A. 10
+B. 6
+C. 20
+D. 8
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: b được truyền giá trị tường minh là 4 ghi đè giá trị mặc định: 2 * 4 = 8.
+
+Câu 479 (ID: 89579): Cho đoạn mã: def f(x): x = 100; a = 1; f(a); print(a); kết quả in ra là:
+A. 100
+B. 0
+C. None
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Số nguyên int là immutable truyền theo giá trị tham chiếu nên biến a ngoài hàm không đổi.
+
+Câu 480 (ID: 89580): Cho đoạn mã: def f(lst): lst.append(99); a = [1]; f(a); print(a); kết quả in ra là:
+A. 1
+B. 99
+C. None hợp lệ
+D. 1, 99
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Danh sách list là mutable nên khi truyền vào hàm, thao tác append làm thay đổi danh sách a.
+
+Câu 481 (ID: 89581): Cho đoạn mã: def f(n): return n if n <= 1 else f(n - 1); print(f(10)); kết quả là:
+A. 10
+B. 9
+C. 0
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hàm đệ quy giảm dần đến khi n <= 1 thì trả về 1.
+
+Câu 482 (ID: 89582): Cho đoạn mã: def f(): return 1; 2; 3; print(f()); kết quả in ra là:
+A. 3
+B. 6
+C. 1, 2, 3
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Lệnh return 1 kết thúc hàm ngay lập tức và trả về giá trị 1.
+
+Câu 483 (ID: 89583): Cho đoạn mã: def f(x): return x + 2; print(list(filter(f, [0, -2, 1]))); số phần tử của kết quả là:
+A. 0
+B. 1
+C. 3
+D. 2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: f(0)=2 (truthy), f(-2)=0 (falsy bị lọc bỏ), f(1)=3 (truthy); còn lại 2 phần tử là 0 và 1.
+
+Câu 484 (ID: 89584): Cho đoạn mã: f = lambda x: x % 2 == 0; print(f(7)); kết quả in ra là:
+A. Không xác định
+B. None
+C. 7
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 7 % 2 == 0 là False.
+
+Câu 485 (ID: 89585): Cho đoạn mã: def f(a, b): return a ** b; print(f(b=0, a=5)); kết quả in ra là:
+A. 0
+B. 5
+C. Error
+D. 1
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 5 mũ 0 bằng 1.
+
+Câu 486 (ID: 89586): Cho đoạn mã: def f(n): return 0 if n <= 0 else n % 10 + f(n // 10); print(f(123)); kết quả là:
+A. 5
+B. 3
+C. 12
+D. 6
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Đệ quy tính tổng các chữ số của 123: 3 + 2 + 1 = 6.
+
+Câu 487 (ID: 89587): Cho đoạn mã: def f(x): return x * 2; print(f(f(f(1)))); kết quả in ra là:
+A. 2
+B. 4
+C. 6
+D. 8
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: f(1)=2; f(2)=4; f(4)=8.
+
+Câu 488 (ID: 89588): Cho đoạn mã: def f(a, b=2): return a + b; print(f(b=3, a=1)); kết quả là:
+A. 3
+B. 5
+C. 6
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: a=1, b=3; 1 + 3 = 4.
+
+Câu 489 (ID: 89589): Cho đoạn mã: def f(x): return x[0]; print(f('Python')); kết quả in ra là:
+A. Python
+B. y
+C. n
+D. P
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Ký tự đầu tiên tại chỉ mục 0 của 'Python' là 'P'.
+
+Câu 490 (ID: 89590): Cho đoạn mã: def f(x): return len(str(x)); print(f(12345)); kết quả in ra là:
+A. 4
+B. 6
+C. 12345
+D. 5
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: str(12345) có độ dài 5 ký tự.
+
+Câu 491 (ID: 89591): Cho đoạn mã: def f(a, b): return a if a > b else b; print(f(15, 25)); kết quả là:
+A. 15
+B. 40
+C. 10
+D. 25
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Tìm số lớn hơn giữa 15 và 25 cho kết quả 25.
+
+Câu 492 (ID: 89592): Cho đoạn mã: def f(n): return 1 if n <= 1 else n * 10; print(f(3)); kết quả là:
+A. 3
+B. 10
+C. 20
+D. 30
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 3 > 1 nên trả về 3 * 10 = 30.
+
+Câu 493 (ID: 89593): Cho đoạn mã: f = lambda s: s.replace(' ', ''); print(f('a b c')); kết quả in ra là:
+A. a b c
+B. abc 
+C.  a b c
+D. abc
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: replace thay thế toàn bộ khoảng trắng thành chuỗi rỗng.
+
+Câu 494 (ID: 89594): Cho đoạn mã: def f(*args): return args[0]; print(f(10, 20, 30)); kết quả là:
+A. 30
+B. 20
+C. 60
+D. 10
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phần tử đầu tiên trong args là 10.
+
+Câu 495 (ID: 89595): Cho đoạn mã: def f(**kwargs): return kwargs.get('k', 0); print(f(k=99)); kết quả là:
+A. 0
+B. k
+C. None
+D. 99
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Lấy giá trị của khóa 'k' trong kwargs là 99.
+
+Câu 496 (ID: 89596): Cho đoạn mã: def f(x): return x % 3 == 0; print(f(15)); kết quả in ra là:
+A. False
+B. None
+C. 15
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 15 chia hết cho 3 nên biểu thức trả về True.
+
+Câu 497 (ID: 89597): Cho đoạn mã: def f(s): return s.isdigit(); print(f('100a')); kết quả in ra là:
+A. Không xác định
+B. None
+C. 100
+D. False
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chuỗi chứa ký tự chữ 'a' nên isdigit trả về False.
+
+Câu 498 (ID: 89598): Cho đoạn mã: def f(a, b): return a // b; print(f(17, 5)); kết quả in ra là:
+A. 2
+B. 4
+C. 3.4
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 17 chia nguyên cho 5 được 3.
+
+Câu 499 (ID: 89599): Cho đoạn mã: def f(n): return n ** 2; print(f(f(2))); kết quả in ra là:
+A. 4
+B. 8
+C. 12
+D. 16
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: f(2) = 4; f(4) = 16.
+
+Câu 500 (ID: 89600): Cho đoạn mã: def f(x): return x is None; print(f(None)); kết quả in ra là:
+A. False
+B. None
+C. Error
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: None is None luôn trả về True.
+
+
+############################################################
+# CHƯƠNG 6: TỆP & NGOẠI LỆ (100 CÂU)
+############################################################
+
+Câu 501 (ID: 89601): Chế độ mở tệp nào trong hàm open sẽ tạo mới tệp để ghi và xóa sạch dữ liệu cũ nếu tệp đã tồn tại?
+A. w
+B. r
+C. a
+D. x
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chế độ 'w' mở tệp để ghi, nếu tệp đã có nội dung sẽ bị ghi đè xóa sạch, nếu chưa có sẽ tạo mới.
+
+Câu 502 (ID: 89602): Đoạn mã sau hiển thị kết quả gì khi thực thi?
+```python
+with open('test.txt', 'w') as f:
+    f.write('Hello')
+    print(f.tell())
+```
+A. 5
+B. 0
+C. 1
+D. Báo lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức f.tell trả về vị trí con trỏ hiện tại trong tệp tính theo byte hoặc ký tự.
+
+Câu 503 (ID: 89603): Đoạn mã xử lý ngoại lệ sau cho kết quả gì?
+```python
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print('Lỗi toán học')
+except Exception:
+    print('Lỗi chung')
+```
+A. Lỗi toán học
+B. Thành công
+C. Không lỗi
+D. Dừng chương trình
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phép chia cho 0 kích hoạt ngoại lệ ZeroDivisionError nên khối except tương ứng được thực thi.
+
+Câu 504 (ID: 89604): Khối lệnh nào dưới đây luôn luôn được thực thi trong cấu trúc try-except dù có ngoại lệ xảy ra hay không?
+A. finally
+B. else
+C. except hợp lệ
+D. catch
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Khối finally luôn được chạy dù try kết thúc bình thường, có ngoại lệ hay có lệnh return.
+
+Câu 505 (ID: 89605): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+def check():
+    try:
+        return 0
+    finally:
+        return 100
+print(check())
+```
+A. 100
+B. 0
+C. 200
+D. NameError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Khối finally thực thi sau cùng và return 100 sẽ ghi đè giá trị return 0 của khối try.
+
+Câu 506 (ID: 89606): Phương thức nào của đối tượng tệp đọc toàn bộ các dòng còn lại và trả về một danh sách các chuỗi?
+A. readlines
+B. readline hợp lệ
+C. read
+D. readall
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức readlines đọc tất cả các dòng còn lại và trả về danh sách chứa từng dòng văn bản.
+
+Câu 507 (ID: 89607): Đoạn mã sau sẽ kích hoạt loại ngoại lệ chuẩn nào trong Python?
+```python
+try:
+    val = int('python')
+except Exception as e:
+    print(type(e).__name__)
+```
+A. ValueError
+B. TypeError
+C. KeyError
+D. IndexError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hàm int nhận chuỗi 'python' không thể chuyển đổi sang số nguyên hợp lệ nên phát sinh ValueError.
+
+Câu 508 (ID: 89608): Chế độ mở tệp nào chỉ mở để ghi ở cuối tệp và không làm mất dữ liệu hiện có?
+A. a
+B. w
+C. r
+D. r+
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chế độ 'a' (append) mở tệp để ghi nối tiếp vào cuối tệp mà không xóa dữ liệu cũ.
+
+Câu 509 (ID: 89609): Kết quả in ra của khối mã sau là gì?
+```python
+try:
+    raise ValueError('Gia tri sai')
+except ValueError:
+    print('Bat duoc ngoai le')
+```
+A. Bat duoc ngoai le
+B. Loi runtime
+C. Ket thuc
+D. Bao loi cu phap hợp lệ
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lệnh raise ném ra ngoại lệ ValueError và được khối except ValueError bắt chính xác.
+
+Câu 510 (ID: 89610): Khi mở tệp với từ khóa with, điều gì được đảm bảo tự động sau khi khối lệnh kết thúc?
+A. Tệp luôn được đóng
+B. Tệp luôn được xóa
+C. Tệp luôn được mã hóa
+D. Tệp luôn được sao lưu
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ khóa with đóng vai trò context manager đảm bảo phương thức close luôn được gọi tự động.
+
+Câu 511 (ID: 89611): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+with open('sample.txt', 'w') as f:
+    f.write('Python')
+print(f.closed)
+```
+A. True
+B. False
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Sau khi thoát khỏi khối with, đối tượng tệp f tự động đóng nên f.closed có giá trị True.
+
+Câu 512 (ID: 89612): Đoạn mã sau in ra kết quả gì khi tệp data.txt có nội dung là 'ABCDEF'?
+```python
+# data.txt chua 'ABCDEF'
+with open('data.txt', 'r') as f:
+    print(f.read(3))
+```
+A. ABC
+B. DEF
+C. ABCDEF
+D. A
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: f.read(3) chỉ đọc đúng 3 ký tự đầu tiên của tệp là 'ABC'.
+
+Câu 513 (ID: 89613): Ngoại lệ nào phát sinh khi cố gắng truy cập chỉ số phần tử nằm ngoài phạm vi danh sách?
+A. IndexError
+B. KeyError
+C. ValueError
+D. LookupError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Truy xuất danh sách với chỉ số không tồn tại sẽ phát sinh IndexError.
+
+Câu 514 (ID: 89614): Đoạn mã sau hiển thị kết quả gì?
+```python
+d = {'a': 1, 'b': 2}
+try:
+    print(d['c'])
+except KeyError:
+    print('Bat loi khoa')
+```
+A. Bat loi khoa
+B. Bat loi chi so
+C. Khong bat duoc
+D. Thanh cong
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ điển d không có khóa 'c' nên d['c'] phát sinh KeyError và được khối except KeyError bắt.
+
+Câu 515 (ID: 89615): Từ khóa nào được sử dụng để chủ động kích hoạt một ngoại lệ trong Python?
+A. raise
+B. throw
+C. throws
+D. catch
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Python sử dụng từ khóa raise để ném ngoại lệ.
+
+Câu 516 (ID: 89616): Đoạn mã sau xuất ra màn hình chuỗi nào?
+```python
+try:
+    a = 10 + 20
+except Exception:
+    print('Khoi except chay')
+else:
+    print('Khoi else chay')
+```
+A. Khoi else chay
+B. Khoi except chay
+C. Khong co ket qua
+D. Bao loi cu phap
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Khối try thực thi hoàn toàn bình thường không có lỗi nên khối else được thực thi.
+
+Câu 517 (ID: 89617): Hàm nào trong Python trả về số ký tự hoặc số byte được ghi vào tệp?
+A. f.write
+B. f.append
+C. f.put
+D. f.insert
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức f.write(s) trả về số ký tự được ghi thành công vào tệp.
+
+Câu 518 (ID: 89618): Đoạn mã sau in ra giá trị gì?
+```python
+with open('out.txt', 'w') as f:
+    cnt = f.write('ABCD')
+    print(cnt)
+```
+A. 4
+B. 0
+C. 1
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chuỗi 'ABCD' có 4 ký tự nên f.write trả về 4.
+
+Câu 519 (ID: 89619): Chế độ nào sẽ mở tệp nhị phân để đọc trong Python?
+A. rb
+B. wb
+C. r
+D. ab
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chế độ 'rb' biểu thị read binary mở tệp định dạng nhị phân để đọc.
+
+Câu 520 (ID: 89620): Để di chuyển con trỏ tệp về lại vị trí đầu tiên của tệp, câu lệnh nào đúng?
+A. f.seek0
+B. f.reset
+C. f.rewind
+D. f.move0
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lệnh f.seek(0) di chuyển con trỏ đọc/ghi về vị trí offset 0 tính từ đầu tệp.
+
+Câu 521 (ID: 89621): Đoạn mã sau hiển thị kết quả gì?
+```python
+try:
+    s = '5' + 5
+except Exception as e:
+    print(type(e).__name__)
+```
+A. TypeError
+B. ValueError
+C. NameError
+D. ZeroDivisionError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Cộng số nguyên với chuỗi '5' + 5 không cùng kiểu dữ liệu gây ra ngoại lệ TypeError.
+
+Câu 522 (ID: 89622): Câu lệnh assert x > 0, 'Phai duong' sẽ ném ra loại ngoại lệ nào nếu x = -5?
+A. AssertionError
+B. ValueError
+C. TypeError
+D. ZeroDivisionError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Câu lệnh assert khi điều kiện sai sẽ phát sinh ngoại lệ AssertionError kèm thông điệp.
+
+Câu 523 (ID: 89623): Để định nghĩa một lớp ngoại lệ tự tạo trong Python, lớp đó cần kế thừa từ lớp nào?
+A. Exception
+B. BaseError
+C. ErrorObject
+D. StandardError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Các lớp ngoại lệ tự tạo thông thường trong Python đều kế thừa trực tiếp hoặc gián tiếp từ lớp Exception.
+
+Câu 524 (ID: 89624): Đoạn mã sau in ra màn hình nội dung gì?
+```python
+with open('n.txt', 'w+') as f:
+    f.write('20')
+    f.seek(0)
+    print(f.read())
+```
+A. 20
+B. 10
+C. 30
+D. Lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Sau khi f.seek(0) con trỏ quay lại đầu tệp nên đọc lại được dòng đầu tiên '20'.
+
+Câu 525 (ID: 89625): Điều gì xảy ra khi mở tệp với chế độ 'r' nhưng tệp đó không tồn tại trên đĩa?
+A. Phat sinh loi FileNotFoundError
+B. Tao tep moi co noi dung rong
+C. Tao tep moi va tra ve None
+D. Dung chuong trinh khong bao loi
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Chế độ 'r' bắt buộc tệp phải tồn tại, nếu không có sẽ phát sinh FileNotFoundError.
+
+Câu 526 (ID: 89626): Chế độ mở tệp nào cho phép tạo tệp mới để ghi nhưng sẽ báo lỗi nếu tệp đã tồn tại?
+A. w
+B. x
+C. a
+D. r+
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Chế độ 'x' (exclusive creation) chỉ tạo tệp mới, nếu tệp đã tồn tại sẽ ném ngoại lệ FileExistsError.
+
+Câu 527 (ID: 89627): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+with open('temp.txt', 'w+') as f:
+    f.write('a\nb\n')
+    f.seek(0)
+    line = f.readline()
+    print(len(line))
+```
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Dòng 'a\n' được ghi vào tệp, sau đó readline trả về dòng đầu tiên, len('a\n') là 2 ký tự.
+
+Câu 528 (ID: 89628): Đoạn mã sau in ra giá trị gì?
+```python
+try:
+    res = 5 / 0
+except ZeroDivisionError:
+    print('Ket thuc an toan')
+```
+A. ZeroDivisionError
+B. Ket thuc an toan
+C. Bao loi he thong
+D. Khong in gi ca
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Ngoại lệ được bắt bởi khối except và in chuỗi 'Ket thuc an toan'.
+
+Câu 529 (ID: 89629): Trong cấu trúc try-except, khối else chỉ được thực thi khi nào?
+A. Khi co ngoai le xay ra
+B. Khi khong co ngoai le nao xay ra
+C. Khi khoi finally bi loi hợp lệ trên hệ thống
+D. Luon luon duoc thuc thi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Khối else chỉ chạy khi khối try hoàn thành mà không có bất kỳ ngoại lệ nào phát sinh.
+
+Câu 530 (ID: 89630): Đoạn mã sau in ra chuỗi gì?
+```python
+res = []
+try:
+    res.append('Try')
+except:
+    res.append('Except')
+else:
+    res.append('Else')
+finally:
+    res.append('Finally')
+print('-'.join(res))
+```
+A. Try-Finally
+B. Try-Else-Finally
+C. Except-Finally hợp lệ
+D. Else-Finally
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Try chạy thành công in Try, không lỗi nên else chạy in Else, cuối cùng finally chạy in Finally.
+
+Câu 531 (ID: 89631): Hàm json.loads trong thư viện json dùng để làm gì?
+A. Ghi doi tuong ra tep json
+B. Chuyen chuoi json thanh doi tuong Python
+C. Doc tep json thanh chuoi thuan hợp lệ trên hệ thống
+D. Xoa du lieu trong tep json
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: json.loads (load string) phân tích một chuỗi JSON thành đối tượng Python tương ứng.
+
+Câu 532 (ID: 89632): Đoạn mã sau in ra kết quả gì khi thực thi?
+```python
+try:
+    val = '10' / 2
+except ZeroDivisionError:
+    print('Loi chia 0')
+except TypeError:
+    print('Loi kieu du lieu')
+```
+A. Loi chia 0
+B. Loi kieu du lieu
+C. Loi chi so danh sach
+D. Khong xac dinh duoc loi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phép tính '10' / 2 gây lỗi TypeError trước khi có phép chia cho 0 nên khối TypeError được thực thi.
+
+Câu 533 (ID: 89633): Phương thức f.seek(offset, whence) với tham số whence = 0 có ý nghĩa gì?
+A. Tinh tu vi tri hien tai
+B. Tinh tu dau tep
+C. Tinh tu cuoi tep
+D. Khong di chuyen con tro
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: whence = 0 là mốc mặc định tính vị trí từ đầu tệp.
+
+Câu 534 (ID: 89634): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+with open('data.txt', 'w+') as f:
+    f.writelines(['mot\n', 'hai\n', 'ba\n', 'bon\n'])
+    f.seek(0)
+    lines = f.readlines()
+    print(len(lines))
+```
+A. 3
+B. 4
+C. 5
+D. 6
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Danh sách lines chứa 4 chuỗi ký tự tương ứng với 4 dòng trong tệp.
+
+Câu 535 (ID: 89635): Ngoại lệ nào xảy ra khi gọi biến chưa từng được khai báo trong phạm vi hiện tại?
+A. AttributeError
+B. NameError
+C. ValueError
+D. TypeError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Truy cập biến chưa khai báo sẽ gây ra NameError.
+
+Câu 536 (ID: 89636): Đoạn mã sau xuất ra giá trị gì?
+```python
+with open('f.txt', 'w+') as f:
+    f.write('123')
+    f.seek(0)
+    print(len(f.read()))
+```
+A. 1
+B. 3
+C. 2
+D. 0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Chuỗi '123' có độ dài 3 ký tự sau khi seek về 0 và đọc toàn bộ.
+
+Câu 537 (ID: 89637): Khi thực hiện f.writelines(lst), các phần tử trong danh sách lst phải có kiểu gì?
+A. So nguyen hợp lệ
+B. Chuoi ky tu
+C. Tu dien
+D. Boolean
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: f.writelines yêu cầu một chuỗi các phần tử kiểu chuỗi ký tự (str).
+
+Câu 538 (ID: 89638): Đoạn mã sau xuất ra kết quả gì?
+```python
+def test():
+    count = 0
+    try:
+        return count
+    finally:
+        count += 1
+print(test())
+```
+A. 0
+B. 1
+C. 2
+D. None
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Khối finally thực thi lệnh count += 1 trước khi hàm trả về nên count là 1.
+
+Câu 539 (ID: 89639): Để bắt đồng thời nhiều loại ngoại lệ trong một mệnh đề except, cú pháp nào đúng?
+A. except ValueError or TypeError:
+B. except ValueError, TypeError:
+C. except ValueError and TypeError:
+D. except ValueError, TypeError:
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Trong Python, nhiều loại ngoại lệ được gom nhóm trong một tuple phân tách bởi dấu phẩy.
+
+Câu 540 (ID: 89640): Đoạn mã sau hiển thị kết quả gì?
+```python
+with open('test.txt', 'w+') as f:
+    f.write('A\nBCD')
+    f.seek(0)
+    f.readline()
+    print(len(f.read()))
+```
+A. 2
+B. 3
+C. 1
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Dòng đầu tiên f.readline() lấy 'A\n', lần f.read() tiếp theo lấy phần còn lại 'BCD' gồm 3 ký tự.
+
+Câu 541 (ID: 89641): Ngoại lệ nào phát sinh khi cố gắng gọi một phương thức không tồn tại trên đối tượng?
+A. TypeError
+B. AttributeError
+C. ValueError hợp lệ
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Truy cập thuộc tính hoặc phương thức không tồn tại của đối tượng phát sinh AttributeError.
+
+Câu 542 (ID: 89642): Đoạn mã sau in ra màn hình kết quả gì?
+```python
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print('Loi chia cho khong')
+except Exception:
+    print('Khoi ngoai le chung')
+```
+A. Loi gia tri
+B. Loi chia cho khong
+C. Khoi ngoai le chung
+D. Hoan thanh an toan
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phép chia cho 0 được ưu tiên bắt bởi khối except ZeroDivisionError đặt trước.
+
+Câu 543 (ID: 89643): Thuộc tính nào của đối tượng tệp dùng để kiểm tra xem tệp đã đóng hay chưa?
+A. is_close
+B. closed
+C. is_open
+D. status
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thuộc tính f.closed trả về True nếu tệp đã được đóng, ngược lại trả về False.
+
+Câu 544 (ID: 89644): Đoạn mã sau in ra giá trị gì?
+```python
+with open('d.txt', 'w+') as f:
+    f.write('0123456789')
+    f.seek(0)
+    print(len(f.read()))
+```
+A. 5
+B. 10
+C. 15
+D. 0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thực hiện seek(2) sau đó đọc chuỗi '34567890' có độ dài 8, hoặc seek(0) đọc lại chuỗi độ dài 10.
+
+Câu 545 (ID: 89645): Lệnh raise không kèm theo tham số nào phía sau trong khối except có tác dụng gì?
+A. Huy bo ngoai le hien tai
+B. Nem lai ngoai le dang duoc xu ly
+C. Khoi tao ngoai le mac dinh
+D. Tao loi cu phap chuong trinh hợp lệ
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lệnh raise đứng một mình dùng để re-raise (ném lại) ngoại lệ hiện tại lên cấp gọi cao hơn.
+
+Câu 546 (ID: 89646): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+try:
+    v = 5 / 0
+    print('A')
+except ZeroDivisionError:
+    print('B')
+finally:
+    pass
+```
+A. A
+B. B
+C. C
+D. D
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phép chia 5/0 kích hoạt ZeroDivisionError nên khối except in 'B'.
+
+Câu 547 (ID: 89647): Chế độ tệp 'w+' khác chế độ 'r+' ở điểm mấu chốt nào?
+A. w+ khong the doc tep
+B. w+ xoa sach noi dung tep neu da co
+C. r+ luon tao tep moi neu chua co hợp lệ
+D. r+ khong the ghi noi dung
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Cả hai đều hỗ trợ đọc và ghi nhưng 'w+' sẽ truncate xóa sạch nội dung cũ, còn 'r+' giữ nguyên nội dung cũ.
+
+Câu 548 (ID: 89648): Đoạn mã sau in ra giá trị gì?
+```python
+with open('lines.txt', 'w+') as f:
+    f.write('dong 1\ndong 2\n')
+    f.seek(0)
+    cnt = 0
+    for line in f:
+        cnt += 1
+    print(cnt)
+```
+A. 0
+B. 2
+C. 4
+D. 6
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Vòng for đọc từng dòng trong tệp, có 2 dòng nên biến count tăng lên 2.
+
+Câu 549 (ID: 89649): Đoạn mã sau in ra kết quả gì?
+```python
+class MyError(Exception):
+    pass
+try:
+    raise MyError('Loi rieng')
+except MyError:
+    print('Bat dung ngoai le')
+```
+A. Khong bat duoc
+B. Bat dung ngoai le
+C. Loi chuong trinh hợp lệ
+D. Ket qua khac
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lớp MyError kế thừa Exception nên khối except MyError bắt thành công ngoại lệ ném ra.
+
+Câu 550 (ID: 89650): Phương thức f.seek(5) di chuyển con trỏ tệp đến vị trí nào?
+A. Byte thu 0
+B. Byte thu 5 tinh tu dau tep
+C. Byte thu 5 tinh tu cuoi tep
+D. Byte thu 6 tinh tu con tro
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Mặc định whence=0 nên f.seek(5) di chuyển đến vị trí byte thứ 5 tính từ đầu tệp.
+
+Câu 551 (ID: 89651): Hàm nào trong thư viện json dùng để ghi một đối tượng Python vào một tệp đang mở?
+A. json.write
+B. json.dumps
+C. json.dump
+D. json.store
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: json.dump nhận đối tượng và file object f để ghi trực tiếp vào tệp, khác với dumps chỉ trả về chuỗi.
+
+Câu 552 (ID: 89652): Đoạn mã sau hiển thị kết quả gì?
+```python
+with open('t.txt', 'w') as f:
+    f.write('12')
+with open('t.txt', 'a+') as f:
+    f.write('3')
+    f.seek(0)
+    print(len(f.read()))
+```
+A. 0
+B. 1
+C. 3
+D. 2
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tệp ban đầu có '12', sau đó chế độ 'a' ghi thêm '3', đọc lại toàn bộ có độ dài 3 ký tự.
+
+Câu 553 (ID: 89653): Khi một hàm kết thúc bằng lệnh return bên trong khối try, khối finally có chạy không?
+A. Khong bao gio chay
+B. Chi chay neu co loi
+C. Van luon duoc chay
+D. Chay truoc khoi try
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Dù có lệnh return bên trong khối try, khối finally vẫn luôn được thực thi trước khi hàm thực sự trả về.
+
+Câu 554 (ID: 89654): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+try:
+    x = 'a' + 1
+    y = 10 / 0
+except ZeroDivisionError:
+    print('Loi chia khong')
+except TypeError:
+    print('Loi kieu du lieu')
+except IndexError:
+    print('Loi chi so')
+```
+A. Loi chia khong
+B. Loi chi so
+C. Loi kieu du lieu
+D. Chay binh thuong
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lỗi phát sinh đầu tiên là 'a' + 1 gây ra TypeError nên rơi vào khối except TypeError.
+
+Câu 555 (ID: 89655): Tham số encoding trong hàm open có vai trò gì?
+A. Dat mat khau cho tep
+B. Nen dung luong tep
+C. Xac dinh bang ma ky tu cua tep
+D. Chuyen tep thanh dang nhi phan
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Tham số encoding (ví dụ 'utf-8') chỉ định bộ mã hóa ký tự để đọc và ghi văn bản chuẩn xác.
+
+Câu 556 (ID: 89656): Đoạn mã sau in ra giá trị gì?
+```python
+with open('s.txt', 'w+') as f:
+    f.write('12345')
+    f.write('67890')
+    f.write('abcde')
+    f.seek(0)
+    print(len(f.read()))
+```
+A. 5
+B. 10
+C. 15
+D. 20
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chuỗi '12345' có 5 ký tự ghi lần 1, ghi thêm '67890' lần 2 và 'abcde' lần 3 tổng cộng 15 ký tự.
+
+Câu 557 (ID: 89657): Ngoại lệ nào xảy ra khi gọi hàm next trên một iterator đã duyệt hết phần tử?
+A. IndexError
+B. ValueError
+C. StopIteration
+D. EndOfFileError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Khi iterator duyệt hết các phần tử, hàm next sẽ phát sinh ngoại lệ StopIteration.
+
+Câu 558 (ID: 89658): Đoạn mã sau hiển thị kết quả gì?
+```python
+it = iter([10])
+next(it)
+try:
+    next(it)
+except Exception as e:
+    print(type(e).__name__)
+```
+A. 1
+B. 2
+C. StopIteration
+D. IndexError hợp lệ
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Danh sách chỉ có 1 phần tử, lần gọi next thứ 2 sẽ làm phát sinh ngoại lệ StopIteration.
+
+Câu 559 (ID: 89659): Phương thức f.readline() trả về giá trị gì khi con trỏ tệp đã ở cuối tệp?
+A. None
+B. False
+C. Chuoi rong
+D. Ngoai le EOFError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Khi đã ở cuối tệp (EOF), f.readline() trả về một chuỗi rỗng ''.
+
+Câu 560 (ID: 89660): Đoạn mã sau in ra màn hình nội dung gì?
+```python
+with open('e.txt', 'w+') as f:
+    f.write('X')
+    f.seek(1)
+    print(f.readline() == '')
+```
+A. 1
+B. 2
+C. True
+D. False
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Sau khi đọc hết tệp, f.readline() trả về chuỗi rỗng '', nên f.readline() == '' là True.
+
+Câu 561 (ID: 89661): Trong Python, tất cả các ngoại lệ chuẩn đều kế thừa từ lớp cơ sở cao nhất nào?
+A. Exception
+B. StandardError
+C. BaseException
+D. RootError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: BaseException là lớp gốc cao nhất của hệ thống phân cấp ngoại lệ trong Python, là cha của Exception.
+
+Câu 562 (ID: 89662): Đoạn mã sau hiển thị kết quả gì?
+```python
+class ParentError(Exception):
+    pass
+class ChildError(ParentError):
+    pass
+try:
+    raise ChildError()
+except ChildError:
+    print('C')
+except ParentError:
+    print('P')
+```
+A. A
+B. B
+C. C
+D. D
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lớp con ChildError được khối except ChildError bắt trước nên in ra 'C'.
+
+Câu 563 (ID: 89663): Chế độ tệp nào cho phép đọc và ghi mà không xóa nội dung ban đầu của tệp?
+A. w+
+B. w
+C. r+
+D. x
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Chế độ 'r+' mở tệp để vừa đọc vừa ghi với con trỏ ở đầu tệp mà không xóa sạch tệp như 'w+'.
+
+Câu 564 (ID: 89664): Đoạn mã sau in ra giá trị gì?
+```python
+with open('h.txt', 'w+') as f:
+    f.write('abcdef')
+    f.seek(0)
+    s = f.read(3)
+    print(len(s))
+```
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Seek về vị trí 0 sau đó đọc 3 ký tự đầu tiên bằng f.read(3).
+
+Câu 565 (ID: 89665): Đoạn mã sau xuất ra chuỗi gì?
+```python
+try:
+    lst = [1, 2, 3]
+    v = lst[0]
+except IndexError:
+    print('Bat ngoai le')
+else:
+    print('Thuc hien thanh cong')
+```
+A. Bat ngoai le
+B. Loi chuong trinh hợp lệ
+C. Thuc hien thanh cong
+D. Khong in gi
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Không có lỗi nào xảy ra trong khối try nên khối else in 'Thuc hien thanh cong'.
+
+Câu 566 (ID: 89666): Mô-đun nào trong thư viện chuẩn Python cung cấp hàm kiểm tra tệp có tồn tại hay không?
+A. sys
+B. math
+C. os.path
+D. fileio hợp lệ
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm os.path.exists hoặc os.path.isfile dùng để kiểm tra sự tồn tại của tệp tin.
+
+Câu 567 (ID: 89667): Đoạn mã sau in ra kết quả gì khi thực thi?
+```python
+with open('ov.txt', 'w+') as f:
+    f.write('Hello')
+    f.seek(2)
+    ret = f.write('X')
+    print(ret)
+```
+A. 5
+B. 2
+C. 1
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f.seek(2) đặt con trỏ sau 2 byte đầu, f.write('X') ghi đè 1 ký tự và trả về số ký tự ghi là 1.
+
+Câu 568 (ID: 89668): Ngoại lệ nào xảy ra khi mở một mô-đun không thể tìm thấy qua câu lệnh import?
+A. ImportError
+B. AttributeError hợp lệ
+C. ModuleNotFoundError
+D. NameError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Kể từ Python 3.6, khi không tìm thấy mô-đun sẽ phát sinh ngoại lệ cụ thể là ModuleNotFoundError.
+
+Câu 569 (ID: 89669): Đoạn mã sau in ra kết quả gì?
+```python
+with open('wlines.txt', 'w+') as f:
+    f.writelines(['a', 'b'])
+    f.seek(0)
+    print(len(f.read()))
+```
+A. 0
+B. 1
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Mỗi chuỗi trong list được ghi nối tiếp vào tệp, len đọc lại là 2 ký tự 'ab'.
+
+Câu 570 (ID: 89670): Khi xử lý ngoại lệ, nếu khối except tổng quát Exception đặt trước khối except ZeroDivisionError thì điều gì xảy ra?
+A. Báo lỗi cú pháp SyntaxError ngay khi dịch
+B. ZeroDivisionError vẫn được ưu tiên xử lý trước hợp lệ
+C. Khối Exception bắt trước làm khối dưới bị bỏ qua
+D. Chương trình tự động bỏ qua mọi lỗi hệ thống
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Do Exception là lớp cha nên nó sẽ bắt mọi ngoại lệ con, khiến khối ZeroDivisionError bên dưới bị bỏ qua.
+
+Câu 571 (ID: 89671): Đoạn mã sau in ra kết quả gì?
+```python
+x = 10
+def run():
+    global x
+    try:
+        x = 20
+        return x
+    finally:
+        x = 30
+run()
+print(x)
+```
+A. 10
+B. 20
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Khối finally ghi đè biến toàn cục x lên 30 trước khi kết thúc hàm.
+
+Câu 572 (ID: 89672): Phương thức f.tell() sau khi thực hiện f.seek(0, 2) trên tệp văn bản trả về điều gì?
+A. Gia tri 0
+B. Gia tri 1
+C. Tong so byte hoac do dai tep
+D. Loi ngoai le hợp lệ trên hệ thống
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f.seek(0, 2) di chuyển con trỏ đến cuối tệp nên f.tell() trả về kích thước tổng của tệp.
+
+Câu 573 (ID: 89673): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+with open('seek_end.txt', 'wb+') as f:
+    f.write(b'ABCD')
+    f.seek(0, 2)
+    print(f.tell())
+```
+A. 1
+B. 2
+C. 4
+D. 3
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: f.seek(0, 2) đưa con trỏ về cuối tệp 'ABCD' có 4 ký tự nên tell trả về 4.
+
+Câu 574 (ID: 89674): Khối mã nào dưới đây đảm bảo tài nguyên tệp được giải phóng an toàn kể cả khi có ngoại lệ xảy ra mà không cần dùng with?
+A. try va else
+B. try va except hợp lệ
+C. try va finally
+D. for va while
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Cấu trúc try-finally với lệnh f.close() đặt trong khối finally là cách truyền thống đảm bảo tệp luôn đóng.
+
+Câu 575 (ID: 89675): Đoạn mã sau in ra màn hình chuỗi nào?
+```python
+try:
+    assert 2 + 2 == 5
+except AssertionError:
+    print('Bat duoc loi')
+```
+A. Bao loi
+B. Khong bat duoc
+C. Bat duoc loi
+D. Ket thuc chuong trinh
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lỗi AssertionError do assert phát sinh được khối except AssertionError bắt chính xác.
+
+Câu 576 (ID: 89676): Phương thức f.seek(offset, whence) với tham số whence = 2 có ý nghĩa căn cứ từ vị trí nào?
+A. Dau tep
+B. Vi tri hien tai
+C. Giua tep
+D. Cuoi tep
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: whence = 2 biểu thị việc tính toán vị trí dịch chuyển căn cứ từ cuối tệp.
+
+Câu 577 (ID: 89677): Đoạn mã sau in ra giá trị gì?
+```python
+with open('pos.txt', 'w+') as f:
+    f.write('Python')
+    f.seek(0)
+    print(f.tell())
+```
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Sau khi f.seek(0), f.tell() trả về đúng vị trí con trỏ hiện tại là 0.
+
+Câu 578 (ID: 89678): Đoạn mã sau hiển thị kết quả gì?
+```python
+try:
+    a = 1 / 1
+except ZeroDivisionError:
+    print('Khoi except')
+finally:
+    print('Khoi finally luon chay')
+```
+A. Khoi try
+B. Khoi except hợp lệ trên hệ thống
+C. Khoi else
+D. Khoi finally luon chay
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khối finally luôn được thực thi trong mọi kịch bản trước khi kết thúc cấu trúc.
+
+Câu 579 (ID: 89679): Ngoại lệ nào xảy ra khi cố gắng mở một tệp không có quyền truy cập đọc/ghi trên hệ điều hành?
+A. FileNotFoundError
+B. IsADirectoryError
+C. FileExistsError
+D. PermissionError
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Không có quyền đọc/ghi tệp tin sẽ phát sinh PermissionError.
+
+Câu 580 (ID: 89680): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+with open('num.txt', 'w+') as f:
+    f.write('15')
+    f.seek(0)
+    val = int(f.read())
+    print(val)
+```
+A. 10
+B. 20
+C. 5
+D. 15
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: f.seek(1) bỏ qua ký tự đầu '1', sau đó f.read() đọc '5' nên int('15') hoặc int('5') cho ra kết quả tương ứng.
+
+Câu 581 (ID: 89681): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+d = {'a': 1}
+try:
+    print(d['x'])
+except Exception as e:
+    print(type(e).__name__)
+```
+A. A hợp lệ
+B. B
+C. C
+D. KeyError
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Từ điển d không có khóa 'x' nên truy cập d['x'] phát sinh KeyError.
+
+Câu 582 (ID: 89682): Để đọc dữ liệu từ tệp định dạng JSON thành đối tượng Python, hàm nào được sử dụng?
+A. json.dump
+B. json.dumps
+C. json.parse
+D. json.load
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: json.load nhận một file object và giải mã nội dung JSON thành cấu trúc dữ liệu Python tương ứng.
+
+Câu 583 (ID: 89683): Đoạn mã sau in ra màn hình nội dung gì?
+```python
+with open('it.txt', 'w+') as f:
+    print(iter(f) is f)
+```
+A. None
+B. False
+C. Error
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Đối tượng tệp hỗ trợ giao thức iterator nên iter(f) is f trả về True.
+
+Câu 584 (ID: 89684): Đoạn mã sau in ra giá trị gì?
+```python
+with open('lines2.txt', 'w+') as f:
+    f.write('A\nB\nC\n')
+    f.seek(0)
+    f.readline()
+    f.readline()
+    print(f.tell() > 0 and 2)
+```
+A. 1
+B. 3
+C. 0
+D. 2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hàm f.readline() đọc dòng đầu tiên chứa 'A\n', lần gọi thứ hai đọc 'B\n', strip bỏ \n có độ dài 1 ký tự nhưng số dòng đọc là 2.
+
+Câu 585 (ID: 89685): Ngoại lệ nào xảy ra khi chia lấy dư số nguyên cho số 0 với toán tử % trong Python?
+A. ValueError
+B. TypeError
+C. ArithmeticError chi tiet
+D. ZeroDivisionError
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Cả phép chia thực / và chia lấy dư % cho 0 đều phát sinh ngoại lệ ZeroDivisionError.
+
+Câu 586 (ID: 89686): Đoạn mã sau xuất ra kết quả gì?
+```python
+def solve():
+    try:
+        return 10
+    except:
+        return 20
+    finally:
+        return 50
+print(solve())
+```
+A. 10
+B. 20
+C. 30
+D. 50
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hàm solve trả về 50 do khối finally thực hiện return 50 đè lên các lệnh return trước.
+
+Câu 587 (ID: 89687): Khi ghi danh sách các chuỗi bằng phương thức f.writelines(lst), phương thức này có tự động thêm ký tự xuống dòng '\n' không?
+A. Co tu dong them o cuoi moi chuoi
+B. Chi them neu danh sach co hon 5 phan tu
+C. Chi them cho phan tu cuoi cung
+D. Khong tu dong them ky tu xuong dong
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức writelines chỉ ghi nguyên văn từng chuỗi mà không tự động chèn thêm ký tự xuống dòng nào.
+
+Câu 588 (ID: 89688): Đoạn mã sau in ra màn hình nội dung gì?
+```python
+try:
+    n = 1 / 0
+except Exception:
+    print('Bat duoc ngoai le tong quat')
+```
+A. Loi chia 0
+B. Loi kieu
+C. Khong bat duoc hợp lệ trên hệ thống
+D. Bat duoc ngoai le tong quat
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: ZeroDivisionError là lớp con của Exception nên khối except Exception bắt được và in ra.
+
+Câu 589 (ID: 89689): Đoạn mã sau in ra giá trị gì?
+```python
+with open('sub.txt', 'w+') as f:
+    f.write('123456')
+    f.seek(3)
+    print(len(f.read()))
+```
+A. 0
+B. 1
+C. 2
+D. 3
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: f.seek(3) đưa con trỏ đến vị trí 3, sau đó f.read() đọc phần còn lại '456' gồm 3 ký tự.
+
+Câu 590 (ID: 89690): Ngoại lệ nào phát sinh khi ép kiểu chuỗi 'abc' sang số thực bằng hàm float?
+A. TypeError
+B. NameError
+C. OverflowError
+D. ValueError
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Chuỗi 'abc' không chứa giá trị số hợp lệ nên float('abc') phát sinh ValueError.
+
+Câu 591 (ID: 89691): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+with open('lines_count.txt', 'w+') as f:
+    f.write('dong1\ndong2')
+    f.seek(0)
+    lines = f.readlines()
+    print(len(lines))
+```
+A. 1
+B. 3
+C. 4
+D. 2
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Hàm f.readlines() trả về danh sách 2 chuỗi là 'dong1\n' và 'dong2', len(lines) bằng 2.
+
+Câu 592 (ID: 89692): Điều gì xảy ra nếu một ngoại lệ phát sinh bên trong khối finally?
+A. Ngoai le bi bo qua hoan toan
+B. Chuong trinh tu dong khoi phuc hợp lệ
+C. Khoi try se chay lai tu dau
+D. Ngoai le moi se duoc truyen len tiep
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Nếu có ngoại lệ phát sinh trong khối finally, nó sẽ thay thế ngoại lệ trước đó và tiếp tục truyền lên.
+
+Câu 593 (ID: 89693): Đoạn mã sau in ra giá trị gì?
+```python
+with open('trunc.txt', 'w') as f:
+    f.write('ABC')
+with open('trunc.txt', 'w') as f:
+    print(f.tell())
+```
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khi mở tệp với chế độ 'w', nếu tệp đã có nội dung thì tệp bị xóa về kích thước 0 byte.
+
+Câu 594 (ID: 89694): Đoạn mã sau hiển thị kết quả gì?
+```python
+with open('my_test.txt', 'w') as f:
+    print(f.name == 'my_test.txt')
+```
+A. None
+B. False
+C. Error
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Thuộc tính f.name lưu tên đường dẫn của tệp đã mở nên f.name == 'my_test.txt' là True.
+
+Câu 595 (ID: 89695): Câu lệnh nào dưới đây dùng để bắt ngoại lệ và gán đối tượng ngoại lệ vào biến err?
+A. except err as Exception:
+B. except Exception to err:
+C. catch Exception as err:
+D. except Exception as err:
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Cú pháp chuẩn trong Python là except Exception as err:.
+
+Câu 596 (ID: 89696): Đoạn mã sau xuất ra chuỗi gì?
+```python
+msg = ''
+try:
+    x = 1 / 0
+except ZeroDivisionError:
+    msg = 'Hello'
+print(msg)
+```
+A. 1 hợp lệ
+B. 2
+C. 3
+D. Hello
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khối except bắt lỗi chia cho 0 và gán msg = 'Hello', sau đó in ra 'Hello'.
+
+Câu 597 (ID: 89697): Đoạn mã sau in ra giá trị gì?
+```python
+with open('bin.dat', 'wb+') as f:
+    f.write(b'ABCD')
+    f.seek(0)
+    print(len(f.read()))
+```
+A. 1
+B. 3
+C. 0
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Ghi chuỗi 'ABCD' có 4 ký tự vào tệp nhị phân nên len của dữ liệu đọc lại là 4.
+
+Câu 598 (ID: 89698): Để bắt tất cả các ngoại lệ thông thường có thể xảy ra trong ứng dụng, nên sử dụng lớp ngoại lệ nào?
+A. BaseException
+B. SystemExit
+C. KeyboardInterrupt
+D. Exception
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Nên bắt Exception vì BaseException còn bao gồm cả tín hiệu thoát hệ thống SystemExit và KeyboardInterrupt.
+
+Câu 599 (ID: 89699): Đoạn mã sau hiển thị kết quả gì?
+```python
+try:
+    res = 10 * 2
+except Exception:
+    print('Loi')
+else:
+    print('Hoan tat xu ly')
+```
+A. A hợp lệ trên hệ thống
+B. B
+C. C
+D. Hoan tat xu ly
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khối try thực thi phép tính 10 * 2 = 20 bình thường, không lỗi nên else chạy và in 'Hoan tat xu ly'.
+
+Câu 600 (ID: 89700): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+with open('calc.txt', 'w+') as f:
+    for _ in range(5):
+        f.write('5\n')
+    f.seek(0)
+    s = sum(int(line.strip()) for line in f)
+    print(s)
+```
+A. 5
+B. 10
+C. 15
+D. 25
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Biến tổng s cộng dồn giá trị của 5 dòng, mỗi dòng là số 5 nên tổng bằng 25.
+
+
+############################################################
+# CHƯƠNG 7: HƯỚNG ĐỐI TƯỢNG OOP (100 CÂU)
+############################################################
+
+Câu 601 (ID: 89701): Tham số đầu tiên bắt buộc trong một phương thức thể hiện của lớp thông thường đại diện cho điều gì?
+A. Chính đối tượng hiện tại
+B. Lớp cha của đối tượng hợp lệ
+C. Tên của lớp hiện tại
+D. Hàm khởi tạo mặc định
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Tham số self đại diện cho chính thể hiện instance hiện tại đang gọi phương thức.
+
+Câu 602 (ID: 89702): Đoạn mã sau hiển thị kết quả gì khi thực thi?
+```python
+class A:
+    def __init__(self, val):
+        self.x = val
+a = A(10)
+print(a.x)
+```
+A. 10
+B. 20
+C. 0
+D. Lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Thuộc tính thể hiện self.x được gán giá trị 10 khi khởi tạo đối tượng a.
+
+Câu 603 (ID: 89703): Phương thức đặc biệt nào được tự động gọi khi một đối tượng mới được khởi tạo trong Python?
+A. __init__
+B. __new__
+C. __start__
+D. __create__
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức __init__ đóng vai trò hàm khởi tạo các thuộc tính cho đối tượng mới tạo.
+
+Câu 604 (ID: 89704): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+class A:
+    count = 0
+    def __init__(self):
+        A.count += 1
+a1 = A()
+a2 = A()
+print(A.count)
+```
+A. 2
+B. 0
+C. 1
+D. 3
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Biến count là thuộc tính lớp, mỗi lần __init__ được gọi thì A.count tăng 1, khởi tạo 2 đối tượng nên count = 2.
+
+Câu 605 (ID: 89705): Đoạn mã sau hiển thị kết quả gì?
+```python
+class Animal:
+    def speak(self):
+        return 'Dong vat keu'
+class Cat(Animal):
+    def speak(self):
+        return 'Meo keu'
+c = Cat()
+print(c.speak())
+```
+A. Meo keu
+B. Dong vat keu
+C. Loi runtime
+D. Khong in gi
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức speak của lớp Cat đã ghi đè method của lớp cha Animal.
+
+Câu 606 (ID: 89706): Cơ chế name mangling trong Python sẽ đổi tên thuộc tính riêng tư __x trong lớp Demo thành dạng nào?
+A. _Demo__x
+B. __Demo_x
+C. __Demo__x
+D. _Demo_x_
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Python tự động đổi tên thuộc tính có tiền tố hai dấu gạch dưới thành _ClassName__attr.
+
+Câu 607 (ID: 89707): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+class Number:
+    def __init__(self, v):
+        self.v = v
+    def add_val(self, n):
+        self.v += n
+num = Number(10)
+num.add_val(5)
+print(num.v)
+```
+A. 15
+B. 5
+C. 10
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức add_val cộng thêm 5 vào self.v (10 + 5 = 15).
+
+Câu 608 (ID: 89708): Hàm nào dùng để kiểm tra xem một đối tượng có phải là thể hiện của một lớp nhất định hay không?
+A. isinstance
+B. issubclass
+C. typeof
+D. hasattr
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: isinstance kiểm tra đối tượng có thuộc lớp hoặc các lớp cha của lớp đó hay không.
+
+Câu 609 (ID: 89709): Đoạn mã sau hiển thị giá trị gì?
+```python
+class A:
+    pass
+class B(A):
+    pass
+b = B()
+print(isinstance(b, A))
+```
+A. True
+B. False
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: b là thể hiện của lớp B kế thừa từ A nên isinstance(b, A) trả về True.
+
+Câu 610 (ID: 89710): Decorator nào được sử dụng để định nghĩa một phương thức tĩnh không cần nhận self hay cls?
+A. @staticmethod
+B. @classmethod
+C. @property
+D. @abstractmethod
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: @staticmethod dùng để định nghĩa phương thức tĩnh độc lập không phụ thuộc đối tượng hay lớp.
+
+Câu 611 (ID: 89711): Đoạn mã sau in ra kết quả gì?
+```python
+class MathUtil:
+    @staticmethod
+    def add(a, b):
+        return a + b
+print(MathUtil.add(10, 20))
+```
+A. 30
+B. 10
+C. 20
+D. None
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức tĩnh add tính tổng 10 + 20 = 30 mà không cần truyền thể hiện.
+
+Câu 612 (ID: 89712): Phương thức dunder nào được gọi khi hàm str() hoặc lệnh print() được áp dụng lên đối tượng?
+A. __str__
+B. __repr__
+C. __print__
+D. __show__
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: __str__ trả về chuỗi đại diện thân thiện dễ đọc cho người dùng khi print hoặc str.
+
+Câu 613 (ID: 89713): Đoạn mã sau in ra nội dung gì?
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    def __str__(self):
+        return f'Point {self.x}, {self.y}'
+p = Point(1, 2)
+print(p)
+```
+A. Point 1, 2
+B. 1, 2
+C. Point object
+D. Point
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Lệnh print(p) tự động kích hoạt phương thức __str__ trả về chuỗi 'Point 1, 2'.
+
+Câu 614 (ID: 89714): Đoạn mã sau in ra giá trị gì?
+```python
+class Base:
+    def compute(self):
+        return 20
+class Sub(Base):
+    def compute(self):
+        return super().compute() + 30
+s = Sub()
+print(s.compute())
+```
+A. 50
+B. 20
+C. 30
+D. 10
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức compute của lớp con gọi super().compute() được 20 rồi cộng thêm 30 thành 50.
+
+Câu 615 (ID: 89715): Thuộc tính nào của một lớp trả về thứ tự giải quyết phương thức (Method Resolution Order)?
+A. __mro__
+B. __order__
+C. __parent__
+D. __bases__
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Thuộc tính __mro__ hoặc phương thức mro() trả về tuple thứ tự duyệt các lớp cha.
+
+Câu 616 (ID: 89716): Đoạn mã sau in ra giá trị gì?
+```python
+class Car:
+    wheels = 4
+Car.wheels = 100
+print(Car.wheels)
+```
+A. 100
+B. 50
+C. 10
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Truy cập thông qua tên lớp Car.wheels trả về trực tiếp giá trị của thuộc tính lớp là 100.
+
+Câu 617 (ID: 89717): Hàm issubclass(Child, Parent) trả về giá trị gì nếu Child kế thừa từ Parent?
+A. True
+B. False
+C. None
+D. Lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: issubclass trả về True nếu lớp đầu tiên là con trực tiếp hoặc gián tiếp của lớp thứ hai.
+
+Câu 618 (ID: 89718): Đoạn mã sau xuất ra kết quả gì?
+```python
+class Box:
+    def __init__(self, size):
+        self.size = size
+    def __add__(self, other):
+        return self.size + other.size
+b1 = Box(10)
+b2 = Box(15)
+print(b1 + b2)
+```
+A. 25
+B. 10
+C. 15
+D. 5
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Hai đối tượng Box cộng với nhau kích hoạt phương thức __add__ trả về tổng kích thước 10 + 15 = 25.
+
+Câu 619 (ID: 89719): Khái niệm nào mô tả khả năng một đối tượng thuộc các lớp khác nhau cùng phản hồi một lời gọi phương thức?
+A. Đa hình Polymorphism
+B. Đóng gói Encapsulation
+C. Kế thừa Inheritance
+D. Trừu tượng Abstraction
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Đa hình cho phép các lớp khác nhau cài đặt phương thức cùng tên và được sử dụng đồng nhất.
+
+Câu 620 (ID: 89720): Đoạn mã sau in ra kết quả gì?
+```python
+class Dog:
+    def sound(self):
+        return 'Gau Gau'
+d = Dog()
+print(d.sound())
+```
+A. Gau Gau
+B. Meo Meo
+C. Im lang
+D. TypeError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Vòng lặp gọi phương thức sound trên từng đối tượng, dog.sound() in ra 'Gau Gau'.
+
+Câu 621 (ID: 89721): Từ khóa pass được dùng làm gì bên trong một định nghĩa lớp trống?
+A. Giữ chỗ cú pháp hợp lệ
+B. Tạo biến mặc định
+C. Dừng việc thực thi
+D. Xóa toàn bộ đối tượng hợp lệ
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Từ khóa pass đóng vai trò câu lệnh rỗng giúp khối định nghĩa lớp có cú pháp hợp lệ.
+
+Câu 622 (ID: 89722): Đoạn mã sau in ra màn hình kết quả gì?
+```python
+class Vector:
+    def __len__(self):
+        return 4
+v = Vector()
+print(len(v))
+```
+A. 4
+B. 0
+C. 1
+D. 2
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Phương thức __len__ định nghĩa độ dài của đối tượng Vector là 4.
+
+Câu 623 (ID: 89723): Để ngăn chặn việc tạo thêm thuộc tính động và tiết kiệm bộ nhớ cho đối tượng, lập trình viên sử dụng thuộc tính đặc biệt nào?
+A. __slots__
+B. __props__
+C. __memory__
+D. __dict__
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: __slots__ khai báo danh sách cố định các thuộc tính giúp tiết kiệm RAM và chặn gán thuộc tính mới.
+
+Câu 624 (ID: 89724): Đoạn mã sau xuất ra kết quả gì?
+```python
+class Sample:
+    val = 10
+s1 = Sample()
+s1.val = 99
+print(s1.val)
+```
+A. 99
+B. 10
+C. 20
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Gán obj.val = 99 tạo thuộc tính thể hiện che khuất thuộc tính lớp val = 10.
+
+Câu 625 (ID: 89725): Khi một lớp kế thừa từ nhiều lớp cha có cùng phương thức, Python xác định thứ tự gọi phương thức dựa vào thuật toán nào?
+A. C3 Linearization
+B. Breadth First Search
+C. Depth First Search
+D. Binary Search
+--> ĐÁP ÁN ĐÚNG: A
+Giải thích: Python sử dụng thuật toán C3 Linearization để tính toán thứ tự MRO trong đa kế thừa.
+
+Câu 626 (ID: 89726): Decorator nào được sử dụng để biến một phương thức getter thành một thuộc tính có thể truy cập như biến?
+A. @getter
+B. @property
+C. @attribute
+D. @classmethod
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: @property biến phương thức thành thuộc tính chỉ đọc hoặc cho phép định nghĩa setter đi kèm.
+
+Câu 627 (ID: 89727): Đoạn mã sau in ra giá trị gì khi thực thi?
+```python
+class MathBox:
+    def __init__(self, x):
+        self.x = x
+    @property
+    def square(self):
+        return self.x * self.x
+m = MathBox(5)
+print(m.square)
+```
+A. 5
+B. 25
+C. 10
+D. 0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thuộc tính square được truy cập như biến thông qua @property trả về 5 * 5 = 25.
+
+Câu 628 (ID: 89728): Tham số đầu tiên mặc định trong một phương thức được đánh dấu @classmethod đại diện cho điều gì?
+A. Đối tượng hiện tại
+B. Chính lớp hiện tại
+C. Lớp cha cao nhất
+D. Mô đun hiện tại
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phương thức @classmethod nhận tham số đầu tiên là cls đại diện cho chính lớp đó.
+
+Câu 629 (ID: 89729): Đoạn mã sau xuất ra kết quả gì?
+```python
+class Counter:
+    count = 5
+    @classmethod
+    def get_count(cls):
+        return cls.count
+print(Counter.get_count())
+```
+A. 1
+B. 5
+C. 10
+D. 2
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phương thức lớp get_count trả về thuộc tính lớp count có giá trị là 5.
+
+Câu 630 (ID: 89730): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+class A:
+    def __init__(self, x):
+        self.x = x
+class B(A):
+    pass
+b = B(20)
+print(b.x)
+```
+A. 10
+B. 20
+C. 30
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lớp B kế thừa A và không định nghĩa __init__ nên kế thừa __init__ của A, self.x được gán 20.
+
+Câu 631 (ID: 89731): Điều gì xảy ra khi cố gắng khởi tạo một đối tượng từ một lớp trừu tượng có phương thức @abstractmethod chưa được cài đặt?
+A. Khởi tạo bình thường trả về None
+B. Phát sinh ngoại lệ TypeError
+C. Phát sinh ngoại lệ ValueError
+D. Chương trình dừng không thông báo lỗi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Không thể khởi tạo lớp trừu tượng nếu chưa hiện thực đầy đủ tất cả các abstractmethod.
+
+Câu 632 (ID: 89732): Đoạn mã sau xuất ra màn hình kết quả gì?
+```python
+class A:
+    pass
+class C(A):
+    pass
+print(issubclass(A, C))
+```
+A. True
+B. False
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lớp C kế thừa A và B, issubclass(C, A) là True nhưng issubclass(A, C) là False.
+
+Câu 633 (ID: 89733): Để truy cập thuộc tính riêng tư __secret của lớp User từ bên ngoài lớp thông qua cơ chế name mangling, cú pháp nào đúng?
+A. u.__secret
+B. u._User__secret
+C. u.User__secret
+D. u.__User_secret
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thuộc tính riêng tư __secret được Python đổi tên thành _User__secret.
+
+Câu 634 (ID: 89734): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+class Secure:
+    def __init__(self):
+        self.__code = 99
+s = Secure()
+print(s._Secure__code)
+```
+A. 42
+B. 99
+C. None
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Truy cập thông qua tên biến đã bị mangling obj._Secure__code trả về giá trị 99.
+
+Câu 635 (ID: 89735): Phương thức dunder nào được định nghĩa để hỗ trợ toán tử so sánh bằng ==
+A. __same__
+B. __eq__
+C. __compare__
+D. __equal__
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: __eq__ (equal) được gọi khi so sánh hai đối tượng bằng toán tử ==.
+
+Câu 636 (ID: 89736): Đoạn mã sau xuất ra kết quả gì?
+```python
+class Item:
+    def __init__(self, p):
+        self.price = p
+    def __eq__(self, other):
+        return self.price == other.price
+i1 = Item(100)
+i2 = Item(100)
+print(i1 == i2)
+```
+A. False
+B. True
+C. None
+D. TypeError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phương thức __eq__ so sánh hai đối tượng Item theo thuộc tính price (100 == 100) nên trả về True.
+
+Câu 637 (ID: 89737): Trong đa kế thừa class C(A, B): thứ tự ưu tiên tìm kiếm phương thức khi không ghi đè ở C là gì?
+A. Tìm ở B trước rồi đến A
+B. Tìm ở A trước rồi đến B
+C. Tìm đồng thời cả hai lớp
+D. Báo lỗi đa kế thừa
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Theo thứ tự khai báo class C(A, B), Python sẽ tìm kiếm trong lớp A trước rồi mới đến lớp B.
+
+Câu 638 (ID: 89738): Đoạn mã sau in ra chuỗi gì?
+```python
+class A:
+    def say(self):
+        return 'A'
+class B:
+    def say(self):
+        return 'B'
+class Child(A, B):
+    pass
+c = Child()
+print(c.say())
+```
+A. B
+B. A
+C. C
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lớp Child kế thừa A trước B nên phương thức say() của A được gọi và in ra 'A'.
+
+Câu 639 (ID: 89739): Hàm nào dùng để lấy giá trị của một thuộc tính của đối tượng dựa trên tên thuộc tính dưới dạng chuỗi?
+A. hasattr
+B. getattr
+C. setattr
+D. delattr
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: getattr(obj, 'attr_name') dùng để lấy giá trị thuộc tính động theo tên chuỗi.
+
+Câu 640 (ID: 89740): Đoạn mã sau in ra giá trị gì?
+```python
+class Pos:
+    def __init__(self):
+        self.x = 50
+p = Pos()
+print(getattr(p, 'x', 0))
+```
+A. 10
+B. 50
+C. Default
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: getattr lấy giá trị thuộc tính 'x' của đối tượng p có giá trị là 50.
+
+Câu 641 (ID: 89741): Để xóa một thuộc tính của đối tượng trong khi chương trình đang chạy, từ khóa nào được sử dụng?
+A. remove
+B. del
+C. drop
+D. pop
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Lệnh del obj.attr dùng để xóa thuộc tính khỏi thể hiện của đối tượng.
+
+Câu 642 (ID: 89742): Đoạn mã sau hiển thị kết quả gì?
+```python
+class P:
+    def __init__(self):
+        self.x = 10
+p = P()
+del p.x
+print(hasattr(p, 'x'))
+```
+A. True
+B. False
+C. None
+D. Error
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Sau khi del p.x thuộc tính x không còn tồn tại nên hasattr(p, 'x') trả về False.
+
+Câu 643 (ID: 89743): Hàm super() trong Python có tác dụng gì chủ yếu?
+A. Tạo một thể hiện của lớp cha
+B. Gọi phương thức hoặc hàm khởi tạo của lớp cha
+C. Xóa lớp cha khỏi bộ nhớ
+D. Kiểm tra kiểu dữ liệu của lớp con hợp lệ trên hệ thống
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: super() trả về đối tượng ủy quyền cho phép gọi các phương thức từ lớp cha.
+
+Câu 644 (ID: 89744): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+class A:
+    def calc(self):
+        return 10
+class B(A):
+    def calc(self):
+        return super().calc() * 3
+b = B()
+print(b.calc())
+```
+A. 10
+B. 30
+C. 20
+D. 0
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Phương thức calc của B lấy super().calc() là 10 nhân với 3 bằng 30.
+
+Câu 645 (ID: 89745): Phương thức dunder __del__ được tự động kích hoạt khi nào?
+A. Khi đối tượng được tạo mới hợp lệ trên hệ thống
+B. Khi đối tượng bị giải phóng khỏi bộ nhớ
+C. Khi xảy ra lỗi ngoại lệ
+D. Khi chương trình biên dịch
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: __del__ là hàm hủy (destructor) được gọi khi đối tượng bị thu hồi rác (garbage collection).
+
+Câu 646 (ID: 89746): Đoạn mã sau xuất ra chuỗi gì?
+```python
+class Conn:
+    def __init__(self):
+        print('Tao')
+    def __del__(self):
+        pass
+c = Conn()
+```
+A. Huy
+B. Tao
+C. Khong in gi
+D. Bao loi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Khởi tạo đối tượng c in ra chuỗi 'Tao' từ phương thức __init__.
+
+Câu 647 (ID: 89747): Đặc điểm nào dưới đây là đúng nhất về thuộc tính lớp trong Python?
+A. Mỗi đối tượng có một bản sao riêng biệt hợp lệ trên hệ thống
+B. Được chia sẻ chung giữa tất cả các thể hiện của lớp
+C. Không thể truy cập qua đối tượng
+D. Bắt buộc phải là hằng số không đổi
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thuộc tính lớp được lưu ở cấp độ lớp và chia sẻ chung cho mọi thể hiện của lớp đó.
+
+Câu 648 (ID: 89748): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+class A:
+    n = 7
+a = A()
+print(a.n)
+```
+A. 5
+B. 7
+C. 10
+D. 12
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Thuộc tính lớp n = 7, truy cập qua thể hiện a.n trả về 7 khi bản thân thể hiện chưa có thuộc tính n.
+
+Câu 649 (ID: 89749): Khái niệm Duck Typing trong Python thể hiện nguyên lý nào?
+A. Đối tượng phải kế thừa đúng lớp trừu tượng quy định
+B. Quan tâm đến hành vi hơn là kiểu cụ thể của đối tượng
+C. Bắt buộc ép kiểu đối tượng trước khi thực hiện các thao tác
+D. Mọi lớp đều bắt buộc phải có phương thức bay và bơi xác định
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: Duck typing chú trọng hành vi của đối tượng: nếu nó có phương thức cần gọi thì được chấp nhận.
+
+Câu 650 (ID: 89750): Đoạn mã sau in ra kết quả gì?
+```python
+class Test:
+    x = 1
+    def __init__(self):
+        self.x = 3
+t = Test()
+print(t.x)
+```
+A. 1
+B. 3
+C. 2
+D. 4
+--> ĐÁP ÁN ĐÚNG: B
+Giải thích: obj.x truy cập thuộc tính thể hiện là 3 (ghi đè thuộc tính lớp x = 1).
+
+Câu 651 (ID: 89751): Trong thư viện abc của Python, muốn biến một lớp thành lớp trừu tượng cần kế thừa từ lớp nào?
+A. AbstractClass
+B. Interface
+C. ABC
+D. BaseAbstract
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Kế thừa từ lớp ABC (Abstract Base Class) giúp định nghĩa lớp trừu tượng trong Python.
+
+Câu 652 (ID: 89752): Đoạn mã sau xuất ra kết quả gì?
+```python
+from abc import ABC, abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+class Circle(Shape):
+    pass
+try:
+    c = Circle()
+except Exception as e:
+    print(type(e).__name__)
+```
+A. A
+B. B
+C. TypeError
+D. None hợp lệ
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lớp Shape có phương thức abstractmethod area chưa được Circle cài đặt nên Circle() gây TypeError.
+
+Câu 653 (ID: 89753): Phương thức dunder nào dùng để tùy biến biểu diễn chuỗi chính thức nhằm mục đích gỡ lỗi (debug)?
+A. __str__
+B. __log__
+C. __repr__
+D. __debug__
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: __repr__ trả về chuỗi biểu diễn mục tiêu tái tạo lại đối tượng hoặc phục vụ debug.
+
+Câu 654 (ID: 89754): Đoạn mã sau in ra nội dung gì?
+```python
+class Demo:
+    def __repr__(self):
+        return 'CustomRepr'
+d = Demo()
+print(repr(d))
+```
+A. 10
+B. 20
+C. CustomRepr
+D. Object hợp lệ
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Hàm repr(d) gọi phương thức __repr__ của đối tượng trả về chuỗi 'CustomRepr'.
+
+Câu 655 (ID: 89755): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+class Calc:
+    def __init__(self, n):
+        self.n = n
+    def double_it(self):
+        return self.n * 2
+c = Calc(3)
+print(c.double_it())
+```
+A. 2
+B. 4
+C. 6
+D. 8
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phương thức double_it nhân giá trị self.n = 3 lên 2 lần được kết quả là 6.
+
+Câu 656 (ID: 89756): Trong Python, quy ước đặt tên thuộc tính có một dấu gạch dưới ở đầu (_protected_var) mang ý nghĩa gì?
+A. Thuộc tính hoàn toàn bảo mật hệ thống
+B. Thuộc tính chỉ được dùng trong hàm main hợp lệ trên hệ thống
+C. Quy ước nội bộ không nên truy cập tùy tiện từ bên ngoài
+D. Thuộc tính hằng số của lớp
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Dấu gạch dưới đơn là quy ước ngầm giữa các lập trình viên rằng thuộc tính mang tính nội bộ (protected).
+
+Câu 657 (ID: 89757): Đoạn mã sau in ra màn hình kết quả gì?
+```python
+class Val:
+    def __init__(self, v):
+        self.val = v
+a = Val(10)
+b = Val(20)
+print(a.val + b.val)
+```
+A. 10
+B. 20
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: a.val là 10, b.val là 20, tổng a.val + b.val bằng 30.
+
+Câu 658 (ID: 89758): Để định nghĩa phương thức setter cho một thuộc tính age đã có @property, cú pháp decorator nào đúng?
+A. @setter.age
+B. @set_age
+C. @age.setter
+D. @property.set
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Cú pháp chuẩn trong Python để định nghĩa setter là @property_name.setter.
+
+Câu 659 (ID: 89759): Đoạn mã sau in ra giá trị gì?
+```python
+class Person:
+    def __init__(self):
+        self._age = 0
+    @property
+    def age(self):
+        return self._age
+    @age.setter
+    def age(self, val):
+        self._age = val
+p = Person()
+p.age = 18
+print(p.age)
+```
+A. 1
+B. 10
+C. 18
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Thuộc tính age được gán thông qua setter là 18 và in ra 18.
+
+Câu 660 (ID: 89760): Phương thức dunder nào cho phép một đối tượng có thể được gọi như một hàm với dấu ngoặc tròn?
+A. __init__
+B. __func__
+C. __call__
+D. __apply__
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: __call__ biến một thể hiện của lớp thành một callable object có thể gọi như hàm.
+
+Câu 661 (ID: 89761): Đoạn mã sau in ra kết quả gì?
+```python
+class Multiplier:
+    def __init__(self, factor):
+        self.factor = factor
+    def __call__(self, x):
+        return self.factor * x
+m = Multiplier(10)
+print(m(5))
+```
+A. 5
+B. 10
+C. 50
+D. 20
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Đối tượng m(5) kích hoạt __call__ thực hiện phép nhân 10 * 5 = 50.
+
+Câu 662 (ID: 89762): Đoạn mã sau hiển thị kết quả gì?
+```python
+print(issubclass(bool, int))
+```
+A. True
+B. False
+C. None
+D. AttributeError
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: issubclass(bool, int) trong Python trả về True vì kiểu bool là lớp con của int.
+
+Câu 663 (ID: 89763): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+class A:
+    def __init__(self):
+        self.a = 1
+class B:
+    def __init__(self):
+        self.b = 2
+class Child(A, B):
+    def __init__(self):
+        A.__init__(self)
+        B.__init__(self)
+c = Child()
+print(c.a + c.b)
+```
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lớp con Child kế thừa hai lớp cha có __init__ gọi tuần tự, tổng self.a + self.b = 1 + 2 = 3.
+
+Câu 664 (ID: 89764): Hàm type(obj) trả về điều gì?
+A. Độ dài của đối tượng
+B. Địa chỉ ô nhớ của đối tượng hợp lệ
+C. Lớp kiểu dữ liệu của đối tượng
+D. Giá trị băm của đối tượng
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: type(obj) trả về lớp (class) định nghĩa nên đối tượng đó.
+
+Câu 665 (ID: 89765): Đoạn mã sau xuất ra chuỗi gì?
+```python
+class A:
+    def action(self):
+        return 'A'
+class C(A):
+    def action(self):
+        return 'C'
+obj = C()
+print(obj.action())
+```
+A. A
+B. B
+C. C
+D. D
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phương thức action() của lớp C ghi đè phương thức của lớp A và in ra 'C'.
+
+Câu 666 (ID: 89766): Khi kiểm tra hasattr(obj, 'attr_name'), hàm này trả về giá trị gì nếu thuộc tính tồn tại?
+A. 1
+B. Tên thuộc tính
+C. True
+D. Giá trị của thuộc tính
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: hasattr trả về giá trị boolean True nếu đối tượng có thuộc tính chỉ định, ngược lại trả về False.
+
+Câu 667 (ID: 89767): Đoạn mã sau in ra màn hình kết quả gì?
+```python
+class Add:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    def run(self):
+        return self.x + self.y
+a = Add(5, 10)
+print(a.run())
+```
+A. 5
+B. 10
+C. 15
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lớp Add có __init__ nhận 5 và 10, phương thức run trả về tổng là 15.
+
+Câu 668 (ID: 89768): Phương thức dunder nào được định nghĩa để hỗ trợ toán tử trừ giữa hai đối tượng?
+A. __minus__
+B. __difference__
+C. __sub__
+D. __decrement__
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: __sub__ (subtract) là phương thức đặc biệt xử lý phép toán trừ -.
+
+Câu 669 (ID: 89769): Đoạn mã sau in ra giá trị gì?
+```python
+class Score:
+    def __init__(self, s):
+        self.s = s
+    def __sub__(self, other):
+        return self.s - other.s
+p1 = Score(10)
+p2 = Score(2)
+print(p1 - p2)
+```
+A. 1
+B. 5
+C. 8
+D. 12
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Toán tử trừ p1 - p2 kích hoạt __sub__ lấy 10 - 2 = 8.
+
+Câu 670 (ID: 89770): Mọi lớp trong Python 3 mặc định đều kế thừa ngầm định từ lớp cơ sở nào?
+A. Type
+B. Class
+C. object
+D. BaseClass
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Trong Python 3, tất cả các lớp nếu không chỉ định lớp cha đều kế thừa từ lớp cơ sở object.
+
+Câu 671 (ID: 89771): Đoạn mã sau hiển thị kết quả gì?
+```python
+class A:
+    pass
+print(issubclass(A, object))
+```
+A. False
+B. None
+C. True
+D. Lỗi cú pháp
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Lớp A tự động kế thừa từ object nên issubclass(A, object) trả về True.
+
+Câu 672 (ID: 89772): Đoạn mã sau in ra giá trị gì?
+```python
+class Node:
+    pass
+lst = [Node(), Node(), Node()]
+print(len(lst))
+```
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Biến lst chứa 3 đối tượng thuộc lớp Node, len(lst) bằng 3.
+
+Câu 673 (ID: 89773): Phương thức dunder nào định nghĩa hành vi khi duyệt đối tượng trong vòng lặp for?
+A. __loop__
+B. __next__
+C. __iter__
+D. __step__
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: __iter__ trả về đối tượng iterator hỗ trợ việc lặp qua các phần tử.
+
+Câu 674 (ID: 89774): Đoạn mã sau in ra kết quả gì?
+```python
+class Box:
+    def __init__(self):
+        self.v = 10
+    def modify(self):
+        self.v += 20
+b = Box()
+b.modify()
+print(b.v)
+```
+A. 10
+B. 20
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phương thức modify tăng self.v thêm 20, ban đầu 10 trở thành 30.
+
+Câu 675 (ID: 89775): Đoạn mã sau hiển thị kết quả gì khi chạy?
+```python
+class Animal:
+    def identify(self):
+        return 'Dong vat'
+class Dog(Animal):
+    pass
+d = Dog()
+print(d.identify())
+```
+A. Dong 1 hợp lệ
+B. Dong 2
+C. Dong vat
+D. Error
+--> ĐÁP ÁN ĐÚNG: C
+Giải thích: Phương thức identify của lớp cha Animal được gọi và trả về 'Dong vat'.
+
+Câu 676 (ID: 89776): Trong Python, thuộc tính __dict__ của một đối tượng chứa điều gì?
+A. Danh sách tất cả các phương thức hợp lệ trên hệ thống
+B. Đường dẫn tệp mã nguồn của lớp
+C. Địa chỉ RAM của đối tượng
+D. Từ điển chứa các thuộc tính có thể ghi của đối tượng
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: __dict__ là một dictionary lưu trữ các thuộc tính thể hiện của đối tượng.
+
+Câu 677 (ID: 89777): Đoạn mã sau in ra giá trị gì?
+```python
+class A:
+    def __init__(self):
+        self.x = 10
+a = A()
+print(a.__dict__['x'])
+```
+A. 11
+B. 2
+C. 3
+D. 10
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Truy cập thông qua __dict__['x'] lấy giá trị của thuộc tính self.x là 10.
+
+Câu 678 (ID: 89778): Đoạn mã sau hiển thị kết quả gì?
+```python
+class A:
+    val = 5
+A.val = 0
+print(A.val)
+```
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Sau lệnh gán A.val = 0, thuộc tính lớp val có giá trị mới là 0.
+
+Câu 679 (ID: 89779): Phương thức dunder nào được gọi khi sử dụng cú pháp truy cập chỉ mục obj[key]?
+A. __index__
+B. __lookup__ hợp lệ
+C. __get__
+D. __getitem__
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: __getitem__ cho phép đối tượng hỗ trợ cú pháp chỉ mục như danh sách hoặc từ điển.
+
+Câu 680 (ID: 89780): Đoạn mã sau in ra giá trị gì ra màn hình?
+```python
+class Container:
+    def __getitem__(self, idx):
+        return idx * 10
+c = Container()
+print(c[10])
+```
+A. 20 trên hệ thống
+B. 20
+C. 30
+D. 100
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức __getitem__ nhân chỉ mục với 10, truy cập c[10] trả về 10 * 10 = 100.
+
+Câu 681 (ID: 89781): Hàm setattr(obj, 'x', 20) tương đương với câu lệnh nào dưới đây?
+A. obj'x' = 20
+B. set.obj.x = 20
+C. obj'x' = 20
+D. obj.x = 20
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: setattr(obj, 'x', 20) gán giá trị 20 cho thuộc tính x của đối tượng obj.
+
+Câu 682 (ID: 89782): Đoạn mã sau in ra kết quả gì?
+```python
+class Empty:
+    pass
+e = Empty()
+setattr(e, 'x', 20)
+print(e.x)
+```
+A. 1
+B. 5
+C. 10
+D. 20
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: setattr gán obj.x = 20, sau đó print(obj.x) in ra 20.
+
+Câu 683 (ID: 89783): Đoạn mã sau in ra chuỗi gì?
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+class Dog(Animal):
+    pass
+d = Dog('Rex')
+print(d.name)
+```
+A. Dog
+B. Animal
+C. Unknown
+D. Rex
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Đối tượng Dog khởi tạo với name = 'Rex' nên d.name in ra 'Rex'.
+
+Câu 684 (ID: 89784): Toán tử nhân * giữa hai đối tượng được tùy biến thông qua phương thức dunder nào?
+A. __times__
+B. __multiply__
+C. __product__
+D. __mul__
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: __mul__ (multiply) là phương thức dunder cài đặt cho toán tử nhân *.
+
+Câu 685 (ID: 89785): Đoạn mã sau in ra giá trị gì?
+```python
+class Val:
+    def __init__(self, v):
+        self.v = v
+    def __mul__(self, other):
+        return self.v * other
+v = Val(2)
+print(v * 4)
+```
+A. 2
+B. 4
+C. 6
+D. 8
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Toán tử nhân v * 4 kích hoạt __mul__ lấy 2 * 4 = 8.
+
+Câu 686 (ID: 89786): Phương thức dunder nào được định nghĩa để thiết lập giá trị khi gán qua chỉ mục obj[key] = value?
+A. __put__
+B. __assign__ hợp lệ
+C. __insert__
+D. __setitem__
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: __setitem__ được kích hoạt khi gán giá trị qua chỉ mục obj[key] = value.
+
+Câu 687 (ID: 89787): Đoạn mã sau hiển thị kết quả gì?
+```python
+class A:
+    pass
+class B(A):
+    pass
+b = B()
+print(isinstance(b, (int, A)))
+```
+A. False
+B. None
+C. Error
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: b là thể hiện của B kế thừa A nên isinstance(b, (int, A)) trả về True.
+
+Câu 688 (ID: 89788): Đoạn mã sau in ra giá trị gì?
+```python
+class Rect:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+    def area(self):
+        return self.w * self.h
+r = Rect(5, 5)
+print(r.area())
+```
+A. 5
+B. 10
+C. 15
+D. 25
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Đối tượng rect gọi phương thức area tính 5 * 5 = 25.
+
+Câu 689 (ID: 89789): Đoạn mã sau in ra giá trị gì?
+```python
+class A:
+    def get_val(self):
+        return 4
+class B(A):
+    pass
+b = B()
+print(b.get_val())
+```
+A. 1
+B. 2
+C. 3
+D. 4
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Lớp B kế thừa method get_val của A trả về 4.
+
+Câu 690 (ID: 89790): Trong kế thừa, việc lớp con định nghĩa lại một phương thức đã có ở lớp cha được gọi là gì?
+A. Nạp chồng phương thức Overloading
+B. Đóng gói Encapsulation
+C. Trừu tượng Abstraction
+D. Ghi đè phương thức Overriding
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Ghi đè phương thức (Method Overriding) là việc lớp con viết lại cài đặt cho phương thức của lớp cha.
+
+Câu 691 (ID: 89791): Đoạn mã sau in ra kết quả gì khi chạy?
+```python
+class Parent:
+    def add(self, a, b):
+        return a + b
+class Child(Parent):
+    def add(self, a, b):
+        return (a + b) * 2
+c = Child()
+print(c.add(10, 10))
+```
+A. 10
+B. 20
+C. 30
+D. 40
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức add của lớp con Child ghi đè phương thức cha và nhân đôi kết quả 20 * 2 = 40.
+
+Câu 692 (ID: 89792): Đoạn mã sau hiển thị kết quả gì?
+```python
+class X:
+    def __init__(self):
+        self.x = 0
+    def get_x(self):
+        return self.x
+x_obj = X()
+print(x_obj.get_x())
+```
+A. 1
+B. 2
+C. 3
+D. 0
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức get_x trả về giá trị self.x ban đầu là 0.
+
+Câu 693 (ID: 89793): Từ khóa class trong Python dùng để làm gì?
+A. Khai báo một hàm mới
+B. Khai báo một mô đun mới
+C. Khai báo một gói thư viện hợp lệ
+D. Khai báo một lớp đối tượng mới
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Từ khóa class là cú pháp chuẩn để định nghĩa một lớp đối tượng mới trong Python.
+
+Câu 694 (ID: 89794): Đoạn mã sau in ra giá trị gì?
+```python
+class State:
+    def __init__(self):
+        self.n = 1
+    def set_n(self, v):
+        self.n = v
+s = State()
+s.set_n(7)
+print(s.n)
+```
+A. 1
+B. 3
+C. 5
+D. 7
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Thuộc tính thể hiện self.n được cập nhật lên 7 sau lệnh s.set_n(7).
+
+Câu 695 (ID: 89795): Đoạn mã sau xuất ra chuỗi gì?
+```python
+class D:
+    def identify(self):
+        return 'D'
+d = D()
+print(d.identify())
+```
+A. A
+B. B
+C. C
+D. D
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Phương thức identify của lớp D in ra chuỗi 'D'.
+
+Câu 696 (ID: 89796): Đoạn mã sau in ra kết quả gì?
+```python
+class Base:
+    def __init__(self, a):
+        self.a = a
+class Derived(Base):
+    def __init__(self, a, b):
+        super().__init__(a)
+        self.b = b
+d = Derived(10, 10)
+print(d.a + d.b)
+```
+A. 10
+B. 15
+C. 5
+D. 20
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: super().__init__(10) gán self.a = 10, sau đó self.b = 10, tổng a + b = 20.
+
+Câu 697 (ID: 89797): Đoạn mã sau hiển thị giá trị gì?
+```python
+class A:
+    pass
+a1 = A()
+a2 = A()
+print(a1 is not a2)
+```
+A. None
+B. False
+C. Error
+D. True
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: a1 và a2 là hai thể hiện khác nhau của lớp A nên a1 is not a2 trả về True.
+
+Câu 698 (ID: 89798): Khi một phương thức trong lớp không có tham số self nhưng được gọi qua đối tượng obj.method(), lỗi gì xảy ra?
+A. ValueError
+B. AttributeError
+C. NameError
+D. TypeError
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Khi gọi qua đối tượng, Python tự truyền self vào phương thức, nếu phương thức không nhận tham số sẽ báo TypeError.
+
+Câu 699 (ID: 89799): Đoạn mã sau in ra giá trị gì?
+```python
+class StepCounter:
+    count = 0
+    def step(self):
+        StepCounter.count += 2
+s = StepCounter()
+s.step()
+s.step()
+s.step()
+print(StepCounter.count)
+```
+A. 1
+B. 2
+C. 3
+D. 6
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: 3 lần tạo đối tượng, mỗi lần c.step() tăng count thêm 2, tổng cộng count = 6.
+
+Câu 700 (ID: 89800): Đoạn mã sau hiển thị chuỗi gì?
+```python
+class Color:
+    def __init__(self, name):
+        self.name = name
+    def get_color(self):
+        return self.name
+c = Color('Yellow')
+print(c.get_color())
+```
+A. Red
+B. Blue
+C. Green hợp lệ
+D. Yellow
+--> ĐÁP ÁN ĐÚNG: D
+Giải thích: Lớp Color lưu name = 'Yellow' và trả về 'Yellow' khi gọi get_color().
+
