@@ -19332,16 +19332,16 @@ async function handleStandaloneOfflineApi(url, options = {}) {
     if (directRes) return directRes;
   }
 
-  // Fallback offline AI responses when device has no internet at all
+  // Fallback offline AI responses when device has no internet at all or no key added yet
   return {
     success: true,
-    hint: 'Hãy phân tích công thức/định nghĩa gốc và loại trừ ngay 2 phương án trái bản chất.',
+    hint: '💡 Hãy vào ⚙️ Cài đặt → 🤖 AI & Key và dán 1 Gemini API Key miễn phí (lấy tại aistudio.google.com) để AI tự động gợi ý cho bạn.',
     concept: '### 🧠 Công thức nền tảng\nĐối chiếu định luật gốc, điều kiện biên và đơn vị chuẩn SI trước khi thay số.',
     diagnosis: '### 🩺 Chẩn đoán lỗi nhầm lẫn\nHãy đối chiếu lại dấu, hệ số tỉ lệ hoặc điều kiện xảy ra của định luật ở lời giải chuẩn.',
     mnemonic: '⚡ **Mẹo nhớ 5 giây:** Gắn từ khóa hỏi chính của đề bài trực tiếp với đáp án chuẩn để khoanh ngay không phân vân!',
     flashcard: { front: body.question_text || 'Khái niệm cốt lõi', back: body.correct_answer || 'Đáp án chuẩn', hint: 'Ôn tập' },
-    analysis: 'Hãy kiểm tra kỹ bản chất công thức, điều kiện áp dụng và các phương án bẫy thường gặp.',
-    reply: 'Bạn đang ở chế độ **Chạy Độc Lập Không Cần PC**! Toàn bộ 467 câu hỏi, 16 ảnh tiêu bản và Phòng thí nghiệm ảo hoạt động 100%. Hãy bật Wi-Fi/4G trên điện thoại để AI gọi thẳng lên Google Gemini Cloud!',
+    analysis: '💡 **Chưa có Gemini API Key:** Toàn bộ đề thi và bài tập chạy 100% offline không cần server. Để AI phân tích chi tiết câu hỏi này, bạn chỉ cần vào **⚙️ Cài đặt** (góc trên) → tab **🤖 AI & Key** → dán 1 mã Gemini API Key miễn phí (tại [aistudio.google.com](https://aistudio.google.com/app/apikey)) là AI sẽ kích hoạt ngay!',
+    reply: '💡 **Bạn chưa gắn Gemini API Key cho trình duyệt:**\n\nToàn bộ 160 câu hỏi Python, ngân hàng đề thi và phòng thí nghiệm ảo đang hoạt động 100% offline trên thiết bị của bạn.\n\nĐể kích hoạt **Gia Sư AI** giải bài và phân tích chi tiết:\n1. Bấm vào biểu tượng **⚙️ Cài đặt** (góc trên bên phải).\n2. Chọn tab **🤖 AI & Key**.\n3. Dán 1 mã **Gemini API Key miễn phí** (lấy nhanh trong 15s tại [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)) rồi bấm **Lưu Key**.\n\nSau khi lưu, AI sẽ lập tức hoạt động 24/7 trực tiếp trên điện thoại/máy tính của bạn!',
     evaluation: 'Hãy bấm **Làm lại câu sai** để nắm chắc 100% các câu vừa nhầm lẫn nhé!',
     roadmap: '### 🧠 Lộ Trình 5 Ngày\n- **Ngày 1–2:** Ôn tập Flashcards 3D và lý thuyết nền.\n- **Ngày 3–4:** Luyện lại toàn bộ Sổ tay câu sai.\n- **Ngày 5:** Thi thử bấm giờ chế độ Thi thật.',
     grading: {
