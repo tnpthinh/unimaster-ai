@@ -712,7 +712,8 @@ def delete_subject(subject_id):
     conn.close()
 
 # Câu hỏi
-def get_questions_by_subject(subject_id, q_type=None, limit=None, random_order=False, topic_tag=None):
+def get_questions_by_subject(subject_id, q_type=None, limit=None, random_order=False, topic_tag=None, difficulty=None):
+    # ponytail: Push down difficulty filter to SQLite to leverage idx_questions_subject_diff index.
     conn = get_connection()
     c = conn.cursor()
     query = "SELECT * FROM questions WHERE subject_id = ?"
@@ -722,9 +723,13 @@ def get_questions_by_subject(subject_id, q_type=None, limit=None, random_order=F
         query += " AND q_type = ?"
         params.append(q_type)
 
+    if difficulty and difficulty != 'all':
+        query += " AND difficulty = ?"
+        params.append(difficulty)
+
     if topic_tag and topic_tag != 'all':
-        query += " AND (topic_tag LIKE ? OR topic_tag = ?)"
-        params.extend([f"%{topic_tag}%", topic_tag])
+        query += " AND topic_tag LIKE ?"
+        params.append(f"%{topic_tag}%")
         
     if random_order:
         query += " ORDER BY RANDOM()"
@@ -738,6 +743,28 @@ def get_questions_by_subject(subject_id, q_type=None, limit=None, random_order=F
     rows = [dict(r) for r in c.fetchall()]
     conn.close()
     return rows
+
+
+def get_questions_by_ids(question_ids):
+    """Lấy danh sách câu hỏi theo danh sách ID bằng 1 truy vấn SELECT ... WHERE id IN (...)."""
+    if not question_ids:
+        return []
+    cleaned_ids = []
+    for qid in question_ids:
+        try:
+            cleaned_ids.append(int(qid))
+        except (ValueError, TypeError):
+            continue
+    if not cleaned_ids:
+        return []
+    placeholders = ",".join("?" for _ in cleaned_ids)
+    conn = get_connection()
+    try:
+        c = conn.cursor()
+        c.execute(f"SELECT * FROM questions WHERE id IN ({placeholders})", cleaned_ids)
+        return [dict(r) for r in c.fetchall()]
+    finally:
+        conn.close()
 
 def add_question(subject_id, question_text, option_a='', option_b='', option_c='', option_d='', correct_option='A', explanation='', difficulty='medium', q_type='mcq', code_snippet='', image_url='', topic_tag=''):
     conn = get_connection()

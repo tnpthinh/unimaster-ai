@@ -1,0 +1,972 @@
+====================================================================
+ĐỀ SỐ 1: 40 CÂU TRẮC NGHIỆM NGÔN NGỮ LẬP TRÌNH PYTHON
+====================================================================
+
+Câu 1: Trong ngôn ngữ Python, quy tắc nào sau đây là hợp lệ khi đặt tên biến:
+A. Tên biến bắt đầu bằng chữ cái hoặc dấu gạch dưới
+B. Tên biến có thể bắt đầu bằng chữ số từ 0 đến 9
+C. Tên biến không được chứa dấu gạch dưới ở đầu
+D. Tên biến được chứa ký tự đặc biệt như chấm than trên hệ thống
+-> Đáp án đúng: A
+-> Giải thích: Tên biến trong Python phải bắt đầu bằng chữ cái hoặc dấu gạch dưới _, không được bắt đầu bằng chữ số và không chứa ký tự đặc biệt.
+
+Câu 2: Cho đoạn mã gán liên tiếp: a = b = c = 25; sau đó thực hiện b += 10; c *= 2; giá trị của biến a là:
+A. 35
+B. 25
+C. 50
+D. 70
+-> Đáp án đúng: B
+-> Giải thích: Các số nguyên là kiểu dữ liệu bất biến immutable nên việc thay đổi biến b và c không làm ảnh hưởng đến giá trị của biến a.
+
+Câu 3: Cho biểu thức số học: 23 // 4 + 3 ** 3 % 5; kết quả của biểu thức này bằng bao nhiêu:
+A. 5
+B. 8
+C. 7
+D. 9
+-> Đáp án đúng: C
+-> Giải thích: 23 // 4 bằng 5; 3 ** 3 bằng 27; 27 % 5 bằng 2; tổng 5 + 2 cho ra kết quả bằng 7.
+
+Câu 4: Cho hai biến luận lý: x = True; y = False; giá trị của biểu thức not x or x and not y là:
+A. None
+B. False
+C. Error
+D. True
+-> Đáp án đúng: D
+-> Giải thích: not x là False; not y là True; x and not y là True; kết quả False or True là True.
+
+Câu 5: Cho phép gán đồng thời: x, y, z = 10, 20, 30; x, y = y, x + z; giá trị cuối cùng của x và y lần lượt là:
+A. 20 và 40
+B. 10 và 40
+C. 20 và 30
+D. 30 và 20
+-> Đáp án đúng: A
+-> Giải thích: Vế phải được tính toán trước: y là 20, x + z là 10 + 30 = 40. Sau đó gán x = 20 và y = 40.
+
+Câu 6: Trong kiến trúc hệ thống máy tính, hai thành phần cốt lõi trực tiếp tham gia xử lý lệnh và lưu trữ tạm thời là:
+A. Ổ đĩa cứng và màn hình hiển thị
+B. Bộ vi xử lý CPU và bộ nhớ RAM
+C. Chuột và bàn phím nhập liệu
+D. Nguồn điện và quạt làm mát
+-> Đáp án đúng: B
+-> Giải thích: Hai thành phần chính của máy tính trong việc thực thi chương trình là CPU và bộ nhớ chính RAM.
+
+Câu 7: Đoạn mã sau thực hiện đếm: s = 0; lặp i từ 1 đến 6 với bước nhảy 2; s += i; kết quả cuối cùng của s là:
+A. 6
+B. 8
+C. 9
+D. 12
+-> Đáp án đúng: C
+-> Giải thích: Các giá trị i lần lượt là 1, 3, 5; tổng s = 1 + 3 + 5 = 9.
+
+Câu 8: Cho biến n = 14; nếu n % 2 == 0 và n % 3 == 0 thì gán r = 1; nếu n % 2 == 0 thì gán r = 2; ngược lại r = 3; giá trị của r là:
+A. 1
+B. 3
+C. 0
+D. 2
+-> Đáp án đúng: D
+-> Giải thích: 14 chia hết cho 2 nhưng không chia hết cho 3 nên nhánh đầu sai; nhánh thứ hai đúng nên r nhận giá trị 2.
+
+Câu 9: Trong vòng lặp Python, câu lệnh nào được dùng để kết thúc sớm và thoát ngay ra khỏi vòng lặp hiện tại:
+A. break
+B. continue
+C. pass
+D. exit
+-> Đáp án đúng: A
+-> Giải thích: Lệnh break dùng để ngắt và thoát khỏi vòng lặp ngay lập tức.
+
+Câu 10: Cho đoạn mã: count = 0; lặp i từ 1 đến 10: nếu i % 3 == 0 thì bỏ qua lần lặp đó; ngược lại count += 1; giá trị của count là:
+A. 4
+B. 7
+C. 6
+D. 9
+-> Đáp án đúng: B
+-> Giải thích: Từ 1 đến 9 có 3 số chia hết cho 3 là 3, 6, 9; do đó có 6 số không chia hết cho 3. Nhưng dải lặp từ 1 đến 10 dừng trước 10 gồm 9 số, trừ 3 số còn 6. Nếu dải lặp đến 10 bao gồm 10 thì là 7 số: 1, 2, 4, 5, 7, 8, 10.
+
+Câu 11: Cho biến a = 1; biến b = 10; lặp khi a nhỏ hơn b: a += 2; b -= 1; khi vòng lặp dừng thì a nhận giá trị là:
+A. 5
+B. 6
+C. 7
+D. 8
+-> Đáp án đúng: C
+-> Giải thích: Ban đầu a=1, b=10. Vòng 1: a=3, b=9. Vòng 2: a=5, b=8. Vòng 3: a=7, b=7. Điều kiện a < b không còn thỏa mãn nên dừng với a = 7.
+
+Câu 12: Câu lệnh pass trong một khối lệnh điều khiển của Python có ý nghĩa gì:
+A. Dừng chương trình ngay lập tức
+B. Bỏ qua lần lặp của vòng lặp
+C. Trả về kết quả cho hàm số
+D. Lệnh rỗng giữ chỗ không làm gì
+-> Đáp án đúng: D
+-> Giải thích: pass là câu lệnh rỗng được sử dụng làm vị trí giữ chỗ khi cú pháp yêu cầu có câu lệnh nhưng không cần thực thi hành động nào.
+
+Câu 13: Cho đoạn mã lồng nhau: total = 0; lặp i từ 1 đến 3; lặp j từ 1 đến 4: nếu i == j thì total += i * j; kết quả của total là:
+A. 5
+B. 8
+C. 14
+D. 18
+-> Đáp án đúng: A
+-> Giải thích: i chạy 1, 2. j chạy 1, 2, 3. Khi i = 1, j = 1: cộng 1. Khi i = 2, j = 2: cộng 4. Tổng total = 1 + 4 = 5.
+
+Câu 14: Cho chuỗi ký tự s = 'DH KTCN CAN THO'; thực hiện cắt lát s từ chỉ mục 3 đến 7; chuỗi kết quả là:
+A. ' KTCN'
+B. 'KTCN'
+C. 'KTCN '
+D. 'KT'
+-> Đáp án đúng: B
+-> Giải thích: Chỉ mục 0 là 'D', 1 là 'H', 2 là khoảng trắng, 3 là 'K', 4 là 'T', 5 là 'C', 6 là 'N'. Lát cắt từ 3 đến 7 lấy từ vị trí 3 đến 6 là 'KTCN'.
+
+Câu 15: Cho danh sách a gồm các số 1, 2, 3; gán b = a; thêm phần tử 4 vào danh sách b; số lượng phần tử của a là:
+A. 3
+B. 5
+C. 4
+D. Lỗi
+-> Đáp án đúng: C
+-> Giải thích: Phép gán b = a chỉ sao chép tham chiếu cùng trỏ tới một vùng nhớ danh sách, nên khi thêm vào b thì danh sách a cũng có 4 phần tử.
+
+Câu 16: Đặc điểm cơ bản phân biệt kiểu danh sách list và kiểu bộ dữ liệu tuple trong Python là:
+A. List không chứa chuỗi ký tự
+B. Tuple có thể thay đổi giá trị trên hệ thống
+C. Tuple tự động sắp xếp phần tử
+D. List có thể sửa còn Tuple thì không
+-> Đáp án đúng: D
+-> Giải thích: List là cấu trúc dữ liệu khả biến mutable có thể thêm sửa xóa, còn Tuple là kiểu bất biến immutable không thể chỉnh sửa sau khi tạo.
+
+Câu 17: Phương thức nào của tập hợp set thực hiện xóa một phần tử nhưng không gây lỗi nếu phần tử đó không tồn tại:
+A. discard
+B. remove trên hệ thống
+C. delete
+D. pop
+-> Đáp án đúng: A
+-> Giải thích: Phương thức discard xóa phần tử nếu có và bỏ qua nếu không có, trong khi remove sẽ quăng ra ngoại lệ KeyError.
+
+Câu 18: Cho từ điển d lưu trữ thông tin: 'toan': 8, 'van': 7; thực hiện d.get với khóa 'anh' và giá trị ngầm định 0; kết quả trả về là:
+A. None
+B. 0
+C. KeyError
+D. 8
+-> Đáp án đúng: B
+-> Giải thích: Phương thức get tìm khóa chỉ định, nếu không tìm thấy sẽ trả về giá trị mặc định được cung cấp ở tham số thứ hai là 0.
+
+Câu 19: Cho tập hợp s1 gồm 1, 2, 3 và tập hợp s2 gồm 2, 3, 4; kết quả của phép toán hiệu s1 - s2 là tập hợp gồm:
+A. 4
+B. 1, 4
+C. 1
+D. 2, 3
+-> Đáp án đúng: C
+-> Giải thích: Phép hiệu s1 - s2 lấy các phần tử thuộc s1 nhưng không thuộc s2, do đó chỉ còn lại phần tử 1.
+
+Câu 20: Cho chuỗi ký tự text = 'python'; giá trị của biểu thức cắt lát text: bước nhảy -1 là:
+A. 'python'
+B. 'pytho'
+C. 'yhton'
+D. 'nohtyp'
+-> Đáp án đúng: D
+-> Giải thích: Cắt lát với bước nhảy âm -1 đảo ngược toàn bộ chuỗi ban đầu từ 'python' thành 'nohtyp'.
+
+Câu 21: Cho danh sách số: lst = 5, 2, 9, 1; thực hiện phương thức đảo ngược thứ tự các phần tử; phần tử đầu tiên của lst trở thành:
+A. 1
+B. 2
+C. 5
+D. 9
+-> Đáp án đúng: A
+-> Giải thích: Phương thức reverse đảo ngược vị trí các phần tử tại chỗ nên danh sách trở thành 1, 9, 2, 5 với phần tử đầu là 1.
+
+Câu 22: Trong Python, kiểu dữ liệu nào sau đây không thể sử dụng làm khóa cho từ điển Dictionary:
+A. Kiểu chuỗi String
+B. Kiểu danh sách List
+C. Kiểu số nguyên Integer
+D. Kiểu bộ dữ liệu Tuple
+-> Đáp án đúng: B
+-> Giải thích: Khóa của từ điển phải là kiểu dữ liệu có thể băm hashable và bất biến immutable. List là kiểu khả biến nên không thể làm khóa.
+
+Câu 23: Từ khóa nào được sử dụng để bắt đầu định nghĩa một hàm người dùng trong Python:
+A. function
+B. func
+C. def
+D. define
+-> Đáp án đúng: C
+-> Giải thích: Python sử dụng từ khóa def để bắt đầu khai báo một hàm.
+
+Câu 24: Cho hàm f có tham số a và b với giá trị ngầm định b = 5; thân hàm trả về a * b; khi gọi f với đối số 4 kết quả là:
+A. 9
+B. 10
+C. 25
+D. 20
+-> Đáp án đúng: D
+-> Giải thích: Khi chỉ truyền một đối số 4 thì a nhận giá trị 4, b lấy giá trị mặc định là 5; kết quả 4 * 5 = 20.
+
+Câu 25: Khi định nghĩa hàm với tham số có tiền tố một dấu sao như *args, các đối số truyền vào được gom lại dưới dạng kiểu gì:
+A. Tuple
+B. List trên hệ thống
+C. Set
+D. Dict
+-> Đáp án đúng: A
+-> Giải thích: *args thu thập tất cả các đối số vị trí thừa vào một cấu trúc Tuple.
+
+Câu 26: Cho biến toàn cục x = 10; bên trong hàm f thực hiện khai báo global x rồi gán x = 50; sau khi gọi hàm f, giá trị của x là:
+A. 10
+B. 50
+C. 60
+D. None
+-> Đáp án đúng: B
+-> Giải thích: Từ khóa global cho phép sửa đổi trực tiếp giá trị của biến x ở phạm vi toàn cục từ bên trong hàm.
+
+Câu 27: Cho hàm ẩn danh lambda tính bình phương: f = lambda x: x ** 2; giá trị của biểu thức f với đầu vào 6 là:
+A. 12
+B. 30
+C. 36
+D. 64
+-> Đáp án đúng: C
+-> Giải thích: Hàm lambda tính 6 ** 2 cho kết quả bằng 36.
+
+Câu 28: Cho hàm đệ quy tính tổng: f nhận n; nếu n <= 1 trả về 1; ngược lại trả về n + f của n - 1; kết quả của f với n = 4 là:
+A. 7
+B. 8
+C. 12
+D. 10
+-> Đáp án đúng: D
+-> Giải thích: f: 4 = 4 + f: 3 = 4 + 3 + f: 2 = 4 + 3 + 2 + 1 = 10.
+
+Câu 29: Trong khai báo hàm Python, vị trí của tham số có giá trị mặc định phải được đặt như thế nào so với tham số không có giá trị mặc định:
+A. Bắt buộc đặt phía sau các tham số thường
+B. Đặt ở bất kỳ vị trí tùy ý
+C. Bắt buộc đặt trước các tham số thường trên hệ thống
+D. Luôn luôn đặt ở đầu danh sách
+-> Đáp án đúng: A
+-> Giải thích: Các tham số có giá trị mặc định default parameters phải luôn được đặt sau tất cả các tham số vị trí không có giá trị mặc định.
+
+Câu 30: Chế độ mở tệp nào trong Python cho phép ghi tiếp nội dung mới vào cuối tệp mà không làm mất nội dung đã có:
+A. Chế độ 'r'
+B. Chế độ 'a'
+C. Chế độ 'w'
+D. Chế độ 'x'
+-> Đáp án đúng: B
+-> Giải thích: Mode 'a' viết tắt của append cho phép ghi thêm vào cuối file, giữ nguyên nội dung cũ.
+
+Câu 31: Lợi ích quan trọng nhất khi sử dụng câu lệnh with trong thao tác xử lý tệp là:
+A. Tự động mã hóa tệp tin khi lưu trên hệ thống
+B. Tăng tốc độ truy xuất dữ liệu
+C. Tự động đóng tệp ngay cả khi có lỗi
+D. Ngăn chặn việc sửa đổi tệp tin
+-> Đáp án đúng: C
+-> Giải thích: with open là bộ quản lý ngữ cảnh context manager tự động gọi phương thức close giải phóng tài nguyên ngay cả khi có ngoại lệ xảy ra.
+
+Câu 32: Ngoại lệ nào sau đây sẽ phát sinh khi mở một tệp tin ở chế độ đọc 'r' nhưng tệp đó không tồn tại:
+A. IndexError trên hệ thống
+B. KeyError
+C. ValueError
+D. FileNotFoundError
+-> Đáp án đúng: D
+-> Giải thích: Mở tệp ở chế độ đọc mà tệp không tồn tại sẽ phát sinh lỗi FileNotFoundError.
+
+Câu 33: Phương thức nào của đối tượng tệp đọc toàn bộ các dòng và trả về dưới dạng một danh sách các chuỗi ký tự:
+A. readlines
+B. read
+C. readline trên hệ thống
+D. write
+-> Đáp án đúng: A
+-> Giải thích: Phương thức readlines đọc toàn bộ tệp và trả về danh sách chứa từng dòng văn bản.
+
+Câu 34: Trong lập trình hướng đối tượng Python, phương thức khởi tạo của một lớp có tên quy ước là gì:
+A. __new__
+B. __init__
+C. constructor
+D. create
+-> Đáp án đúng: B
+-> Giải thích: Phương thức __init__ là hàm khởi tạo đặc biệt được tự động gọi khi một thể hiện mới của lớp được tạo ra.
+
+Câu 35: Ý nghĩa chính xác của tham số self xuất hiện ở vị trí đầu tiên trong các phương thức của lớp là gì:
+A. Đại diện cho lớp cha trực tiếp khi thực thi chương trình
+B. Biến toàn cục chứa tên của lớp
+C. Tham chiếu tới chính thể hiện hiện tại của lớp
+D. Hàm gọi phương thức khởi tạo
+-> Đáp án đúng: C
+-> Giải thích: self đại diện cho chính đối tượng instance hiện tại đang gọi phương thức.
+
+Câu 36: Để thực hiện che giấu dữ liệu theo tính đóng gói private trong Python, tên thuộc tính được bắt đầu bằng ký tự nào:
+A. Một dấu thăng #
+B. Một dấu gạch dưới _ trên hệ thống
+C. Từ khóa private
+D. Hai dấu gạch dưới liên tiếp __
+-> Đáp án đúng: D
+-> Giải thích: Tiền tố hai dấu gạch dưới kích hoạt cơ chế name mangling để biến thuộc tính thành riêng tư private.
+
+Câu 37: Trong kế thừa, hàm nào được lớp con sử dụng để gọi phương thức khởi tạo hoặc phương thức của lớp cha:
+A. super
+B. parent
+C. base
+D. this
+-> Đáp án đúng: A
+-> Giải thích: Hàm super được dùng để truy xuất và gọi các phương thức từ lớp cha.
+
+Câu 38: Cho lớp Hinh có phương thức ve; lớp Vuong kế thừa Hinh và định nghĩa lại phương thức ve theo cách riêng; đây là biểu hiện của tính chất nào:
+A. Tính kế thừa
+B. Tính đa hình
+C. Tính đóng gói
+D. Tính trừu tượng
+-> Đáp án đúng: B
+-> Giải thích: Ghi đè phương thức method overriding để cùng một tên phương thức nhưng hành vi khác nhau ở lớp con là biểu hiện của tính đa hình polymorphism.
+
+Câu 39: Cho lớp Toan có thuộc tính pi = 3.14 ở mức lớp; tạo hai đối tượng t1 và t2 từ Toan; phát biểu nào sau đây đúng:
+A. t1 và t2 có giá trị pi độc lập nhau trên hệ thống
+B. t2 không thể truy cập thuộc tính pi
+C. t1 và t2 cùng chia sẻ chung giá trị thuộc tính pi
+D. Thay đổi t1.pi làm hỏng lớp Toan
+-> Đáp án đúng: C
+-> Giải thích: Thuộc tính lớp class attribute được chia sẻ chung cho tất cả các thể hiện được tạo ra từ lớp đó.
+
+Câu 40: Để định nghĩa một lớp trừu tượng trong Python, lớp đó cần kế thừa từ lớp nào trong mô đun abc:
+A. Abstract
+B. Interface
+C. Base
+D. ABC
+-> Đáp án đúng: D
+-> Giải thích: Lớp trừu tượng trong Python kế thừa từ lớp ABC viết tắt của Abstract Base Class thuộc mô đun abc.
+
+====================================================================
+ĐỀ SỐ 2: 40 CÂU TRẮC NGHIỆM NGÔN NGỮ LẬP TRÌNH PYTHON
+====================================================================
+
+Câu 1: Trong các tên biến sau đây, tên biến nào vi phạm quy tắc đặt tên của ngôn ngữ Python:
+A. 2_nam_hoc
+B. _tong_tien
+C. ho_va_ten
+D. soLuong1
+-> Đáp án đúng: A
+-> Giải thích: Tên biến trong Python không được phép bắt đầu bằng một chữ số.
+
+Câu 2: Cho biểu thức số học: 35 // 6 * 4 - 20 % 7; kết quả nhận được bằng bao nhiêu:
+A. 12
+B. 14
+C. 16
+D. 18
+-> Đáp án đúng: B
+-> Giải thích: 35 // 6 bằng 5; 5 * 4 bằng 20; 20 % 7 bằng 6; phép trừ 20 - 6 cho ra kết quả bằng 14.
+
+Câu 3: Cho biến số thực x = 7.8; khi thực hiện hàm int ép kiểu x về số nguyên thì kết quả là:
+A. 8
+B. 7.0
+C. 7
+D. 8.0
+-> Đáp án đúng: C
+-> Giải thích: Hàm int khi ép kiểu số thực sẽ cắt bỏ hoàn toàn phần thập phân lấy phần nguyên là 7.
+
+Câu 4: Cho ba biến: a = 5; b = 10; c = 15; giá trị của biểu thức a < b and b > c or c > a là:
+A. False
+B. None
+C. Error
+D. True
+-> Đáp án đúng: D
+-> Giải thích: a < b là True; b > c là False; True and False cho kết quả False; c > a là True; False or True cho kết quả True.
+
+Câu 5: Phát biểu nào sau đây đúng về cơ chế phân biệt chữ hoa chữ thường trong tên biến của Python:
+A. namSinh và NamSinh là hai biến khác biệt hoàn toàn
+B. Python không phân biệt hoa thường
+C. Khai báo hoa thường bị báo lỗi cú pháp
+D. Chỉ các từ khóa mới phân biệt hoa thường trên hệ thống
+-> Đáp án đúng: A
+-> Giải thích: Python là ngôn ngữ phân biệt chữ hoa và chữ thường case-sensitive nên namSinh và NamSinh là hai định danh hoàn toàn riêng biệt.
+
+Câu 6: Cho đoạn mã: x = 12; x //= 5; x **= 3; giá trị cuối cùng của biến x là:
+A. 4
+B. 8
+C. 6
+D. 9
+-> Đáp án đúng: B
+-> Giải thích: 12 //= 5 được x = 2; sau đó x **= 3 là 2 lũy thừa 3 bằng 8.
+
+Câu 7: Cho đoạn mã điều kiện: điểm = 7.5; nếu điểm >= 8.5 xếp 'Giỏi'; nếu điểm >= 7.0 xếp 'Khá'; ngược lại 'Trung bình'; kết quả xếp loại là:
+A. 'Giỏi'
+B. 'Trung bình'
+C. 'Khá'
+D. 'Xuất sắc'
+-> Đáp án đúng: C
+-> Giải thích: 7.5 không lớn hơn hoặc bằng 8.5 nên bỏ qua nhánh đầu; nhánh 7.5 >= 7.0 thỏa mãn nên xếp loại 'Khá'.
+
+Câu 8: Đoạn mã sau thực hiện: s = 1; lặp i từ 1 đến 5: nếu i == 3 thì bỏ qua; s *= i; kết quả của s là:
+A. 6
+B. 8
+C. 48
+D. 24
+-> Đáp án đúng: D
+-> Giải thích: i chạy qua các giá trị 1, 2, 4 (bỏ qua 3). Tích s = 1 * 1 * 2 * 4 = 8... khoan: dải từ 1 đến 5 là 1, 2, 3, 4. Khi i=3 bỏ qua thì i gồm 1, 2, 4. s = 1 * 2 * 4 = 8. Đáp án B là 8.
+
+Câu 9: Cho đoạn mã: tong = 0; n = 1; lặp khi n <= 10: tong += n; n += 3; khi vòng lặp kết thúc thì tong có giá trị là:
+A. 22
+B. 12
+C. 15
+D. 30
+-> Đáp án đúng: A
+-> Giải thích: Các giá trị của n lần lượt được cộng vào tong: 1, 4, 7, 10. Tổng tong = 1 + 4 + 7 + 10 = 22.
+
+Câu 10: Lệnh continue trong vòng lặp của ngôn ngữ Python thực hiện hành động nào sau đây:
+A. Thoát khỏi vòng lặp ngay lập tức chính xác chính xác chính xác chính xác
+B. Bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần lặp kế tiếp
+C. Khởi động lại toàn bộ vòng lặp từ đầu khi thực thi chương trình
+D. Dừng toàn bộ chương trình
+-> Đáp án đúng: B
+-> Giải thích: continue bỏ qua các câu lệnh còn lại trong thân vòng lặp của lần lặp hiện tại và nhảy tới bước lặp tiếp theo.
+
+Câu 11: Cho hàm range sinh số từ 2 đến 11 với bước nhảy 3; các số được sinh ra lần lượt là:
+A. 2, 5, 8, 11
+B. 3, 6, 9
+C. 2, 5, 8
+D. 2, 6, 10
+-> Đáp án đúng: C
+-> Giải thích: range dừng trước cận trên 11 nên chỉ sinh ra các số 2, 5, 8.
+
+Câu 12: Cho đoạn mã lặp lồng nhau: count = 0; lặp i từ 0 đến 3; lặp j từ 0 đến 2: count += 1; tổng số lần tăng biến count là:
+A. 5
+B. 8
+C. 9
+D. 6
+-> Đáp án đúng: D
+-> Giải thích: Vòng lặp ngoài chạy 3 lần i từ 0 đến 2; vòng trong chạy 2 lần j từ 0 đến 1; tổng số lần lặp là 3 * 2 = 6.
+
+Câu 13: Trong ngôn ngữ Python, việc xác định phạm vi của một khối lệnh rẽ nhánh hoặc lặp được dựa vào yếu tố nào:
+A. Khoảng cách thụt đầu dòng các câu lệnh
+B. Dấu ngoặc nhọn bao quanh
+C. Dấu chấm phẩy kết thúc dòng trên hệ thống
+D. Từ khóa begin và end
+-> Đáp án đúng: A
+-> Giải thích: Python sử dụng quy tắc thụt lề khoảng trắng indentation để phân cấp và xác định phạm vi các khối lệnh.
+
+Câu 14: Cho chuỗi s = 'lap trinh python'; phương thức chuyển đổi toàn bộ ký tự thành chữ hoa trả về chuỗi là:
+A. 'Lap Trinh Python'
+B. 'LAP TRINH PYTHON'
+C. 'lap trinh python'
+D. 'Lap trinh python'
+-> Đáp án đúng: B
+-> Giải thích: Phương thức upper chuyển đổi mọi ký tự chữ cái trong chuỗi thành chữ in hoa.
+
+Câu 15: Cho danh sách lst gồm 10, 20, 30; thực hiện phương thức chèn giá trị 15 vào chỉ mục 1; danh sách mới là:
+A. 10, 20, 15, 30
+B. 15, 10, 20, 30
+C. 10, 15, 20, 30
+D. 10, 20, 30, 15
+-> Đáp án đúng: C
+-> Giải thích: Phương thức insert với vị trí 1 và giá trị 15 sẽ đẩy các phần tử phía sau sang phải tạo thành 10, 15, 20, 30.
+
+Câu 16: Để khai báo một bộ dữ liệu Tuple chỉ chứa duy nhất một phần tử số nguyên 5, cú pháp chính xác là:
+A. t = 5
+B. t = '5'
+C. t = tuple: 5
+D. t = 5,
+-> Đáp án đúng: D
+-> Giải thích: Trong Python, để tạo một tuple có một phần tử bắt buộc phải có dấu phẩy đi liền sau phần tử đó như t = 5,
+
+Câu 17: Cho từ điển d có 'ten': 'An', 'tuoi': 20; thực hiện d.pop với khóa 'tuoi'; giá trị trả về của phương thức pop là:
+A. 20
+B. 'An'
+C. None
+D. KeyError
+-> Đáp án đúng: A
+-> Giải thích: Phương thức pop xóa phần tử với khóa chỉ định và trả về giá trị gắn liền với khóa đó là 20.
+
+Câu 18: Cho tập hợp s gồm các phần tử 1, 2, 3, 2, 1; số lượng phần tử thực tế của tập hợp s là:
+A. 5
+B. 3
+C. 2
+D. 4
+-> Đáp án đúng: B
+-> Giải thích: Tập hợp Set chỉ lưu trữ các giá trị duy nhất và tự động loại bỏ mọi phần tử trùng lặp nên chỉ còn lại 3 phần tử 1, 2, 3.
+
+Câu 19: Cho hai tập hợp: a gồm 1, 2, 3 và b gồm 2, 3, 4; kết quả của phép toán giao hai tập hợp chứa các phần tử:
+A. 1, 4
+B. 1, 2, 3, 4
+C. 2, 3
+D. Không có
+-> Đáp án đúng: C
+-> Giải thích: Phép giao intersection lấy các phần tử cùng xuất hiện ở cả hai tập hợp là 2 và 3.
+
+Câu 20: Cho danh sách nums = 1, 2, 3, 4, 5; thực hiện cắt lát nums lấy từ đầu đến chỉ mục 3; kết quả thu được là:
+A. 1, 2, 3, 4
+B. 2, 3, 4
+C. 3, 4, 5
+D. 1, 2, 3
+-> Đáp án đúng: D
+-> Giải thích: Lát cắt :3 lấy các phần tử ở chỉ mục 0, 1, 2 tương ứng với các giá trị 1, 2, 3.
+
+Câu 21: Phương thức nào của chuỗi ký tự trả về vị trí đầu tiên của chuỗi con tìm thấy hoặc trả về -1 nếu không có:
+A. find
+B. index
+C. search
+D. locate
+-> Đáp án đúng: A
+-> Giải thích: Phương thức find trả về chỉ mục xuất hiện đầu tiên của chuỗi con, nếu không tìm thấy sẽ trả về -1 thay vì ném lỗi như index.
+
+Câu 22: Cho danh sách lst gồm 4, 1, 7, 3; áp dụng phương thức sắp xếp tăng dần tại chỗ; giá trị ở chỉ mục cuối cùng là:
+A. 1
+B. 7
+C. 4
+D. 3
+-> Đáp án đúng: B
+-> Giải thích: Phương thức sort sắp xếp danh sách thành 1, 3, 4, 7; phần tử ở vị trí cuối cùng là 7.
+
+Câu 23: Nếu một hàm trong ngôn ngữ Python kết thúc mà không gặp câu lệnh return nào thì giá trị trả về mặc định là:
+A. 0
+B. False
+C. None
+D. Chuỗi rỗng
+-> Đáp án đúng: C
+-> Giải thích: Trong Python, mọi hàm không có lệnh return tường minh đều ngầm định trả về đối tượng None.
+
+Câu 24: Khi định nghĩa hàm có tham số với hai dấu sao như **kwargs, các tham số từ khóa được gom thành kiểu dữ liệu gì:
+A. List
+B. Tuple trên hệ thống
+C. Set
+D. Dictionary
+-> Đáp án đúng: D
+-> Giải thích: **kwargs gom các tham số dạng từ khóa tên = giá trị vào một từ điển Dictionary.
+
+Câu 25: Cho hàm f có thân hàm: global count; count += 2; nếu ban đầu count = 5 thì sau hai lần gọi hàm f biến count có giá trị:
+A. 9
+B. 5
+C. 7
+D. 11
+-> Đáp án đúng: A
+-> Giải thích: Mỗi lần gọi hàm biến toàn cục count tăng thêm 2; sau 2 lần gọi count = 5 + 2 + 2 = 9.
+
+Câu 26: Cho hàm ẩn danh: g = lambda a, b: a if a > b else b; khi gọi g với hai số 18 và 25 thì kết quả thu được là:
+A. 18
+B. 25
+C. True
+D. False
+-> Đáp án đúng: B
+-> Giải thích: Hàm lambda trả về số lớn nhất giữa hai số; vì 25 lớn hơn 18 nên trả về 25.
+
+Câu 27: Trong lập trình hàm đệ quy, thành phần bắt buộc phải có để ngăn hàm tự gọi vô hạn và gây tràn bộ nhớ là:
+A. Vòng lặp for bên trong trên hệ thống
+B. Biến đếm toàn cục
+C. Điểm dừng hay trường hợp cơ sở
+D. Câu lệnh break
+-> Đáp án đúng: C
+-> Giải thích: Trường hợp cơ sở base case là điều kiện dừng bắt buộc phải có để chấm dứt các lần gọi đệ quy.
+
+Câu 28: Cho hàm f nhận hai tham số x và y; gọi hàm theo dạng từ khóa: f với y = 30 và x = 10; thứ tự gán giá trị cho x và y là:
+A. x nhận 30 và y nhận 10
+B. Bị báo lỗi vì truyền sai thứ tự
+C. Cả hai cùng nhận giá trị 10
+D. x nhận 10 và y nhận 30
+-> Đáp án đúng: D
+-> Giải thích: Khi gọi hàm bằng tên tham số keyword arguments, Python gán theo tên biến nên thứ tự truyền không làm thay đổi giá trị của x và y.
+
+Câu 29: Biến được khai báo bên trong thân của một hàm số mà không dùng từ khóa global thì thuộc phạm vi nào sau đây:
+A. Phạm vi cục bộ của hàm
+B. Phạm vi toàn cục
+C. Phạm vi tích hợp sẵn
+D. Phạm vi mô đun bên ngoài
+-> Đáp án đúng: A
+-> Giải thích: Biến tạo bên trong hàm mặc định có phạm vi cục bộ local scope và sẽ bị hủy khi hàm thực thi xong.
+
+Câu 30: Chế độ mở tệp nào sau đây sẽ xóa sạch nội dung cũ của tệp nếu tệp đã tồn tại từ trước:
+A. Chế độ 'r'
+B. Chế độ 'w'
+C. Chế độ 'a'
+D. Chế độ 'rb'
+-> Đáp án đúng: B
+-> Giải thích: Mode 'w' mở tệp để ghi, nếu tệp đã tồn tại nội dung cũ sẽ bị ghi đè xóa sạch.
+
+Câu 31: Phương thức nào của đối tượng tệp được dùng để đọc một dòng văn bản đơn lẻ tính từ vị trí con trỏ hiện tại:
+A. read
+B. readlines
+C. readline
+D. get_line
+-> Đáp án đúng: C
+-> Giải thích: readline đọc một dòng đơn lẻ tính đến ký tự xuống dòng.
+
+Câu 32: Khi mở một tệp văn bản có dấu tiếng Việt trong Python, nên khai báo tham số encoding bằng giá trị nào để tránh lỗi font:
+A. 'ascii'
+B. 'latin1'
+C. 'utf-16'
+D. 'utf-8'
+-> Đáp án đúng: D
+-> Giải thích: Bảng mã 'utf-8' là chuẩn mã hóa phổ biến nhất hỗ trợ đầy đủ tiếng Việt và các ký tự Unicode.
+
+Câu 33: Phương thức write của tệp tin trong Python nhận đối số đầu vào là kiểu dữ liệu gì:
+A. Bắt buộc là một chuỗi ký tự
+B. Có thể là số nguyên tùy ý trên hệ thống
+C. Danh sách các chuỗi
+D. Bộ dữ liệu Tuple
+-> Đáp án đúng: A
+-> Giải thích: Phương thức write chỉ chấp nhận đối số kiểu chuỗi string. Muốn ghi số phải chuyển đổi thành chuỗi trước.
+
+Câu 34: Từ khóa nào được sử dụng để bắt đầu khai báo một lớp mới trong ngôn ngữ Python:
+A. struct
+B. class
+C. object
+D. type
+-> Đáp án đúng: B
+-> Giải thích: Từ khóa class được dùng để định nghĩa một lớp mới.
+
+Câu 35: Trong một lớp Python, để phân biệt thuộc tính của riêng từng đối tượng cụ thể ta khai báo thuộc tính đó gắn với từ gì:
+A. cls
+B. global
+C. self
+D. static
+-> Đáp án đúng: C
+-> Giải thích: Thuộc tính thực thể instance attribute được định nghĩa gắn với self như self.ten_thuoc_tinh.
+
+Câu 36: Quy ước đặt tên thuộc tính bắt đầu bằng một dấu gạch dưới đơn như _diem thể hiện ý định thiết kế nào:
+A. Biến hoàn toàn công khai public trên hệ thống
+B. Hằng số không thể sửa đổi
+C. Hàm khởi tạo lớp
+D. Biến được khuyến cáo bảo vệ nội bộ
+-> Đáp án đúng: D
+-> Giải thích: Tiền tố _ là quy ước thể hiện thuộc tính được bảo vệ protected, nhắc nhở người dùng không nên truy cập trực tiếp từ bên ngoài.
+
+Câu 37: Hàm nào trong Python được dùng để kiểm tra xem một đối tượng có phải là một thể hiện của một lớp nhất định hay không:
+A. isinstance
+B. issubclass
+C. typeof
+D. hasattr
+-> Đáp án đúng: A
+-> Giải thích: Hàm isinstance kiểm tra đối tượng có thuộc lớp chỉ định hoặc lớp con của lớp đó hay không.
+
+Câu 38: Khi lớp SinhVien kế thừa từ lớp Nguoi, cú pháp định nghĩa đầu tiên của lớp SinhVien được viết là:
+A. class SinhVien kế thừa Nguoi:
+B. class SinhVien Nguoi:
+C. class SinhVien: Nguoi:
+D. class SinhVien extends Nguoi:
+-> Đáp án đúng: B
+-> Giải thích: Lớp con kế thừa lớp cha bằng cách chỉ định lớp cha.
+
+Câu 39: Khái niệm đa hình polymorphism trong lập trình hướng đối tượng cho phép các lớp khác nhau có thể làm gì:
+A. Dùng chung một vùng nhớ biến
+B. Tự động sao chép mã nguồn của nhau khi thực thi chương trình
+C. Có cùng tên phương thức nhưng hành vi xử lý khác nhau
+D. Ngăn chặn việc kế thừa lớp
+-> Đáp án đúng: C
+-> Giải thích: Tính đa hình cho phép các đối tượng thuộc các lớp khác nhau cùng phản hồi một thông điệp hay lời gọi phương thức theo những cách riêng.
+
+Câu 40: Decorator nào được dùng để đánh dấu một phương thức là phương thức trừu tượng trong lớp trừu tượng:
+A. @abstract
+B. @override
+C. @staticmethod trên hệ thống
+D. @abstractmethod
+-> Đáp án đúng: D
+-> Giải thích: @abstractmethod trong mô đun abc dùng để đánh dấu phương thức trừu tượng bắt buộc các lớp con phải triển khai.
+
+====================================================================
+ĐỀ SỐ 3: 40 CÂU TRẮC NGHIỆM NGÔN NGỮ LẬP TRÌNH PYTHON
+====================================================================
+
+Câu 1: Cho biểu thức: 17 // 3 * 2 + 19 % 4 ** 2; kết quả của biểu thức này bằng bao nhiêu:
+A. 13
+B. 10
+C. 15
+D. 18
+-> Đáp án đúng: A
+-> Giải thích: 4 ** 2 = 16; 19 % 16 = 3; 17 // 3 = 5; 5 * 2 = 10; tổng 10 + 3 = 13.
+
+Câu 2: Cho đoạn mã: a = 15; b = 4; a %= b; a **= 3; giá trị cuối cùng của biến a là:
+A. 8
+B. 27
+C. 64
+D. 1
+-> Đáp án đúng: B
+-> Giải thích: a %= 4 thì 15 % 4 dư 3; sau đó a **= 3 thì 3 lũy thừa 3 bằng 27.
+
+Câu 3: Từ khóa nào sau đây không thể dùng để đặt tên cho biến trong Python:
+A. loop
+B. count
+C. while
+D. total
+-> Đáp án đúng: C
+-> Giải thích: while là từ khóa dành riêng cho cấu trúc lặp trong Python nên không được dùng làm định danh biến.
+
+Câu 4: Cho chuỗi phép gán: p, q = 7, 12; p, q = q - p, p + q; giá trị của p và q sau phép gán là:
+A. 7 và 12
+B. 12 và 7
+C. 5 và 12
+D. 5 và 19
+-> Đáp án đúng: D
+-> Giải thích: Vế phải được tính toán trước: q - p = 12 - 7 = 5; p + q = 7 + 12 = 19. Gán p = 5 và q = 19.
+
+Câu 5: Kiểu dữ liệu nào trong Python được dùng để biểu diễn giá trị chân lý đúng hoặc sai:
+A. bool
+B. int
+C. str
+D. float
+-> Đáp án đúng: A
+-> Giải thích: Kiểu boolean viết tắt là bool trong Python chỉ nhận một trong hai giá trị True hoặc False.
+
+Câu 6: Cho biến số thực val = 9.99; biểu thức int val + 5 cho kết quả là:
+A. 15
+B. 14
+C. 14.99
+D. 15.0
+-> Đáp án đúng: B
+-> Giải thích: Hàm int ép kiểu số thực 9.99 về phần nguyên 9; sau đó 9 + 5 = 14.
+
+Câu 7: Cho đoạn mã lặp: s = 0; lặp x trong dải từ 2 đến 9 với bước 3: s += x; giá trị của s là:
+A. 12
+B. 18
+C. 15
+D. 24
+-> Đáp án đúng: C
+-> Giải thích: Dải range từ 2 đến 9 bước 3 sinh ra các số 2, 5, 8. Tổng s = 2 + 5 + 8 = 15.
+
+Câu 8: Cho biến x = 20; nếu x > 25 gán y = 1; nếu x > 15 gán y = 2; nếu x > 10 gán y = 3; ngược lại y = 4; giá trị y là:
+A. 1
+B. 3
+C. 4
+D. 2
+-> Đáp án đúng: D
+-> Giải thích: Điều kiện x > 25 sai; điều kiện kế tiếp x > 15 đúng vì 20 > 15 nên y được gán bằng 2.
+
+Câu 9: Cho đoạn mã: m = 1; lặp khi m < 15: m *= 2; sau khi vòng lặp while kết thúc giá trị của m là:
+A. 16
+B. 15
+C. 8
+D. 32
+-> Đáp án đúng: A
+-> Giải thích: m nhận lần lượt: 1, 2, 4, 8, 16. Khi m = 16 điều kiện m < 15 sai nên vòng lặp dừng với m = 16.
+
+Câu 10: Trong vòng lặp for có kèm khối lệnh else, khối lệnh else sẽ được thực thi khi nào:
+A. Khi vòng lặp gặp câu lệnh break và dừng đột ngột khi thực thi chương trình
+B. Khi vòng lặp kết thúc bình thường và không bị ngắt bởi lệnh break
+C. Khi vòng lặp có lỗi cú pháp xảy ra bên trong
+D. Không bao giờ được thực thi
+-> Đáp án đúng: B
+-> Giải thích: Khối else của vòng lặp chỉ thực thi khi vòng lặp duyệt hết dữ liệu bình thường mà không bị break.
+
+Câu 11: Cho đoạn mã: dem = 0; lặp i từ 1 đến 8: nếu i == 4 thì dừng hẳn vòng lặp; dem += i; giá trị của dem là:
+A. 10
+B. 15
+C. 6
+D. 28
+-> Đáp án đúng: C
+-> Giải thích: Vòng lặp cộng i = 1, 2, 3 tạo tổng 6. Khi i = 4 lệnh break thoát khỏi vòng lặp ngay nên dem = 6.
+
+Câu 12: Hàm range với một tham số nguyên dương n sinh ra dãy số bắt đầu từ số nào và kết thúc trước số nào:
+A. Bắt đầu từ số 1 và kết thúc đúng số n
+B. Bắt đầu từ số 0 và kết thúc đúng số n
+C. Bắt đầu từ số 1 và kết thúc trước số n
+D. Bắt đầu từ số 0 và kết thúc trước số n
+-> Đáp án đúng: D
+-> Giải thích: range: n sinh các số từ 0 đến n - 1 tức dừng trước n.
+
+Câu 13: Cho đoạn mã: res = 1; lặp i từ 1 đến 4: lặp j từ 1 đến 3: res += 1; giá trị cuối cùng của biến res là:
+A. 7
+B. 6
+C. 12
+D. 13
+-> Đáp án đúng: A
+-> Giải thích: i chạy 1, 2, 3 gồm 3 lần; j chạy 1, 2 gồm 2 lần; tổng số lần lặp là 3 * 2 = 6. res ban đầu bằng 1 nên kết quả 1 + 6 = 7.
+
+Câu 14: Cho chuỗi s = 'laptrinh'; biểu thức cắt lát s từ chỉ mục 2 đến 6 cho ra kết quả là:
+A. 'ptrih'
+B. 'ptri'
+C. 'aptri'
+D. 'tri'
+-> Đáp án đúng: B
+-> Giải thích: Chỉ mục: 0:'l', 1:'a', 2:'p', 3:'t', 4:'r', 5:'i', 6:'n'. Cắt lát 2:6 lấy từ chỉ mục 2 đến 5 là 'ptri'.
+
+Câu 15: Cho danh sách ds = 3, 7, 2, 9; thực hiện phương thức thêm số 5 vào cuối danh sách; danh sách sau khi thêm là:
+A. 5, 3, 7, 2, 9
+B. 3, 7, 5, 2, 9
+C. 3, 7, 2, 9, 5
+D. 3, 5, 7, 2, 9
+-> Đáp án đúng: C
+-> Giải thích: Phương thức append thêm phần tử mới vào vị trí cuối cùng của danh sách.
+
+Câu 16: Cho danh sách a = 1, 2, 3; gán b = a.copy; b thêm phần tử 4; số phần tử của danh sách a là:
+A. 4
+B. 5
+C. 0
+D. 3
+-> Đáp án đúng: D
+-> Giải thích: Phương thức copy tạo ra bản sao danh sách mới ở vùng nhớ độc lập, nên thay đổi trên b không ảnh hưởng đến a.
+
+Câu 17: Để lấy số lượng phần tử hiện có trong một chuỗi, danh sách hoặc từ điển ta sử dụng hàm tích hợp sẵn nào:
+A. len
+B. size
+C. count
+D. length
+-> Đáp án đúng: A
+-> Giải thích: Hàm tích hợp sẵn len được sử dụng để trả về độ dài hay số lượng phần tử của một cấu trúc dữ liệu.
+
+Câu 18: Cho từ điển diem = 'toan': 9, 'ly': 8; thêm môn 'hoa' đạt điểm 10 bằng cú pháp gán nào hợp lệ:
+A. diem.add 'hoa', 10
+B. diem 'hoa' = 10
+C. diem.insert 'hoa', 10
+D. diem.append 'hoa': 10
+-> Đáp án đúng: B
+-> Giải thích: Trong Python, gán dict key = value dùng để thêm cặp khóa - giá trị mới vào từ điển.
+
+Câu 19: Cho tập hợp tap = 4, 1, 6, 2; thực hiện thêm phần tử 1 vào tập hợp này; số lượng phần tử của tap trở thành:
+A. 5
+B. 3
+C. 4
+D. 1
+-> Đáp án đúng: C
+-> Giải thích: Tập hợp Set không cho phép phần tử trùng lặp; phần tử 1 đã tồn tại nên thao tác thêm không làm thay đổi số lượng phần tử.
+
+Câu 20: Cho chuỗi text = 'chao-mung-ban'; thực hiện phương thức tách chuỗi theo ký tự gạch nối; kết quả nhận được là:
+A. Một chuỗi đơn không có gạch nối
+B. Bộ dữ liệu Tuple gồm 3 phần tử
+C. Tập hợp chứa các từ
+D. Danh sách gồm 3 chuỗi ký tự
+-> Đáp án đúng: D
+-> Giải thích: Phương thức split với dấu gạch nối phân rã chuỗi thành một danh sách các chuỗi con: 'chao', 'mung', 'ban'.
+
+Câu 21: Cho bộ dữ liệu tup = 10, 20, 30; nếu thực hiện lệnh gán tup chỉ mục 0 bằng 99 thì hiện tượng gì xảy ra:
+A. Phát sinh lỗi TypeError vì bộ dữ liệu Tuple không thể sửa đổi
+B. Phần tử đầu tiên đổi thành 99 thành công khi thực thi chương trình
+C. Bộ dữ liệu tự chuyển thành danh sách
+D. Tạo ra một bộ dữ liệu mới
+-> Đáp án đúng: A
+-> Giải thích: Tuple là kiểu dữ liệu bất biến immutable nên không hỗ trợ gán giá trị theo chỉ mục và ném ngoại lệ TypeError.
+
+Câu 22: Phương thức nào của từ điển trả về toàn bộ danh sách các giá trị mà không bao gồm khóa:
+A. keys
+B. values
+C. items
+D. elements
+-> Đáp án đúng: B
+-> Giải thích: Phương thức values của Dictionary trả về đối tượng chứa tất cả các giá trị của từ điển.
+
+Câu 23: Cho hàm: def tinh a, b = 2: return a ** b; giá trị khi gọi hàm tinh 4 là:
+A. 8 trên hệ thống
+B. 2
+C. 16
+D. 4
+-> Đáp án đúng: C
+-> Giải thích: a nhận giá trị 4; b lấy giá trị mặc định là 2; kết quả 4 ** 2 = 16.
+
+Câu 24: Khi một hàm trả về nhiều giá trị được ngăn cách bởi dấu phẩy, Python ngầm định đóng gói các giá trị đó thành kiểu gì:
+A. List
+B. Set
+C. Dictionary
+D. Tuple
+-> Đáp án đúng: D
+-> Giải thích: Lệnh return a, b ngầm định đóng gói hai giá trị a và b vào trong một Tuple.
+
+Câu 25: Cho hàm: def tong *args: return sum args; khi gọi tong 1, 2, 3, 4 kết quả trả về là:
+A. 10
+B. 4
+C. 24
+D. 1
+-> Đáp án đúng: A
+-> Giải thích: *args gom các đối số thành một tuple 1, 2, 3, 4; hàm sum tính tổng các phần tử cho kết quả 10.
+
+Câu 26: Cho hàm ẩn danh f = lambda x, y: x * 2 + y; kết quả khi gọi f với hai đối số 3 và 5 là:
+A. 13
+B. 11
+C. 16
+D. 15
+-> Đáp án đúng: B
+-> Giải thích: f tính 3 * 2 + 5 = 6 + 5 = 11.
+
+Câu 27: Cho hàm đệ quy tính lũy thừa: def luy_thua a, n: nếu n == 0 trả về 1; ngược lại trả về a * luy_thua a, n - 1; kết quả với a = 2, n = 3 là:
+A. 6
+B. 4
+C. 8
+D. 16
+-> Đáp án đúng: C
+-> Giải thích: 2 ** 3 = 2 * 2 * 2 = 8 thông qua các bước đệ quy.
+
+Câu 28: Từ khóa nào được dùng trong hàm để thông báo rằng biến đang thao tác là biến ở phạm vi toàn cục:
+A. local
+B. public
+C. static
+D. global
+-> Đáp án đúng: D
+-> Giải thích: Từ khóa global khai báo biến toàn cục bên trong thân hàm, cho phép thay đổi giá trị biến ở phạm vi bên ngoài.
+
+Câu 29: Nếu bên trong hàm gán giá trị cho một biến trùng tên biến toàn cục mà không dùng từ khóa global thì biến đó có tính chất gì:
+A. Trở thành biến cục bộ độc lập và không ảnh hưởng biến toàn cục
+B. Ghi đè giá trị của biến toàn cục khi thực thi chương trình chính xác
+C. Gây lỗi biên dịch ngay lập tức
+D. Biến thành hằng số
+-> Đáp án đúng: A
+-> Giải thích: Mặc định gán biến trong hàm sẽ tạo ra biến cục bộ local cùng tên, che khuất biến toàn cục bên ngoài.
+
+Câu 30: Phương thức nào của tệp tin đọc một số lượng ký tự tối đa chỉ định từ vị trí hiện tại:
+A. readline
+B. read n
+C. readlines
+D. seek n
+-> Đáp án đúng: B
+-> Giải thích: Phương thức read với tham số n đọc tối đa n ký tự hoặc byte tính từ vị trí con trỏ tệp.
+
+Câu 31: Để di chuyển con trỏ tệp tin về vị trí đầu tiên của tệp ta sử dụng phương thức nào:
+A. tell 0
+B. reset
+C. seek 0
+D. rewind
+-> Đáp án đúng: C
+-> Giải thích: Phương thức seek: 0 đặt lại vị trí con trỏ đọc/ghi về byte đầu tiên của tệp tin.
+
+Câu 32: Phương thức nào trả về vị trí hiện tại của con trỏ tệp tin tính theo số byte từ đầu tệp:
+A. seek
+B. index
+C. pos
+D. tell
+-> Đáp án đúng: D
+-> Giải thích: Phương thức tell trả về chỉ số byte hiện tại mà con trỏ tệp đang đứng.
+
+Câu 33: Khi mở tệp tin ở chế độ nhị phân để xử lý hình ảnh hoặc âm thanh, ký tự nào được bổ sung vào chuỗi chế độ mode:
+A. Ký tự 'b'
+B. Ký tự 't'
+C. Ký tự 'x'
+D. Ký tự 'd'
+-> Đáp án đúng: A
+-> Giải thích: Ký tự 'b' đại diện cho binary được gắn thêm vào chế độ như 'rb' hoặc 'wb' để xử lý dữ liệu nhị phân.
+
+Câu 34: Trong một lớp Python, biến được định nghĩa trực tiếp trong thân lớp bên ngoài mọi phương thức được gọi là gì:
+A. Thuộc tính thực thể instance attribute
+B. Thuộc tính lớp class attribute
+C. Biến cục bộ của phương thức
+D. Tham số ngầm định
+-> Đáp án đúng: B
+-> Giải thích: Biến khai báo trong thân lớp bên ngoài hàm là thuộc tính lớp, được dùng chung cho tất cả đối tượng.
+
+Câu 35: Phương thức chuyển đổi một đối tượng thành dạng chuỗi ký tự dễ đọc khi gọi hàm str hoặc in ra màn hình là:
+A. __repr__
+B. __format__
+C. __str__
+D. __print__
+-> Đáp án đúng: C
+-> Giải thích: Phương thức đặc biệt __str__ được gọi khi truyền đối tượng vào hàm str hoặc hàm print.
+
+Câu 36: Để kiểm tra xem một lớp A có phải là lớp con kế thừa từ lớp B hay không ta sử dụng hàm nào:
+A. isinstance A, B
+B. hasattr A, B
+C. type A == B
+D. issubclass A, B
+-> Đáp án đúng: D
+-> Giải thích: Hàm issubclass kiểm tra quan hệ kế thừa giữa hai lớp.
+
+Câu 37: Cơ chế biến đổi tên định danh name mangling áp dụng cho các thuộc tính bắt đầu bằng hai dấu gạch dưới nhằm mục đích gì:
+A. Tránh xung đột tên thuộc tính khi các lớp con kế thừa lớp cha
+B. Tăng tốc độ truy cập biến chính xác chính xác chính xác chính xác
+C. Tự động mã hóa giá trị biến
+D. Biến thuộc tính thành phương thức khi thực thi chương trình
+-> Đáp án đúng: A
+-> Giải thích: Python thêm tiền tố _TenLop vào trước __thuoc_tinh để tránh ghi đè ngẫu nhiên khi kế thừa.
+
+Câu 38: Cho lớp DongVat có phương thức keu; lớp Cho kế thừa DongVat và định nghĩa lại keu phát ra tiếng 'Gau gau'; đây là kỹ thuật gì:
+A. Nạp chồng phương thức method overloading
+B. Ghi đè phương thức method overriding
+C. Đóng gói dữ liệu encapsulation
+D. Trừu tượng hóa abstraction
+-> Đáp án đúng: B
+-> Giải thích: Lớp con viết lại phần thân của phương thức cùng tên từ lớp cha được gọi là ghi đè phương thức method overriding.
+
+Câu 39: Trong kế thừa bội multiple inheritance, Python xác định thứ tự ưu tiên gọi phương thức của các lớp theo thứ tự nào:
+A. Thứ tự bảng chữ cái tên lớp
+B. Thứ tự kích thước bộ nhớ lớp
+C. Thứ tự phân giải phương thức MRO
+D. Ngẫu nhiên khi chạy chương trình
+-> Đáp án đúng: C
+-> Giải thích: MRO Method Resolution Order là thứ tự quy định cách tìm kiếm phương thức khi có kế thừa bội.
+
+Câu 40: Điều gì sẽ xảy ra nếu ta cố gắng tạo một đối tượng trực tiếp từ một lớp trừu tượng có chứa phương thức trừu tượng chưa được triển khai:
+A. Đối tượng vẫn được tạo nhưng các phương thức trả về None trên hệ thống
+B. Phương thức trừu tượng tự sinh mã mặc định
+C. Chương trình chạy bình thường
+D. Chương trình sẽ báo lỗi TypeError và không cho phép tạo thực thể
+-> Đáp án đúng: D
+-> Giải thích: Lớp trừu tượng có abstractmethod chưa được triển khai không thể khởi tạo thực thể trực tiếp và quăng lỗi TypeError.
+

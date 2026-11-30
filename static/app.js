@@ -3894,11 +3894,12 @@ function renderKatexSafe(tex, displayMode = false) {
 
   // 2. High-fidelity semantic HTML fallback (never show raw LaTeX code like \text{OD}_{\text{B}}!)
   let s = clean;
+  // ponytail: Simple regex KaTeX fallback. Add KaTeX pre-bundle if math rendering fails on complex formulas.
   for (let i = 0; i < 3; i++) {
-    s = s.replace(/\text\{([^{}]+)\}/g, '$1');
+    s = s.replace(/\\text\{([^{}]+)\}/g, '$1');
   }
   for (let i = 0; i < 3; i++) {
-    s = s.replace(/\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1 / $2)');
+    s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1 / $2)');
   }
   for (let i = 0; i < 3; i++) {
     s = s.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>');
@@ -3908,9 +3909,9 @@ function renderKatexSafe(tex, displayMode = false) {
     s = s.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
   }
   s = s.replace(/\^([a-zA-Z0-9])/g, '<sup>$1</sup>');
-  s = s.replace(/\times/g, '×').replace(/\cdot/g, '·').replace(/\pm/g, '±');
-  s = s.replace(/\leq/g, '≤').replace(/\geq/g, '≥').replace(/\neq/g, '≠');
-  s = s.replace(/\mu/g, 'µ').replace(/\ce\{([^{}]+)\}/g, '<strong>$1</strong>');
+  s = s.replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\pm/g, '±');
+  s = s.replace(/\\leq/g, '≤').replace(/\\geq/g, '≥').replace(/\\neq/g, '≠');
+  s = s.replace(/\\mu/g, 'µ').replace(/\\ce\{([^{}]+)\}/g, '<strong>$1</strong>');
 
   return `<span class="katex-fallback font-serif inline-block">${s}</span>`;
 }
@@ -30037,11 +30038,14 @@ function startPython2DePracticeExam(examCode = 'de1', examMode = 'practice') {
     de2: '⚡ Đề 2: Ngôn Ngữ Lập Trình Python (40 câu - C2-C7 NotebookLM)',
     de3: '🌟 Đề 3: Ngôn Ngữ Lập Trình Python (40 câu - C2-C7 NotebookLM)',
     de4: '💎 Đề 4: Ngôn Ngữ Lập Trình Python (40 câu - C2-C7 NotebookLM)',
+    '3de': '📚 Trọn Bộ 3 Đề Python NNLT 1 (120 câu chuẩn C2-C7 NotebookLM)',
     all: '📚 Trọn Bộ 4 Đề Python NNLT 1 (160 câu chuẩn C2-C7 NotebookLM)'
   };
-  const list = code === 'all'
+  const list = (code === 'all')
     ? PYTHON_4DE_QUESTIONS_BANK
-    : PYTHON_4DE_QUESTIONS_BANK.filter((q) => q.exam_code === code);
+    : (code === '3de'
+      ? PYTHON_4DE_QUESTIONS_BANK.filter((q) => q.exam_code === 'de1' || q.exam_code === 'de2' || q.exam_code === 'de3')
+      : PYTHON_4DE_QUESTIONS_BANK.filter((q) => q.exam_code === code));
   if (!list.length) return;
 
   if (typeof STATE !== 'undefined') {
