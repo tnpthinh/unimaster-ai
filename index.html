@@ -27032,7 +27032,18 @@ async function syncFullSnapshotToBrowserForPcOff(silent = false) {
         showToast('🎉 Đã lưu 100% Ngân hàng đề + 16 ảnh + Direct Gemini AI vào trình duyệt! Kể cả khi tắt PC, bạn vẫn học và gọi AI bình thường!', 'success');
       }
     }
-  } catch (_) {
+  } catch (err) {
+    // Trước đây nuốt im lặng: người dùng tưởng đã lưu offline nhưng thực ra chưa, rồi mất mạng là mất hết.
+    console.warn('[Offline] Đồng bộ snapshot thất bại:', err?.message || err);
+    window._LAST_OFFLINE_SYNC_ERROR = err?.message || 'Không tải được snapshot offline';
+    const pill = document.getElementById('pcoff-cache-status-pill');
+    if (pill) {
+      pill.textContent = '⚠ Chưa lưu được offline — thử lại';
+      pill.className = 'badge-rose text-[11px] px-2.5 py-0.5 rounded-full font-bold';
+    }
+    if (!silent && typeof showToast === 'function') {
+      showToast('⚠ Không tải được dữ liệu offline: ' + (err?.message || 'lỗi mạng') + '. Bạn vẫn dùng được khi có mạng.', 'warning');
+    }
     await ensureOfflineSnapshotReady();
   }
 }
@@ -27053,25 +27064,46 @@ async function callGeminiRawFromBrowser(promptText, imageBase64 = null, mimeType
     const openaiBase = (localStorage.getItem('unimaster_openai_base') || 'http://127.0.0.1:20128/v1').replace(/\/$/, '');
     if (openaiKey && !imageBase64) {
       try {
-        const resp = await fetch(`${openaiBase}/chat/completions`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${openaiKey}`
-          },
-          body: JSON.stringify({
-            model: localStorage.getItem('unimaster_openai_model') || 'All',
-            messages: [{ role: 'user', content: promptText }],
-            max_tokens: 2048,
-            temperature: 0.4
-          })
-        });
+        const ac = new AbortController();
+        const t = setTimeout(() => ac.abort(), 45000);
+        let resp;
+        try {
+          resp = await fetch(`${openaiBase}/chat/completions`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${openaiKey}`
+            },
+            body: JSON.stringify({
+              model: localStorage.getItem('unimaster_openai_model') || 'All',
+              messages: [{ role: 'user', content: promptText }],
+              max_tokens: 2048,
+              temperature: 0.4
+            }),
+            signal: ac.signal
+          });
+        } finally {
+          clearTimeout(t);
+        }
         if (resp.ok) {
           const d = await resp.json();
           const ans = d.choices?.[0]?.message?.content?.trim();
           if (ans) return ans;
+          window._LAST_BROWSER_GEMINI_ERROR = 'Gateway trả về nội dung rỗng';
+          window._LAST_BROWSER_GEMINI_ERROR_CODE = 'GATEWAY_EMPTY';
+        } else {
+          window._LAST_BROWSER_GEMINI_ERROR = `Gateway ${openaiBase} trả HTTP ${resp.status}`;
+          window._LAST_BROWSER_GEMINI_ERROR_CODE = String(resp.status);
+          console.warn('[AI] Gateway 9Router lỗi HTTP', resp.status, openaiBase);
         }
-      } catch (_) {}
+      } catch (gwErr) {
+        const isAbort = gwErr?.name === 'AbortError';
+        window._LAST_BROWSER_GEMINI_ERROR = isAbort
+          ? 'Gateway không phản hồi sau 45 giây'
+          : `Không kết nối được Gateway ${openaiBase}: ${gwErr?.message || 'lỗi mạng'}`;
+        window._LAST_BROWSER_GEMINI_ERROR_CODE = isAbort ? 'TIMEOUT' : 'NETWORK';
+        console.warn('[AI] Gateway 9Router thất bại, chuyển sang Gemini trực tiếp:', gwErr?.message || gwErr);
+      }
     }
   }
 
