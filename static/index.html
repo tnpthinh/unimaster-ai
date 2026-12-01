@@ -4539,6 +4539,36 @@
             </div>
           </div>
 
+          <!-- MỤC 2b: PROXY AI (KEY NẰM PHÍA SERVER, KHÔNG LỘ TRONG TRÌNH DUYỆT) -->
+          <div class="p-4 rounded-2xl space-y-3" style="background-color: var(--bg-subtle); border: 1px solid var(--border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider txt-main flex items-center gap-1.5">
+                <span>🛡️</span> Proxy AI Bảo Mật (Cloudflare Worker)
+              </div>
+              <span id="ai-proxy-status-pill" class="text-[10px] font-bold txt-muted">Chưa bật</span>
+            </div>
+            <p class="text-[11px] txt-muted leading-relaxed">
+              Dán URL Worker vào đây để AI dùng key nằm trên server Cloudflare. Key <strong>không bao giờ</strong> xuất hiện trong trình duyệt hay file HTML.
+              Để trống = dùng key tự nhập trong máy như trước.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="space-y-1">
+                <label for="cfg-ai-proxy-url" class="text-[11px] font-bold txt-sub">Proxy URL:</label>
+                <input id="cfg-ai-proxy-url" type="text" spellcheck="false" placeholder="https://unimaster-ai-proxy.xxx.workers.dev" class="uni-input w-full px-3 py-2 text-xs font-mono" />
+              </div>
+              <div class="space-y-1">
+                <label for="cfg-ai-proxy-token" class="text-[11px] font-bold txt-sub">App Token (tùy chọn):</label>
+                <input id="cfg-ai-proxy-token" type="password" autocomplete="new-password" placeholder="Chỉ cần nếu Worker đặt APP_TOKEN" class="uni-input w-full px-3 py-2 text-xs font-mono" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="saveAiProxyUI()" class="btn-primary px-4 py-2 text-xs font-extrabold">💾 Lưu Proxy</button>
+              <button type="button" onclick="testAiProxyUI()" class="btn-soft px-3 py-2 text-xs font-bold">🔌 Kiểm tra</button>
+              <button type="button" onclick="clearAiProxyUI()" class="btn-soft px-3 py-2 text-xs txt-rose font-bold">🗑️ Tắt Proxy</button>
+              <span id="ai-proxy-hint" class="text-[11px] txt-muted"></span>
+            </div>
+          </div>
+
           <!-- MỤC 3: PHONG CÁCH TRẢ LỜI TOÀN HỆ THỐNG (Áp dụng cho TOÀN BỘ tính năng AI) -->
           <div class="p-4 rounded-2xl space-y-3" style="background-color: var(--bg-subtle); border: 1px solid var(--border);">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -8942,6 +8972,6 @@ public class Student {
     </div>
   </div>
 
-  <script src="/static/app.js?v=71.0"></script>
+  <script src="/static/app.js?v=75.0"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+name = "unimaster-ai-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Key KHÔNG nằm ở file này. Đặt bằng lệnh:
+#   wrangler secret put GEMINI_API_KEY
+#
+# Token tuỳ chọn (chặn người lạ curl endpoint của bạn), cũng đặt bằng secret:
+#   wrangler secret put APP_TOKEN
+# rồi nhập cùng giá trị vào localStorage trình duyệt:
+#   localStorage.setItem('unimaster_ai_proxy_token', '<token>')
+
+[observability]
+enabled = true

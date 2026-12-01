@@ -1,0 +1,42 @@
+
+== https://tnpthinh.github.io/unimaster-ai/?cb=1796101548
+   status=200 bytes=13,356,701
+   last-modified: Mon, 30 Nov 2026 09:30:55 GMT
+   etag: "6b0d424f-de34f2"
+   age: 131
+   cache-control: max-age=600
+   x-served-by: cache-sin-wsat1880087-SIN
+   via: 1.1 varnish
+   [MISSING] questionContext
+   [MISSING] Các phương án lựa chọn
+   [MISSING] Cơ sở lý thuyết / Lời giải gốc chuẩn mực
+   [MISSING] Đáp án chuẩn chính xác
+   [MISSING] Mã nguồn liên quan
+   --- fullPrompt snippet ---
+   const fullPrompt = `${personaPrompt}\n${lenPrompt}${customPrompt}\n${stemRule}\n\nNội dung câu hỏi môn "${body.subject_name || 'Đại học'}":\n${body.message || ''}`;
+   
+       const reply = await callGeminiRawFromBrowser(fullPrompt);
+       if (reply) {
+         const resObj = { success: true, reply };
+         _B
+
+== https://tnpthinh.github.io/unimaster-ai/index.html?cb=1796101548
+   status=200 bytes=13,356,701
+   last-modified: Mon, 30 Nov 2026 09:30:55 GMT
+   etag: "6b0d424f-de34f2"
+   age: 49
+   cache-control: max-age=600
+   x-served-by: cache-sin-wsat1880098-SIN
+   via: 1.1 varnish
+   [MISSING] questionContext
+   [MISSING] Các phương án lựa chọn
+   [MISSING] Cơ sở lý thuyết / Lời giải gốc chuẩn mực
+   [MISSING] Đáp án chuẩn chính xác
+   [MISSING] Mã nguồn liên quan
+   --- fullPrompt snippet ---
+   const fullPrompt = `${personaPrompt}\n${lenPrompt}${customPrompt}\n${stemRule}\n\nNội dung câu hỏi môn "${body.subject_name || 'Đại học'}":\n${body.message || ''}`;
+   
+       const reply = await callGeminiRawFromBrowser(fullPrompt);
+       if (reply) {
+         const resObj = { success: true, reply };
+         _B

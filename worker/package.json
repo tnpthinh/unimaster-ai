@@ -1,0 +1,9 @@
+{
+  "name": "unimaster-ai-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node ../test_worker_proxy.mjs",
+    "deploy": "wrangler deploy"
+  }
+}

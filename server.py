@@ -5229,9 +5229,17 @@ def generate_standalone_html_string() -> str:
         "",
         html
     )
+    # Proxy AI: chỉ nhúng URL công khai của Worker, KHÔNG nhúng key.
+    # Đặt biến môi trường AI_PROXY_URL khi build (vd. trên GitHub Actions) để bản online dùng sẵn proxy.
+    proxy_url = (os.environ.get("AI_PROXY_URL") or "").strip().rstrip("/")
+    proxy_snippet = ""
+    if proxy_url:
+        if not re.match(r"^https?://", proxy_url):
+            raise ValueError("AI_PROXY_URL phải bắt đầu bằng http:// hoặc https://")
+        proxy_snippet = f'<script>window.__UNIMASTER_AI_PROXY__ = {json.dumps(proxy_url)};</script>\n'
     html = re.sub(
         r'<script\s+src="/static/app\.js[^"]*"></script>',
-        lambda _: f"<script>window.__UNIMASTER_OFFLINE_DB__ = {snap_json};</script>\n<script>\n{js}\n</script>",
+        lambda _: f'<script>window.__UNIMASTER_OFFLINE_DB__ = {snap_json};</script>\n{proxy_snippet}<script>\n{js}\n</script>',
         html
     )
     if re.search(r"(AQ\.Ab[A-Za-z0-9._-]{16,}|AIzaSy[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9_-]{20,})", html):

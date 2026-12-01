@@ -9661,6 +9661,15 @@ async function checkApiKeyStatus() {
     if (prioSel) {
       prioSel.value = STATE.openaiConfig.priority || 'openai_first';
     }
+
+    // Nạp cấu hình Proxy AI đã lưu vào form (danh sách key không cần vì key nằm trên server).
+    try {
+      const proxyInp = document.getElementById('cfg-ai-proxy-url');
+      if (proxyInp && !proxyInp.value) proxyInp.value = localStorage.getItem('unimaster_ai_proxy_url') || '';
+      const tokInp = document.getElementById('cfg-ai-proxy-token');
+      if (tokInp && !tokInp.value) tokInp.value = localStorage.getItem('unimaster_ai_proxy_token') || '';
+      _renderAiProxyStatus();
+    } catch (_) {}
     if (openAiMask) {
       openAiMask.textContent = STATE.openaiConfig.has_key
         ? `Khóa đang lưu: ${STATE.openaiConfig.masked_key} • Base: ${STATE.openaiConfig.base_url || 'api.openai.com'}`
@@ -11519,8 +11528,141 @@ if (typeof requestIdleCallback === 'function') {
   setTimeout(() => { ensureOfflineSnapshotReady(); }, 3000);
 }
 
+// Proxy AI: khi có URL worker, key Gemini nằm phía Cloudflare, trình duyệt không bao giờ thấy key.
+// Đặt URL bằng: localStorage.setItem('unimaster_ai_proxy_url', 'https://xxx.workers.dev')
+// hoặc nhúng sẵn qua window.__UNIMASTER_AI_PROXY__ trong index.html.
+function getAiProxyUrl() {
+  try {
+    const fromLsb = localStorage.getItem('unimaster_ai_proxy_url') || '';
+    const raw = String(fromLsb || window.__UNIMASTER_AI_PROXY__ || '').trim().replace(/\/$/, '');
+    return /^https?:\/\//i.test(raw) ? raw : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function _renderAiProxyStatus() {
+  const pill = document.getElementById('ai-proxy-status-pill');
+  if (!pill) return;
+  const on = Boolean(getAiProxyUrl());
+  pill.textContent = on ? '✔ Đang dùng proxy' : 'Chưa bật';
+  pill.className = on ? 'badge-emerald text-[10px] px-2 py-0.5 rounded-full font-bold' : 'text-[10px] font-bold txt-muted';
+}
+
+function saveAiProxyUI() {
+  const urlInp = document.getElementById('cfg-ai-proxy-url');
+  const tokInp = document.getElementById('cfg-ai-proxy-token');
+  const hint = document.getElementById('ai-proxy-hint');
+  const raw = String(urlInp?.value || '').trim().replace(/\/$/, '');
+  if (raw && !/^https?:\/\//i.test(raw)) {
+    if (hint) { hint.textContent = '❌ URL phải bắt đầu bằng https://'; hint.className = 'text-[11px] txt-rose font-bold'; }
+    return;
+  }
+  try {
+    if (raw) localStorage.setItem('unimaster_ai_proxy_url', raw);
+    else localStorage.removeItem('unimaster_ai_proxy_url');
+    const tok = String(tokInp?.value || '').trim();
+    if (tok) localStorage.setItem('unimaster_ai_proxy_token', tok);
+    else localStorage.removeItem('unimaster_ai_proxy_token');
+  } catch (_) {
+    if (hint) { hint.textContent = '❌ Trình duyệt chặn localStorage'; hint.className = 'text-[11px] txt-rose font-bold'; }
+    return;
+  }
+  // Đổi nguồn AI thì cache cũ không còn đúng -> xoá để lần gọi sau thật sự chạy lại.
+  _BROWSER_AI_RESPONSE_CACHE.clear();
+  _renderAiProxyStatus();
+  if (typeof showToast === 'function') showToast(raw ? '🛡️ Đã bật Proxy AI — key không còn nằm trong trình duyệt.' : '↺ Đã tắt Proxy AI.', 'success');
+  if (hint) { hint.textContent = raw ? '✔ Đã lưu. Bấm Kiểm tra để xác nhận.' : 'Đã tắt proxy.'; hint.className = 'text-[11px] txt-emerald font-bold'; }
+}
+
+async function testAiProxyUI() {
+  const hint = document.getElementById('ai-proxy-hint');
+  const url = String(document.getElementById('cfg-ai-proxy-url')?.value || '').trim().replace(/\/$/, '') || getAiProxyUrl();
+  if (!url) {
+    if (hint) { hint.textContent = '❌ Chưa nhập URL proxy'; hint.className = 'text-[11px] txt-rose font-bold'; }
+    return;
+  }
+  if (hint) { hint.textContent = '⏳ Đang kiểm tra...'; hint.className = 'text-[11px] txt-muted font-bold'; }
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 20000);
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    let tok = '';
+    try { tok = localStorage.getItem('unimaster_ai_proxy_token') || ''; } catch (_) {}
+    if (tok) headers['x-app-token'] = tok;
+    const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ prompt: 'Trả lời đúng một chữ: OK' }), signal: ac.signal });
+    const j = await r.json().catch(() => null);
+    if (r.ok && j?.success) {
+      if (hint) { hint.textContent = `✔ Proxy hoạt động (model: ${j.model || 'n/a'})`; hint.className = 'text-[11px] txt-emerald font-bold'; }
+      return;
+    }
+    const code = String(j?.error_code || r.status || '');
+    const human = aiErrorHumanMessage(code, j?.error || '');
+    if (hint) { hint.textContent = `❌ ${human.title} — ${human.hint}`; hint.className = 'text-[11px] txt-rose font-bold'; }
+  } catch (e) {
+    const isAbort = e?.name === 'AbortError';
+    if (hint) {
+      hint.textContent = isAbort ? '❌ Proxy không phản hồi sau 20 giây' : `❌ Không kết nối được proxy: ${e?.message || e}`;
+      hint.className = 'text-[11px] txt-rose font-bold';
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function clearAiProxyUI() {
+  const urlInp = document.getElementById('cfg-ai-proxy-url');
+  const tokInp = document.getElementById('cfg-ai-proxy-token');
+  if (urlInp) urlInp.value = '';
+  if (tokInp) tokInp.value = '';
+  saveAiProxyUI();
+}
+
 let _browserKeyCursor = 0;
 async function callGeminiRawFromBrowser(promptText, imageBase64 = null, mimeType = 'image/jpeg') {
+  // Ưu tiên proxy: key nằm ở server nên không cần key trong trình duyệt.
+  const proxyUrl = getAiProxyUrl();
+  if (proxyUrl) {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 45000);
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      let tok = '';
+      try { tok = localStorage.getItem('unimaster_ai_proxy_token') || ''; } catch (_) {}
+      if (tok) headers['x-app-token'] = tok;
+      const r = await fetch(proxyUrl, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ prompt: promptText, image: imageBase64 || null, mime: mimeType }),
+        signal: ac.signal
+      });
+      let j = null;
+      try { j = await r.json(); } catch (_) {}
+      if (r.ok && j && j.success && j.text) {
+        window._LAST_BROWSER_GEMINI_ERROR = '';
+        window._LAST_BROWSER_GEMINI_ERROR_CODE = '';
+        return j.text;
+      }
+      const code = String(j?.error_code || r.status || '');
+      window._LAST_BROWSER_GEMINI_ERROR = j?.error || `Proxy trả HTTP ${r.status}`;
+      window._LAST_BROWSER_GEMINI_ERROR_CODE = code;
+      // Key ở proxy hỏng/hết hạn mức thì key trong máy cũng không cứu được -> dừng luôn.
+      if (code === 'NO_KEY' || code === '403' || code === 'ORIGIN' || code === '429') {
+        console.warn('[AI] Proxy từ chối:', code, window._LAST_BROWSER_GEMINI_ERROR);
+        return null;
+      }
+      console.warn('[AI] Proxy lỗi, thử key trong máy:', code, window._LAST_BROWSER_GEMINI_ERROR);
+    } catch (e) {
+      const isAbort = e?.name === 'AbortError';
+      window._LAST_BROWSER_GEMINI_ERROR = isAbort ? 'Proxy không phản hồi sau 45 giây' : `Không kết nối được proxy: ${e?.message || e}`;
+      window._LAST_BROWSER_GEMINI_ERROR_CODE = isAbort ? 'TIMEOUT' : 'NETWORK';
+      console.warn('[AI] Proxy thất bại, thử key trong máy:', e?.message || e);
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!getBrowserGeminiKeyPool().length) return null;
+  }
+
   // Strictly allow browser-side keys ONLY in standalone offline mode or explicit offline sandbox
   const sandboxOn = Boolean(STATE?.isOfflineStandalone || localStorage.getItem('unimaster_ai_offline_sandbox') === '1');
   if (sandboxOn) {

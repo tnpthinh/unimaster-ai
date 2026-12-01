@@ -1,0 +1,19 @@
+questions_by_subject keys: ['1', '2', '3', '4', '5', '7', '8', '9', '10', '21', '22', '23', '48', '50', '82', '105']
+
+-- subject 1: 21 questions
+   fields: ['code_snippet', 'correct_option', 'created_at', 'difficulty', 'explanation', 'id', 'image_url', 'option_a', 'option_b', 'option_c', 'option_d', 'q_type', 'question_text', 'subject_id', 'topic_id', 'topic_tag']
+   question_text: 'Vấn đề cơ bản của triết học là gì?'
+   option_a: 'Vấn đề phương pháp nhận thức khoa học'
+   option_b: 'Vấn đề nguồn gốc của vũ trụ và loài người'
+   option_c: 'Vấn đề đạo đức và chuẩn mực xã hội'
+   option_d: 'Vấn đề mối quan hệ giữa vật chất và ý thức (tư duy và tồn tại)'
+   options: NoneType = None
+   correct_option: 'D'
+   code_snippet: ''
+   explanation: 'Theo Ăngghen, vấn đề cơ bản lớn của mọi triết học là vấn đề mối quan hệ giữa tư duy và tồn'
+
+LIVE status=200 bytes=13,980,231 last-modified=Tue, 01 Dec 2026 05:08:26 GMT
+  [OK] questionContext
+  [OK] Các phương án lựa chọn
+  [OK] Mã nguồn liên quan
+  [OK] Cơ sở lý thuyết / Lời giải gốc chuẩn mực
