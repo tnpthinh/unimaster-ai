@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unimaster-pwa-v73';
+const CACHE_NAME = 'unimaster-pwa-v74';
 const CORE_ASSETS = [
   './manifest.json',
   './icon.svg'
