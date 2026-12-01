@@ -17359,7 +17359,18 @@ async function sendTutorChatUnified(userMsg, opts = {}) {
     });
     document.querySelectorAll('.tutor-thinking-spinner').forEach((el) => el.remove());
 
-    const reply = data?.reply || 'Xin lỗi, tôi chưa nhận được phản hồi từ AI.';
+    if (!data || data.success === false) {
+      // Trước đây rơi xuống chuỗi 'Xin lỗi...' vô nghĩa, che mất nguyên nhân thật.
+      const errCode = data?.error_code || window._LAST_BROWSER_GEMINI_ERROR_CODE || '';
+      const errRaw = data?.error || window._LAST_BROWSER_GEMINI_ERROR || '';
+      const human = aiErrorHumanMessage(errCode, errRaw);
+      const errObj = new Error(`${human.title}. ${human.hint}`);
+      errObj.code = errCode;
+      errObj.userHint = human.hint;
+      throw errObj;
+    }
+
+    const reply = data.reply || 'AI trả về nội dung rỗng, hãy bấm Thử lại.';
     if (data?.session_id) {
       const nextSessId = String(data.session_id);
       if (currentTutorSessionId === sess.session_id) currentTutorSessionId = nextSessId;
@@ -17869,8 +17880,19 @@ function renderInlineFeynmanBox(q, feynmanBox) {
     </div>
   `).join('');
 
+  const degraded = Boolean(explData.degraded);
+  const degradedBanner = degraded ? `
+      <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between flex-wrap gap-2 font-bold text-amber-300 text-[11px]">
+          <span>📖 Đây là lời giải gốc từ ngân hàng đề, không phải AI giảng</span>
+          <button type="button" onclick="askAiAboutCurrentExamQuestion(true, true)" class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-bold hover:bg-amber-500 transition-colors">🔄 Thử AI lại</button>
+        </div>
+        <p class="text-[11px] text-slate-300">${escapeHtml(explData.errorTitle || 'AI chưa gọi được')} — ${escapeHtml(explData.errorHint || 'Vào ⚙️ Cài đặt → 🤖 AI & Key để dán Gemini API Key miễn phí.')}</p>
+      </div>` : '';
+
   feynmanBox.innerHTML = `
-    <div class="p-4 rounded-2xl border space-y-3" style="background: linear-gradient(180deg, rgba(30,27,75,0.45), rgba(15,23,42,0.65)); border-color: rgba(99,102,241,0.45);">
+    <div class="p-4 rounded-2xl border space-y-3" style="background: linear-gradient(180deg, rgba(30,27,75,0.45), rgba(15,23,42,0.65)); border-color: ${degraded ? 'rgba(245,158,11,0.45)' : 'rgba(99,102,241,0.45)'};">
+      ${degradedBanner}
       <div class="flex items-center justify-between pb-2.5 border-b border-white/10 text-xs flex-wrap gap-2">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-base">${icon}</span>
@@ -18115,20 +18137,29 @@ async function askAiAboutCurrentExamQuestion(autoExplain = false, forceRefresh =
     STATE.exam.feynmanExpl[q.id] = {
       text: res.reply,
       persona: curPersona,
-      timestamp: Date.now()
+      timestamp: Date.now(),
+      degraded: Boolean(res.data?.ai_degraded),
+      errorTitle: res.data?.error_title || '',
+      errorHint: res.data?.error_hint || ''
     };
     renderInlineFeynmanBox(q, feynmanBox);
     if (typeof playSound === 'function') playSound('pop');
   } else {
+    const errRaw = res?.error?.message || res?.error || window._LAST_BROWSER_GEMINI_ERROR || '';
+    const errCode = res?.error?.code || window._LAST_BROWSER_GEMINI_ERROR_CODE || '';
+    const human = aiErrorHumanMessage(errCode, errRaw);
+    const isNoKey = String(errCode).toUpperCase() === 'NO_KEY';
     feynmanBox.innerHTML = `
-      <div class="p-4 rounded-2xl border space-y-3 bg-rose-500/10 border-rose-500/30 text-xs">
-        <div class="flex items-center justify-between text-rose-300 font-bold">
-          <span>⚠️ Không thể nhận phản hồi từ AI</span>
+      <div class="p-4 rounded-2xl border space-y-2.5 text-xs" style="background: rgba(127,29,29,0.18); border-color: rgba(244,63,94,0.45);">
+        <div class="flex items-center justify-between font-bold text-rose-300 flex-wrap gap-2">
+          <span>⚠️ ${escapeHtml(human.title)}</span>
           <button type="button" onclick="askAiAboutCurrentExamQuestion(true, true)" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-500 transition-colors">
             🔄 Thử lại
           </button>
         </div>
-        <p class="text-slate-300">${escapeHtml(res?.error?.message || 'Vui lòng kiểm tra kết nối mạng hoặc gọi lại sau giây lát.')}</p>
+        <p class="text-slate-300 leading-relaxed">${escapeHtml(human.hint)}</p>
+        ${isNoKey ? '<button type="button" onclick="openSettingsModal && openSettingsModal(\'ai\')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-colors">⚙️ Mở cài đặt AI & Key</button>' : ''}
+        ${errRaw && !isNoKey ? `<details class="text-[10px] txt-muted"><summary class="cursor-pointer">Chi tiết kỹ thuật</summary><pre class="whitespace-pre-wrap mt-1">${escapeHtml(String(errRaw).slice(0, 400))}</pre></details>` : ''}
       </div>
     `;
   }
@@ -19728,8 +19759,18 @@ ${body.explanation || 'Hãy đối chiếu kỹ định nghĩa, cơ chế và c�
 *(Muốn AI trò chuyện đa chiều và hỏi sâu hơn: vào ⚙️ Cài đặt → 🤖 AI & Key, dán 1 Gemini API Key miễn phí)*`
     : '💡 **Bạn chưa gắn Gemini API Key cho trình duyệt:**\n\nĐể AI trực tuyến tương tác mở rộng và hỏi đáp chuyên sâu theo thời gian thực:\n1. Bấm biểu tượng **⚙️ Cài đặt** (góc trên bên phải).\n2. Chọn tab **🤖 AI & Key**.\n3. Dán 1 mã **Gemini API Key miễn phí** (lấy trong 15s tại [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)) rồi bấm **Lưu Key**!';
 
+  // Truyền lý do AI không gọi được lên UI, để người dùng biết đây là lời giải gốc chứ không phải AI giảng.
+  const aiErrCode = window._LAST_BROWSER_GEMINI_ERROR_CODE || '';
+  const aiErrRaw = window._LAST_BROWSER_GEMINI_ERROR || '';
+  const aiErrHuman = aiErrorHumanMessage(aiErrCode, aiErrRaw);
+
   return {
     success: true,
+    ai_degraded: true,
+    error_code: aiErrCode,
+    error: aiErrRaw,
+    error_title: aiErrHuman.title,
+    error_hint: aiErrHuman.hint,
     hint: body.explanation ? `💡 Gợi ý tư duy: ${body.explanation.slice(0, 150)}...` : '💡 Hãy vào ⚙️ Cài đặt → 🤖 AI & Key và dán 1 Gemini API Key miễn phí để AI tự động gợi ý.',
     concept: body.explanation ? `### 🧠 Bản chất nền tảng\n${body.explanation}` : '### 🧠 Công thức nền tảng\nĐối chiếu lý thuyết gốc và cú pháp chuẩn.',
     diagnosis: body.selected_answer && body.correct_answer ? `### 🩺 Chẩn đoán nhầm lẫn\nBạn chọn **${body.selected_answer}** trong khi đáp án đúng là **${body.correct_answer}**. Hãy xem kỹ lời giải bên dưới.` : '### 🩺 Chẩn đoán lỗi nhầm lẫn\nHãy đối chiếu lại cơ chế hoặc điều kiện câu hỏi.',
@@ -27035,7 +27076,12 @@ async function callGeminiRawFromBrowser(promptText, imageBase64 = null, mimeType
   }
 
   const keys = getBrowserGeminiKeyPool();
-  if (!keys.length) return null;
+  if (!keys.length) {
+    // Trước đây trả null im lặng: người dùng nhận text hardcode mà không biết vì sao.
+    window._LAST_BROWSER_GEMINI_ERROR = 'Chưa cấu hình Gemini API Key cho trình duyệt';
+    window._LAST_BROWSER_GEMINI_ERROR_CODE = 'NO_KEY';
+    return null;
+  }
 
   // Model cascade tối ưu tốc độ & khả dụng: Ưu tiên gemini-3.5-flash-lite, 3.5-flash và 3-flash-preview
   const models = [
@@ -27047,54 +27093,130 @@ async function callGeminiRawFromBrowser(promptText, imageBase64 = null, mimeType
     'gemini-3.8-flash'
   ];
   let lastApiErrorMsg = '';
+  let lastApiErrorCode = '';
   for (let kTry = 0; kTry < keys.length; kTry++) {
     const rawKey = keys[(_browserKeyCursor + kTry) % keys.length];
     const key = String(rawKey || '').trim().replace(/^["']|["']$/g, '');
     if (!key) continue;
     for (const model of models) {
-      try {
-        const parts = [{ text: promptText }];
-        if (imageBase64) {
-          const cleanB64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
-          parts.push({ inline_data: { mime_type: mimeType || 'image/jpeg', data: cleanB64 } });
-        }
-        const payload = {
-          contents: [{ role: 'user', parts }],
-          generationConfig: { temperature: 0.35, maxOutputTokens: 4096 }
-        };
-        const r = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const parts = [{ text: promptText }];
+          if (imageBase64) {
+            const cleanB64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
+            parts.push({ inline_data: { mime_type: mimeType || 'image/jpeg', data: cleanB64 } });
           }
-        );
-        if (!r.ok) {
+          const payload = {
+            contents: [{ role: 'user', parts }],
+            generationConfig: { temperature: 0.35, maxOutputTokens: 4096 }
+          };
+          // Timeout 45s: trước đây không có timeout nên request treo vô hạn, người dùng thấy "đang suy nghĩ" mãi mãi.
+          const ac = new AbortController();
+          const abortTimer = setTimeout(() => ac.abort(), 45000);
+          let r;
           try {
-            const errJson = await r.json();
-            const msg = errJson?.error?.message || '';
-            if (msg) lastApiErrorMsg = msg;
-          } catch (_) {}
-          continue;
+            r = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: ac.signal
+              }
+            );
+          } finally {
+            clearTimeout(abortTimer);
+          }
+          if (!r.ok) {
+            let msg = '';
+            let code = '';
+            try {
+              const errJson = await r.json();
+              msg = errJson?.error?.message || '';
+              code = String(errJson?.error?.status || errJson?.error?.code || '');
+            } catch (e) {
+              console.warn('[AI] Không đọc được body lỗi HTTP', r.status, e?.message || e);
+            }
+            lastApiErrorMsg = msg || `HTTP ${r.status}`;
+            lastApiErrorCode = code || String(r.status);
+            // 429 (quota) và 5xx (quá tải) là tạm thời: backoff rồi thử lại cùng model.
+            if ((r.status === 429 || r.status >= 500) && attempt < 2) {
+              await new Promise((res) => setTimeout(res, 700 * Math.pow(2, attempt) + Math.random() * 400));
+              continue;
+            }
+            break;
+          }
+          const j = await r.json();
+          const text = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+          if (text) {
+            _browserKeyCursor = (_browserKeyCursor + kTry + 1) % keys.length;
+            window._LAST_BROWSER_GEMINI_ERROR = '';
+            window._LAST_BROWSER_GEMINI_ERROR_CODE = '';
+            return text;
+          }
+          const blockReason = j?.promptFeedback?.blockReason || '';
+          lastApiErrorMsg = blockReason ? `Nội dung bị chặn bởi bộ lọc an toàn (${blockReason})` : 'Gemini trả về nội dung rỗng';
+          lastApiErrorCode = blockReason ? 'SAFETY' : 'EMPTY';
+          break;
+        } catch (networkErr) {
+          const isAbort = networkErr?.name === 'AbortError';
+          lastApiErrorMsg = isAbort ? 'Gemini phản hồi quá chậm (quá 45 giây)' : (networkErr?.message || 'Lỗi mạng khi gọi Gemini API');
+          lastApiErrorCode = isAbort ? 'TIMEOUT' : 'NETWORK';
+          if (attempt < 2) {
+            await new Promise((res) => setTimeout(res, 700 * Math.pow(2, attempt) + Math.random() * 400));
+            continue;
+          }
         }
-        const j = await r.json();
-        const text = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
-        if (text) {
-          _browserKeyCursor = (_browserKeyCursor + kTry + 1) % keys.length;
-          window._LAST_BROWSER_GEMINI_ERROR = '';
-          return text;
-        }
-      } catch (networkErr) {
-        lastApiErrorMsg = networkErr?.message || 'Lỗi mạng khi gọi Gemini API';
       }
     }
   }
-  if (lastApiErrorMsg) window._LAST_BROWSER_GEMINI_ERROR = lastApiErrorMsg;
+  window._LAST_BROWSER_GEMINI_ERROR = lastApiErrorMsg || 'UNKNOWN';
+  window._LAST_BROWSER_GEMINI_ERROR_CODE = lastApiErrorCode || '';
   return null;
 }
 
+// Phân loại lỗi AI thành thông điệp tiếng Việt có hành động cụ thể cho người dùng.
+function aiErrorHumanMessage(code, raw) {
+  const c = String(code || '').toUpperCase();
+  const r = String(raw || '');
+  if (c === 'NO_KEY' || (!r && !c) || c === 'UNKNOWN') {
+    return { title: 'Chưa có Gemini API Key', hint: 'Vào ⚙️ Cài đặt → 🤖 AI & Key, dán 1 key miễn phí (lấy tại aistudio.google.com/app/apikey) rồi bấm Lưu Key.' };
+  }
+  if (c === '429' || /quota|rate.?limit|exceeded/i.test(r)) {
+    return { title: 'Key đã hết hạn mức (429)', hint: 'Thêm key khác vào pool, hoặc đợi hạn mức free tier reset (thường 1 phút) rồi bấm Thử lại.' };
+  }
+  if (c === '403' || /permission|denied|api key not valid|invalid api key/i.test(r)) {
+    return { title: 'Key không hợp lệ hoặc bị chặn (403)', hint: 'Kiểm tra lại key đã dán và bảo đảm key đã bật Generative Language API.' };
+  }
+  if (c === '400' || /bad request|invalid argument/i.test(r)) {
+    return { title: 'Yêu cầu không hợp lệ (400)', hint: 'Câu hỏi quá dài hoặc chứa ký tự không hỗ trợ. Thử câu khác hoặc rút ngắn đề bài.' };
+  }
+  if (c === '503' || /overload|unavailable/i.test(r)) {
+    return { title: 'Gemini đang quá tải (503)', hint: 'Đã tự thử lại 3 lần. Đợi khoảng 30 giây rồi bấm Thử lại.' };
+  }
+  if (/quá chậm|abort/i.test(r)) {
+    return { title: 'Gemini phản hồi quá chậm', hint: 'Mạng yếu hoặc model đang bận. Bấm Thử lại.' };
+  }
+  if (/failed to fetch|networkerror|network error/i.test(r)) {
+    return { title: 'Không kết nối được Gemini', hint: 'Kiểm tra mạng. Nếu có trình chặn quảng cáo, hãy cho phép generativelanguage.googleapis.com.' };
+  }
+  return { title: 'AI không phản hồi', hint: r || 'Lỗi không xác định. Bấm Thử lại.' };
+}
+
 const _BROWSER_AI_RESPONSE_CACHE = new Map();
+const _BROWSER_AI_CACHE_TTL = 10 * 60 * 1000; // 10 phút: đủ chống gọi trùng, đủ ngắn để không giữ kết quả lỗi quá lâu
+const _BROWSER_AI_CACHE_MAX = 60;
+
+function _browserAiCacheSet(key, val) {
+  // Kết quả suy giảm (không gọi được Gemini) KHÔNG được cache:
+  // trước đây cache vĩnh viễn nên người dùng thêm key xong vẫn thấy lời giải gốc.
+  if (!val || val.ai_degraded || !val.success) return;
+  if (_BROWSER_AI_RESPONSE_CACHE.size >= _BROWSER_AI_CACHE_MAX) {
+    const oldest = _BROWSER_AI_RESPONSE_CACHE.keys().next().value;
+    if (oldest !== undefined) _BROWSER_AI_RESPONSE_CACHE.delete(oldest);
+  }
+  _BROWSER_AI_RESPONSE_CACHE.set(key, { ts: Date.now(), val });
+}
 
 async function callGeminiDirectFromBrowser(url, body = {}) {
   const stemRule = 'Định dạng Markdown đẹp mắt (dùng gạch đầu dòng, in đậm thuật ngữ cốt lõi). Bọc công thức Toán/Lý trong `$...$` và Hóa học trong `$\\ce{...}$`.';
@@ -27102,7 +27224,9 @@ async function callGeminiDirectFromBrowser(url, body = {}) {
   // Kiểm tra bộ nhớ đệm client-side (tránh gọi trùng API gây tốn quota và chờ đợi)
   const cacheKey = `${url}|${JSON.stringify(body)}`;
   if (!body.force_refresh && _BROWSER_AI_RESPONSE_CACHE.has(cacheKey)) {
-    return _BROWSER_AI_RESPONSE_CACHE.get(cacheKey);
+    const hit = _BROWSER_AI_RESPONSE_CACHE.get(cacheKey);
+    if (hit && Date.now() - hit.ts < _BROWSER_AI_CACHE_TTL) return hit.val;
+    _BROWSER_AI_RESPONSE_CACHE.delete(cacheKey);
   }
 
   if (url === '/api/ai/chat') {
@@ -27180,7 +27304,7 @@ async function callGeminiDirectFromBrowser(url, body = {}) {
     const reply = await callGeminiRawFromBrowser(fullPrompt);
     if (reply) {
       const resObj = { success: true, reply };
-      _BROWSER_AI_RESPONSE_CACHE.set(cacheKey, resObj);
+      _browserAiCacheSet(cacheKey, resObj);
       return resObj;
     }
     return null;
@@ -27218,7 +27342,7 @@ Yêu cầu:
     const analysis = await callGeminiRawFromBrowser(`${modePrompt}\n${stemRule}`);
     if (analysis) {
       const resObj = { success: true, analysis };
-      _BROWSER_AI_RESPONSE_CACHE.set(cacheKey, resObj);
+      _browserAiCacheSet(cacheKey, resObj);
       return resObj;
     }
     return null;
