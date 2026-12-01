@@ -4167,13 +4167,29 @@ async function handleStandaloneOfflineApi(url, options = {}) {
   }
 
   // Fallback offline AI responses when device has no internet at all or no key added yet
+  const optMap = body.options && typeof body.options === 'object' ? body.options : null;
+  const optMark = (L) => (optMap && optMap[L] ? optMap[L] : '');
+  let optBlock = '';
+  if (optMap && ['A', 'B', 'C', 'D'].some((L) => optMap[L])) {
+    optBlock = ['A', 'B', 'C', 'D']
+      .filter((L) => optMap[L])
+      .map((L) => {
+        const isC = body.correct_answer && L === String(body.correct_answer).trim().toUpperCase();
+        const isU = body.selected_answer && L === String(body.selected_answer).trim().toUpperCase();
+        let mark = '▫️';
+        if (isC) mark = '✅';
+        else if (isU) mark = '❌';
+        return `- ${mark} **${L}.** ${optMap[L]}${isC ? ' ← *đáp án chuẩn*' : isU ? ' ← *bạn đã chọn*' : ''}`;
+      })
+      .join('\n');
+  }
   const offlineExplanation = (body.explanation || body.question_text)
     ? `### 🧒 Gia Sư Feynman Giải Thích Bản Chất (Chế Độ Sư Phạm Trực Quan)
-${body.question_text ? `**📌 Đề bài:** ${body.question_text}\n\n` : ''}${body.code_snippet ? `\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n\n` : ''}${body.correct_answer ? `**🎯 Đáp án đúng:** **${body.correct_answer}**\n\n` : ''}${body.selected_answer && body.selected_answer !== body.correct_answer ? `**⚠️ Phân tích nhầm lẫn:** Bạn đã chọn **${body.selected_answer}**. Hãy chú ý cạm bẫy tư duy thường gặp giữa hai phương án này!\n\n` : ''}**💡 Bản chất cốt lõi & Cơ chế hoạt động:**
+${body.question_text ? `**📌 Đề bài:** ${body.question_text}\n\n` : ''}${body.code_snippet ? `**💻 Mã nguồn liên quan:**\n\`\`\`csharp\n${body.code_snippet}\n\`\`\`\n\n` : ''}${optBlock ? `**📋 Các phương án:**\n${optBlock}\n\n` : ''}${body.correct_answer ? `**🎯 Đáp án đúng:** **${body.correct_answer}**${optMark(String(body.correct_answer).trim().toUpperCase()) ? ` — ${optMark(String(body.correct_answer).trim().toUpperCase())}` : ''}\n\n` : ''}${body.selected_answer && body.selected_answer !== body.correct_answer ? `**⚠️ Phân tích nhầm lẫn:** Bạn đã chọn **${body.selected_answer}**. Hãy chú ý cạm bẫy tư duy thường gặp giữa hai phương án này!\n\n` : ''}**💡 Bản chất cốt lõi & Cơ chế hoạt động:**
 ${body.explanation || 'Hãy đối chiếu kỹ định nghĩa, cơ chế và cú pháp ngôn ngữ trong tài liệu môn học để nắm vững bài toán này.'}
 
 ---
-*(Mẹo: Bạn có thể vào ⚙️ Cài đặt → 🤖 AI & Key để dán Gemini API Key miễn phí nếu muốn trò chuyện đa chiều và hỏi sâu hơn)*`
+*(Muốn AI trò chuyện đa chiều và hỏi sâu hơn: vào ⚙️ Cài đặt → 🤖 AI & Key, dán 1 Gemini API Key miễn phí)*`
     : '💡 **Bạn chưa gắn Gemini API Key cho trình duyệt:**\n\nĐể AI trực tuyến tương tác mở rộng và hỏi đáp chuyên sâu theo thời gian thực:\n1. Bấm biểu tượng **⚙️ Cài đặt** (góc trên bên phải).\n2. Chọn tab **🤖 AI & Key**.\n3. Dán 1 mã **Gemini API Key miễn phí** (lấy trong 15s tại [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)) rồi bấm **Lưu Key**!';
 
   return {
